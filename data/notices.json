@@ -1,7 +1,32 @@
 {
- "updated_at": "2026-11-30T02:45+09:00",
+ "updated_at": "2026-11-30T06:50+09:00",
  "errors": [],
  "items": [
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-11-30",
+   "org": "용인특례시 반도체국가산단과",
+   "no": "용인시 공고 제2026-3312호",
+   "title": "공시송달 공고[용인 첨단시스템반도체 클러스터 국가산업단지 수용재결]",
+   "scope": "town",
+   "cat": "comp",
+   "until": "2026-12-15",
+   "nos": [
+    "용인시공고제2026-3312호"
+   ],
+   "parts": [
+    {
+     "mgt": "149792",
+     "title": "공시송달 공고[용인 첨단시스템반도체 클러스터 국가산업단지 수용재결]",
+     "no": "용인시 공고 제2026-3312호",
+     "dept": "반도체국가산단과",
+     "date": "2026-11-30",
+     "until": "2026-12-15"
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=149792"
+  },
   {
    "src": "용인시 공지",
    "date": "2026-11-27",
