@@ -1,7 +1,25 @@
 {
- "updated_at": "2026-11-30T06:50+09:00",
+ "updated_at": "2026-11-30T11:42+09:00",
  "errors": [],
  "items": [
+  {
+   "src": "용인시 보도자료",
+   "date": "2026-11-30",
+   "org": "용인특례시",
+   "no": "",
+   "title": "용인특례시, ‘긴급차량 우선 신호 안내 경광등’ 시범 운영",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261130082729360"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-11-30",
+   "org": "용인특례시 미래성장전략과",
+   "no": "",
+   "title": "2026년 동절기 에너지복지 및 도시가스 캐시백 제도 홍보",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261130093621781"
+  },
   {
    "src": "용인시 고시·공고",
    "via": "새올",
