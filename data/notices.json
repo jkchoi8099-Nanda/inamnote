@@ -1,7 +1,145 @@
 {
- "updated_at": "2026-12-01T07:26+09:00",
+ "updated_at": "2026-12-01T18:50+09:00",
  "errors": [],
  "items": [
+  {
+   "src": "용인시 보도자료",
+   "date": "2026-12-01",
+   "org": "용인특례시",
+   "no": "",
+   "title": "용인특례시, 2026년 독서대회 시상식 개최",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261201075701003"
+  },
+  {
+   "src": "용인시 보도자료",
+   "date": "2026-12-01",
+   "org": "용인특례시",
+   "no": "",
+   "title": "용인특례시, 지역 대학과 문화예술 접목한 기후·환경 특별교육 운영",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261201075456474"
+  },
+  {
+   "src": "용인시 보도자료",
+   "date": "2026-12-01",
+   "org": "용인특례시",
+   "no": "",
+   "title": "용인특례시, 2027학년도 정시 대비 진학 컨설팅…내달 7일 접수",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261201075440781"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-01",
+   "org": "용인특례시 자원순환과",
+   "no": "",
+   "title": "용인 그린에코파크 조성 민간투자사업 제3자 제안공고 관련 질의 및 답변",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261201153021278"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-01",
+   "org": "용인특례시 농촌테마과",
+   "no": "",
+   "title": "[농촌테마파크] 2026년 딸기 수확 및 디저트 만들기 체험",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1259&q_clCode=-1&q_bbscttSn=20261201124424270"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-01",
+   "org": "용인특례시 자원순환과",
+   "no": "",
+   "title": "용인시 음식물류 폐기물 처리수수료 2026년 12월 고지금액 알림(실사용 기간 : 2026.11. 1. ~ 11. 30.)",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261201100948405"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-01",
+   "org": "용인특례시 보건정책과",
+   "no": "",
+   "title": "[보건소] [버블하트캠페인] 올바른 손씻기 챌린지 '버블하트 캠페인' 12월 신청 시작합니다!",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1019&q_clCode=1&q_bbscttSn=20261201091018788&q_category=main"
+  },
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-12-01",
+   "org": "용인특례시 농업정책과",
+   "no": "용인시 공고 제2026-3361호",
+   "title": "[공고]농업생산기반시설의 사용허가 신청에 따른 주민의견 청취[용천리 1059-12번지 외 5필지]",
+   "scope": "town",
+   "cat": "gosi",
+   "until": "2026-12-15",
+   "nos": [
+    "용인시공고제2026-3361호"
+   ],
+   "parts": [
+    {
+     "mgt": "149936",
+     "title": "[공고]농업생산기반시설의 사용허가 신청에 따른 주민의견 청취[용천리 1059-12번지 외 5필지]",
+     "no": "용인시 공고 제2026-3361호",
+     "dept": "농업정책과",
+     "date": "2026-12-01",
+     "until": "2026-12-15"
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=149936"
+  },
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-12-01",
+   "org": "용인특례시 남사읍",
+   "no": "용인시 처인구 남사읍 공고 제2026-59호",
+   "title": "남사읍 주민자치위원 공모·추천 공고",
+   "scope": "town",
+   "cat": "gosi",
+   "until": "2026-12-16",
+   "nos": [
+    "용인시처인구남사읍공고제2026-59호"
+   ],
+   "parts": [
+    {
+     "mgt": "149858",
+     "title": "남사읍 주민자치위원 공모·추천 공고",
+     "no": "용인시 처인구 남사읍 공고 제2026-59호",
+     "dept": "남사읍",
+     "date": "2026-12-01",
+     "until": "2026-12-16"
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=149858"
+  },
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-12-01",
+   "org": "용인특례시 이동읍",
+   "no": "용인시 처인구 이동읍 공고 제2026-74호",
+   "title": "2027년 이동읍 행정복지센터 청사 청소업무 기간제근로자 채용 공고",
+   "scope": "town",
+   "cat": "gosi",
+   "until": "2026-12-10",
+   "nos": [
+    "용인시처인구이동읍공고제2026-74호"
+   ],
+   "parts": [
+    {
+     "mgt": "149888",
+     "title": "2027년 이동읍 행정복지센터 청사 청소업무 기간제근로자 채용 공고",
+     "no": "용인시 처인구 이동읍 공고 제2026-74호",
+     "dept": "이동읍",
+     "date": "2026-12-01",
+     "until": "2026-12-10"
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=149888"
+  },
   {
    "src": "용인시 보도자료",
    "date": "2026-11-30",
@@ -637,15 +775,6 @@
    "date": "2026-11-16",
    "org": "용인특례시 카카오톡 채널",
    "no": "",
-   "title": "2027학년도 용인특례시 정시대비 맞춤형 진학컨설팅",
-   "scope": "city",
-   "url": "https://pf.kakao.com/_SxkxoYxl/115256655"
-  },
-  {
-   "src": "용인시 카카오채널",
-   "date": "2026-11-16",
-   "org": "용인특례시 카카오톡 채널",
-   "no": "",
    "title": "11월 3주차 위클리 뉴스용",
    "scope": "city",
    "url": "https://pf.kakao.com/_SxkxoYxl/115230614"
@@ -1138,24 +1267,6 @@
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261109153955790"
   },
   {
-   "src": "용인시 공지",
-   "date": "2026-11-09",
-   "org": "용인특례시 민생경제과",
-   "no": "",
-   "title": "제8회 대한민국 사회연대경제박람회 및 국제컨퍼런스 안내",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261109132148407"
-  },
-  {
-   "src": "용인시 공지",
-   "date": "2026-11-09",
-   "org": "용인특례시 일자리정책과",
-   "no": "",
-   "title": "2027년 1단계 희망드림일자리 참여자 모집",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261109084623745"
-  },
-  {
    "src": "용인시 카카오채널",
    "date": "2026-11-09",
    "org": "용인특례시 카카오톡 채널",
@@ -1232,15 +1343,6 @@
    "no": "",
    "title": "경기남부권(수원·용인 광교) 공가세대 일반매각 공고(무순위, 유주택자 가능)",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021009&ccrCnntSysDsCd=03&uppAisTpCd=05&aisTpCd=05&mi=1027"
-  },
-  {
-   "src": "용인시 공지",
-   "date": "2026-11-05",
-   "org": "용인특례시 장애인복지과",
-   "no": "",
-   "title": "2027년 장애인일자리사업(전일제, 시간제) 참여자 모집 공고문",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261105172655515"
   },
   {
    "src": "용인시 보도자료",
