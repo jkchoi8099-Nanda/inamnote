@@ -1,7 +1,57 @@
 {
- "updated_at": "2026-12-02T18:49+09:00",
+ "updated_at": "2026-12-03T06:49+09:00",
  "errors": [],
  "items": [
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-12-03",
+   "org": "용인특례시 건설과",
+   "no": "용인시 처인구 공고 제2026-1356호",
+   "title": "하천구역 내 무단점유에 따른 행정대집행 계고서 통지(남사읍 진목리 965-9번지 일원) 공시송달",
+   "scope": "town",
+   "cat": "comp",
+   "until": "2026-12-16",
+   "nos": [
+    "용인시처인구공고제2026-1356호"
+   ],
+   "parts": [
+    {
+     "mgt": "149965",
+     "title": "하천구역 내 무단점유에 따른 행정대집행 계고서 통지(남사읍 진목리 965-9번지 일원) 공시송달",
+     "no": "용인시 처인구 공고 제2026-1356호",
+     "dept": "건설과",
+     "date": "2026-12-03",
+     "until": "2026-12-16"
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=149965"
+  },
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-12-03",
+   "org": "용인특례시 건설과",
+   "no": "용인시 처인구 공고 제2026-1357호",
+   "title": "하천구역 내 무단점유에 따른 행정대집행 계고서 통지(남사읍 봉명리 64­5번지 일원)] 공시송달",
+   "scope": "town",
+   "cat": "comp",
+   "until": "2026-12-16",
+   "nos": [
+    "용인시처인구공고제2026-1357호"
+   ],
+   "parts": [
+    {
+     "mgt": "149966",
+     "title": "하천구역 내 무단점유에 따른 행정대집행 계고서 통지(남사읍 봉명리 64­5번지 일원)] 공시송달",
+     "no": "용인시 처인구 공고 제2026-1357호",
+     "dept": "건설과",
+     "date": "2026-12-03",
+     "until": "2026-12-16"
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=149966"
+  },
   {
    "src": "용인시 보도자료",
    "date": "2026-12-02",
@@ -1402,51 +1452,6 @@
    "title": "용인특례시, 처인구 김량장역 주변 도로 4차선 확장",
    "scope": "town",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261103074315704"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-02",
-   "org": "용인특례시",
-   "no": "",
-   "title": "용인특례시 처인구보건소, 생물테러 대비 소규모 모의훈련",
-   "scope": "town",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261102081301937"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-02",
-   "org": "용인특례시",
-   "no": "",
-   "title": "용인특례시, 11월 2일부터 ‘청년기본소득’ 4분기 신청 접수",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261102080734587"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-02",
-   "org": "용인특례시",
-   "no": "",
-   "title": "용인특례시, 지역화폐 결제 시 5% 캐시백",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261102080713530"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-02",
-   "org": "용인특례시",
-   "no": "",
-   "title": "용인특례시, 용인반도체클러스터 거점 주차장 16만㎡→66만㎡ 확대",
-   "scope": "town",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261102080647125"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-02",
-   "org": "용인특례시",
-   "no": "",
-   "title": "용인특례시, 첨단시스템반도체 국가산단 부지 조성 착공 따른 종합대책 마련 나서",
-   "scope": "town",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261102080624453"
   },
   {
    "src": "용인시 고시·공고",
