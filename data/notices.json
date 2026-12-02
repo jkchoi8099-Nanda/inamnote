@@ -1,7 +1,16 @@
 {
- "updated_at": "2026-12-02T06:49+09:00",
+ "updated_at": "2026-12-02T15:51+09:00",
  "errors": [],
  "items": [
+  {
+   "src": "용인시 보도자료",
+   "date": "2026-12-02",
+   "org": "용인특례시",
+   "no": "",
+   "title": "용인특례시, 책과 문화로 채우는 연말 독서문화 행사 마련",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261202075613375"
+  },
   {
    "src": "용인시 고시·공고",
    "via": "새올",
@@ -1086,15 +1095,6 @@
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261110162038691"
   },
   {
-   "src": "용인시 공지",
-   "date": "2026-11-10",
-   "org": "용인특례시 농촌테마과",
-   "no": "",
-   "title": "[농업기술] 2026년 도시농업 현장 활용 화훼상품 제작 교육생 모집",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1018&q_clCode=2&q_bbscttSn=20261110095250432"
-  },
-  {
    "src": "용인시 고시·공고",
    "via": "새올",
    "date": "2026-11-10",
@@ -1306,15 +1306,6 @@
    "title": "용인특례시, 용천초 어울림센터 9일부터 시범 운영",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261109080615173"
-  },
-  {
-   "src": "용인시 공지",
-   "date": "2026-11-09",
-   "org": "용인특례시 도시철도과",
-   "no": "",
-   "title": "제5차 국가철도망 구축계획 대국민 설문조사 실시",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261109153955790"
   },
   {
    "src": "용인시 카카오채널",
