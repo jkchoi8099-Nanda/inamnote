@@ -1,7 +1,25 @@
 {
- "updated_at": "2026-12-03T06:49+09:00",
+ "updated_at": "2026-12-03T18:49+09:00",
  "errors": [],
  "items": [
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-03",
+   "org": "용인특례시 농촌테마과",
+   "no": "",
+   "title": "[농업기술] [반려식물 테라리움 만들기 체험] 교육생 모집",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1018&q_clCode=2&q_bbscttSn=20261203173118478"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-03",
+   "org": "용인특례시 농촌테마과",
+   "no": "",
+   "title": "[농촌테마파크] -농촌테마파크 12월 1째주 주말상시체험진행 : 12/5(토)~12/6(일)",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1259&q_clCode=-1&q_bbscttSn=20261203133340434"
+  },
   {
    "src": "용인시 고시·공고",
    "via": "새올",
@@ -51,6 +69,56 @@
     }
    ],
    "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=149966"
+  },
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-12-03",
+   "org": "용인특례시 도로과",
+   "no": "용인시 처인구 공고 제2026-1361호",
+   "title": "보상협의통지 공시송달 공고[이동읍 이원선(리도211호선) 2구간 개설공사",
+   "scope": "town",
+   "cat": "comp",
+   "until": "2026-12-21",
+   "nos": [
+    "용인시처인구공고제2026-1361호"
+   ],
+   "parts": [
+    {
+     "mgt": "150033",
+     "title": "보상협의통지 공시송달 공고[이동읍 이원선(리도211호선) 2구간 개설공사",
+     "no": "용인시 처인구 공고 제2026-1361호",
+     "dept": "도로과",
+     "date": "2026-12-03",
+     "until": "2026-12-21"
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150033"
+  },
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-12-03",
+   "org": "용인특례시 남사읍",
+   "no": "용인시 처인구 남사읍 공고 제2026-61호",
+   "title": "남사읍 주민자치위원 공모·추천 공고(수정)",
+   "scope": "town",
+   "cat": "gosi",
+   "until": "2026-12-18",
+   "nos": [
+    "용인시처인구남사읍공고제2026-61호"
+   ],
+   "parts": [
+    {
+     "mgt": "150031",
+     "title": "남사읍 주민자치위원 공모·추천 공고(수정)",
+     "no": "용인시 처인구 남사읍 공고 제2026-61호",
+     "dept": "남사읍",
+     "date": "2026-12-03",
+     "until": "2026-12-18"
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150031"
   },
   {
    "src": "용인시 보도자료",
@@ -404,15 +472,6 @@
    "title": "아이들의 행복한 내일을 위한 특별한 도시, 용인특례시!",
    "scope": "city",
    "url": "https://pf.kakao.com/_SxkxoYxl/115371897"
-  },
-  {
-   "src": "용인시 공지",
-   "date": "2026-11-25",
-   "org": "용인특례시 농촌테마과",
-   "no": "",
-   "title": "[농촌테마파크] -농촌테마파크 11월 4째주 주말상시체험진행 : 11/28(토)~11/29(일)",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1259&q_clCode=-1&q_bbscttSn=20261125164317437"
   },
   {
    "src": "용인시 공지",
@@ -1125,24 +1184,6 @@
    "title": "(모의훈련)초미세먼지 위기경보 ‘주의’단계 발령 및 비상저감조치(2단계) 시행 알림(11/11)",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261110171806911"
-  },
-  {
-   "src": "용인시 공지",
-   "date": "2026-11-10",
-   "org": "용인특례시 기후대기과",
-   "no": "",
-   "title": "【공무원 사칭 주의】 환경관리설비 설치관련 선입금 요구 등 공무원사칭 피해예방 안내",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261110163412893"
-  },
-  {
-   "src": "용인시 공지",
-   "date": "2026-11-10",
-   "org": "용인특례시 민생경제과",
-   "no": "",
-   "title": "「2026년 사회연대경제 청년 일경험 시범사업」참여 청년 및 기업 4차 모집 안내",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261110162038691"
   },
   {
    "src": "용인시 고시·공고",
@@ -2203,14 +2244,6 @@
    "no": "",
    "title": "용인시 용인구갈8 국민임대 예비입주자 모집공고(2026.07.06.)",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020265&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026"
-  },
-  {
-   "src": "토지이음 고시",
-   "date": "2026-06-30",
-   "org": "경기도",
-   "no": "경기도 고시 제2026-1792호",
-   "title": "[신규] 토지거래허가구역 지정 공고",
-   "url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=637022"
   },
   {
    "src": "용인시 고시·공고",
