@@ -1,9 +1,32 @@
 {
- "updated_at": "2026-12-03T20:22+09:00",
- "errors": [
-  "새올 고시·공고: 검색 모두 실패: 첨단시스템: The read operation timed out"
- ],
+ "updated_at": "2026-12-04T06:49+09:00",
+ "errors": [],
  "items": [
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-12-04",
+   "org": "용인특례시 반도체국가산단과",
+   "no": "용인시 공고 제2026-3383호",
+   "title": "공시송달 공고[용인 첨단시스템반도체 클러스터 국가산업단지 수용재결]",
+   "scope": "town",
+   "cat": "comp",
+   "until": "2026-12-18",
+   "nos": [
+    "용인시공고제2026-3383호"
+   ],
+   "parts": [
+    {
+     "mgt": "150013",
+     "title": "공시송달 공고[용인 첨단시스템반도체 클러스터 국가산업단지 수용재결]",
+     "no": "용인시 공고 제2026-3383호",
+     "dept": "반도체국가산단과",
+     "date": "2026-12-04",
+     "until": "2026-12-18"
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150013"
+  },
   {
    "src": "용인시 공지",
    "date": "2026-12-03",
@@ -21,6 +44,15 @@
    "title": "[농촌테마파크] -농촌테마파크 12월 1째주 주말상시체험진행 : 12/5(토)~12/6(일)",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1259&q_clCode=-1&q_bbscttSn=20261203133340434"
+  },
+  {
+   "src": "용인시 카카오채널",
+   "date": "2026-12-03",
+   "org": "용인특례시 카카오톡 채널",
+   "no": "",
+   "title": "겨울철 대설 행동요령",
+   "scope": "city",
+   "url": "https://pf.kakao.com/_SxkxoYxl/115451381"
   },
   {
    "src": "용인시 고시·공고",
@@ -130,6 +162,24 @@
    "title": "용인특례시, 책과 문화로 채우는 연말 독서문화 행사 마련",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261202075613375"
+  },
+  {
+   "src": "용인시 카카오채널",
+   "date": "2026-12-02",
+   "org": "용인특례시 카카오톡 채널",
+   "no": "",
+   "title": "국민과 함께 그리는 대한민국 철도의 미래!",
+   "scope": "city",
+   "url": "https://pf.kakao.com/_SxkxoYxl/115453510"
+  },
+  {
+   "src": "용인시 카카오채널",
+   "date": "2026-12-02",
+   "org": "용인특례시 카카오톡 채널",
+   "no": "",
+   "title": "내 집 앞 눈 치우기, 우리 모두의 약속!",
+   "scope": "city",
+   "url": "https://pf.kakao.com/_SxkxoYxl/115451288"
   },
   {
    "src": "용인시 고시·공고",
@@ -245,6 +295,24 @@
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1019&q_clCode=1&q_bbscttSn=20261201091018788&q_category=main"
   },
   {
+   "src": "용인시 카카오채널",
+   "date": "2026-12-01",
+   "org": "용인특례시 카카오톡 채널",
+   "no": "",
+   "title": "시민의 추천으로, 더 나은 용인을 함께 만들어요!",
+   "scope": "city",
+   "url": "https://pf.kakao.com/_SxkxoYxl/115428738"
+  },
+  {
+   "src": "용인시 카카오채널",
+   "date": "2026-12-01",
+   "org": "용인특례시 카카오톡 채널",
+   "no": "",
+   "title": "눈사람 사이에 숨어 있는",
+   "scope": "city",
+   "url": "https://pf.kakao.com/_SxkxoYxl/115385936"
+  },
+  {
    "src": "용인시 고시·공고",
    "via": "새올",
    "date": "2026-12-01",
@@ -354,6 +422,24 @@
    "title": "2026년 동절기 에너지복지 및 도시가스 캐시백 제도 홍보",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261130093621781"
+  },
+  {
+   "src": "용인시 카카오채널",
+   "date": "2026-11-30",
+   "org": "용인특례시 카카오톡 채널",
+   "no": "",
+   "title": "방학을 알차게 채울 특별한 경험, 찾고 있나요?",
+   "scope": "city",
+   "url": "https://pf.kakao.com/_SxkxoYxl/115415999"
+  },
+  {
+   "src": "용인시 카카오채널",
+   "date": "2026-11-30",
+   "org": "용인특례시 카카오톡 채널",
+   "no": "",
+   "title": "12월 1주차 위클리 뉴스용",
+   "scope": "city",
+   "url": "https://pf.kakao.com/_SxkxoYxl/115390566"
   },
   {
    "src": "용인시 고시·공고",
@@ -941,15 +1027,6 @@
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1015&q_clCode=1&q_bbscttSn=20261116155539743"
   },
   {
-   "src": "용인시 카카오채널",
-   "date": "2026-11-16",
-   "org": "용인특례시 카카오톡 채널",
-   "no": "",
-   "title": "11월 3주차 위클리 뉴스용",
-   "scope": "city",
-   "url": "https://pf.kakao.com/_SxkxoYxl/115230614"
-  },
-  {
    "src": "용인시 고시·공고",
    "via": "새올",
    "date": "2026-11-16",
@@ -1123,24 +1200,6 @@
    "title": "2026년 경기도 초등학생 치과주치의사업 안내",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261111161017004"
-  },
-  {
-   "src": "용인시 카카오채널",
-   "date": "2026-11-11",
-   "org": "용인특례시 카카오톡 채널",
-   "no": "",
-   "title": "함께 만드는 용인교육 페스티벌 에듀 플러스(EDU PLUS)",
-   "scope": "city",
-   "url": "https://pf.kakao.com/_SxkxoYxl/115201556"
-  },
-  {
-   "src": "용인시 카카오채널",
-   "date": "2026-11-11",
-   "org": "용인특례시 카카오톡 채널",
-   "no": "",
-   "title": "11월 11일은 가래떡데이!",
-   "scope": "city",
-   "url": "https://pf.kakao.com/_SxkxoYxl/115193551"
   },
   {
    "src": "용인시 보도자료",
@@ -1401,15 +1460,6 @@
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261109080615173"
   },
   {
-   "src": "용인시 카카오채널",
-   "date": "2026-11-09",
-   "org": "용인특례시 카카오톡 채널",
-   "no": "",
-   "title": "11월 2주차 위클리 뉴스용",
-   "scope": "city",
-   "url": "https://pf.kakao.com/_SxkxoYxl/115156595"
-  },
-  {
    "src": "용인시 보도자료",
    "date": "2026-11-06",
    "org": "용인특례시",
@@ -1477,24 +1527,6 @@
    "no": "",
    "title": "경기남부권(수원·용인 광교) 공가세대 일반매각 공고(무순위, 유주택자 가능)",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021009&ccrCnntSysDsCd=03&uppAisTpCd=05&aisTpCd=05&mi=1027"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-03",
-   "org": "용인특례시",
-   "no": "",
-   "title": "용인특례시, 내년 청년정책 수립에 참여할 100명 모집",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261103074409990"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-03",
-   "org": "용인특례시",
-   "no": "",
-   "title": "용인특례시, 처인구 김량장역 주변 도로 4차선 확장",
-   "scope": "town",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261103074315704"
   },
   {
    "src": "용인시 고시·공고",
@@ -2809,5 +2841,5 @@
   "97280",
   "97759"
  ],
- "kakao_at": "2026-11-27T18:47+09:00"
+ "kakao_at": "2026-12-04T06:47+09:00"
 }
