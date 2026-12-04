@@ -1,7 +1,34 @@
 {
- "updated_at": "2026-12-04T06:49+09:00",
+ "updated_at": "2026-12-04T18:50+09:00",
  "errors": [],
  "items": [
+  {
+   "src": "용인시 보도자료",
+   "date": "2026-12-04",
+   "org": "용인특례시",
+   "no": "",
+   "title": "용인특례시, 처인구 백암면 축산악취 저감 위한 체계적 대응 나서",
+   "scope": "town",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261204075639678"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-04",
+   "org": "용인특례시 도시철도과",
+   "no": "",
+   "title": "제5차 국가철도망 구축계획 관련 용인특례시 철도망 알림",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261204174645942"
+  },
+  {
+   "src": "처인구 소식",
+   "date": "2026-12-04",
+   "org": "처인구 남사읍",
+   "no": "",
+   "title": "남사읍 소식! 한원컨트리클럽, 남사읍 취약계층 위해 김치 400kg 기탁",
+   "scope": "town",
+   "url": "https://www.cheoingu.go.kr/home/promotionView.do?brd_no=85340&brd_mgrno=366&menu_no=1683"
+  },
   {
    "src": "용인시 고시·공고",
    "via": "새올",
@@ -26,6 +53,31 @@
     }
    ],
    "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150013"
+  },
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-12-04",
+   "org": "용인특례시 도시건축2과",
+   "no": "용인시 처인구 공고 제2026-1367호",
+   "title": "도로지정 공고[천리 1016-2]",
+   "scope": "town",
+   "cat": "gosi",
+   "until": "",
+   "nos": [
+    "용인시처인구공고제2026-1367호"
+   ],
+   "parts": [
+    {
+     "mgt": "150077",
+     "title": "도로지정 공고[천리 1016-2]",
+     "no": "용인시 처인구 공고 제2026-1367호",
+     "dept": "도시건축2과",
+     "date": "2026-12-04",
+     "until": ""
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150077"
   },
   {
    "src": "용인시 공지",
@@ -991,15 +1043,6 @@
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261117091206670"
   },
   {
-   "src": "처인구 소식",
-   "date": "2026-11-17",
-   "org": "처인구 이동읍",
-   "no": "",
-   "title": "이동읍 소식! 정성으로 담근 김치에 담아 전하는 온정",
-   "scope": "town",
-   "url": "https://www.cheoingu.go.kr/home/promotionView.do?brd_no=85206&brd_mgrno=366&menu_no=1683"
-  },
-  {
    "src": "용인시 보도자료",
    "date": "2026-11-16",
    "org": "용인특례시",
@@ -1236,15 +1279,6 @@
    "title": "유해야생동물 먹이주기 금지구역 지정 안내",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261110175605988"
-  },
-  {
-   "src": "용인시 공지",
-   "date": "2026-11-10",
-   "org": "용인특례시 기후대기과",
-   "no": "",
-   "title": "(모의훈련)초미세먼지 위기경보 ‘주의’단계 발령 및 비상저감조치(2단계) 시행 알림(11/11)",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261110171806911"
   },
   {
    "src": "용인시 고시·공고",
@@ -2841,5 +2875,5 @@
   "97280",
   "97759"
  ],
- "kakao_at": "2026-12-04T06:47+09:00"
+ "kakao_at": "2026-12-04T18:47+09:00"
 }
