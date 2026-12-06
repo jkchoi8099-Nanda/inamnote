@@ -1,7 +1,57 @@
 {
- "updated_at": "2026-12-06T18:49+09:00",
+ "updated_at": "2026-12-07T02:51+09:00",
  "errors": [],
  "items": [
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-12-07",
+   "org": "용인특례시 이동읍",
+   "no": "용인시 처인구 이동읍 공고 제2026-77호",
+   "title": "이동읍 이장 모집 재공고(천13리)",
+   "scope": "town",
+   "cat": "gosi",
+   "until": "2026-12-22",
+   "nos": [
+    "용인시처인구이동읍공고제2026-77호"
+   ],
+   "parts": [
+    {
+     "mgt": "150082",
+     "title": "이동읍 이장 모집 재공고(천13리)",
+     "no": "용인시 처인구 이동읍 공고 제2026-77호",
+     "dept": "이동읍",
+     "date": "2026-12-07",
+     "until": "2026-12-22"
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150082"
+  },
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-12-07",
+   "org": "용인특례시 이동읍",
+   "no": "용인시 처인구 이동읍 공고 제2026-78호",
+   "title": "이동읍 이장 모집 공고(천12리)",
+   "scope": "town",
+   "cat": "gosi",
+   "until": "2026-12-22",
+   "nos": [
+    "용인시처인구이동읍공고제2026-78호"
+   ],
+   "parts": [
+    {
+     "mgt": "150084",
+     "title": "이동읍 이장 모집 공고(천12리)",
+     "no": "용인시 처인구 이동읍 공고 제2026-78호",
+     "dept": "이동읍",
+     "date": "2026-12-07",
+     "until": "2026-12-22"
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150084"
+  },
   {
    "src": "용인시 보도자료",
    "date": "2026-12-04",
@@ -1492,42 +1542,6 @@
    "title": "용인특례시, 용천초 어울림센터 9일부터 시범 운영",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261109080615173"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-06",
-   "org": "용인특례시",
-   "no": "",
-   "title": "용인특례시, 2027년 1단계 희망드림일자리 참여자 320명 모집",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261106074940155"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-06",
-   "org": "용인특례시",
-   "no": "",
-   "title": "용인특례시, ‘공정무역 포트나잇(Fairtrade Fortnight)’ 캠페인 개최",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261106074919955"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-06",
-   "org": "용인특례시",
-   "no": "",
-   "title": "용인특례시, 12월까지 어린이 인플루엔자 집중 접종",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261106074834281"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-06",
-   "org": "용인특례시",
-   "no": "",
-   "title": "용인특례시, 올해 교육 분야에 ‘845억 원’ 통 큰 투자",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261106074810730"
   },
   {
    "src": "용인시 고시·공고",
