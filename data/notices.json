@@ -1,7 +1,84 @@
 {
- "updated_at": "2026-12-07T11:30+09:00",
+ "updated_at": "2026-12-07T18:50+09:00",
  "errors": [],
  "items": [
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-07",
+   "org": "용인특례시 보건정책과",
+   "no": "",
+   "title": "[보건소] 2027년 공공심야약국 모집 안내[처인구]",
+   "scope": "town",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1019&q_clCode=1&q_bbscttSn=20261207161717073&q_category=main"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-07",
+   "org": "용인특례시 환경정책과",
+   "no": "",
+   "title": "【공무원 사칭 주의】 환경관리설비 설치관련 선입금 요구 등 공무원사칭 피해예방 안내",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261207152841815"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-07",
+   "org": "용인특례시 노인복지과",
+   "no": "",
+   "title": "2027년 (사)대한노인회 용인시 처인구지회 경로당 여가 프로그램 강사 모집",
+   "scope": "town",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261207133622376"
+  },
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-12-07",
+   "org": "용인특례시 도시건축2과",
+   "no": "용인시 처인구 공고 제2026-1370호",
+   "title": "도로지정 공고[천리680-6]",
+   "scope": "town",
+   "cat": "gosi",
+   "until": "",
+   "nos": [
+    "용인시처인구공고제2026-1370호"
+   ],
+   "parts": [
+    {
+     "mgt": "150138",
+     "title": "도로지정 공고[천리680-6]",
+     "no": "용인시 처인구 공고 제2026-1370호",
+     "dept": "도시건축2과",
+     "date": "2026-12-07",
+     "until": ""
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150138"
+  },
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-12-07",
+   "org": "용인특례시 남사읍",
+   "no": "용인시 처인구 남사읍 공고 제2026-62호",
+   "title": "남사읍 이장 모집 공고문(수정, 봉무1리 등 10개 리)",
+   "scope": "town",
+   "cat": "gosi",
+   "until": "2026-12-28",
+   "nos": [
+    "용인시처인구남사읍공고제2026-62호"
+   ],
+   "parts": [
+    {
+     "mgt": "150172",
+     "title": "남사읍 이장 모집 공고문(수정, 봉무1리 등 10개 리)",
+     "no": "용인시 처인구 남사읍 공고 제2026-62호",
+     "dept": "남사읍",
+     "date": "2026-12-07",
+     "until": "2026-12-28"
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150172"
+  },
   {
    "src": "용인시 고시·공고",
    "via": "새올",
@@ -1311,15 +1388,6 @@
    "title": "용인특례시, 2027년 장애인일자리사업 참여자 299명 모집",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261110075509021"
-  },
-  {
-   "src": "용인시 공지",
-   "date": "2026-11-10",
-   "org": "용인특례시 환경정책과",
-   "no": "",
-   "title": "유해야생동물 먹이주기 금지구역 지정 안내",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261110175605988"
   },
   {
    "src": "용인시 고시·공고",
