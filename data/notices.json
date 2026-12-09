@@ -1,7 +1,50 @@
 {
- "updated_at": "2026-12-09T06:21+09:00",
+ "updated_at": "2026-12-09T18:49+09:00",
  "errors": [],
  "items": [
+  {
+   "src": "용인시 보도자료",
+   "date": "2026-12-09",
+   "org": "용인특례시",
+   "no": "",
+   "title": "용인특례시, 인권 존중하는 체육문화 조성 위해 ‘스포츠인권 교육’",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261209075927895"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-09",
+   "org": "용인특례시 도시철도과",
+   "no": "",
+   "title": "전국철도노동조합 총파업에 따른 열차 감축 운행 안내",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261209183132269"
+  },
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-12-09",
+   "org": "용인특례시 주택정비과",
+   "no": "용인시 고시 제2026-692호",
+   "title": "이동2구역 주거환경개선사업 사업시행계획(경미한 사항) 변경 고시",
+   "scope": "town",
+   "cat": "gosi",
+   "until": "",
+   "nos": [
+    "용인시고시제2026-692호"
+   ],
+   "parts": [
+    {
+     "mgt": "150260",
+     "title": "이동2구역 주거환경개선사업 사업시행계획(경미한 사항) 변경 고시",
+     "no": "용인시 고시 제2026-692호",
+     "dept": "주택정비과",
+     "date": "2026-12-09",
+     "until": ""
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150260"
+  },
   {
    "src": "용인시 공지",
    "date": "2026-12-08",
@@ -1412,15 +1455,6 @@
    "title": "용인특례시, 제5기 공공건축가 공개 모집",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261113075459309"
-  },
-  {
-   "src": "용인시 공지",
-   "date": "2026-11-13",
-   "org": "용인특례시 문화예술과",
-   "no": "",
-   "title": "미술작품 임차전시(1차) 공모사업 선정작품전",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261113144759037"
   },
   {
    "src": "LH 보도자료",
