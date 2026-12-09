@@ -1,7 +1,66 @@
 {
- "updated_at": "2026-12-09T18:49+09:00",
+ "updated_at": "2026-12-10T06:49+09:00",
  "errors": [],
  "items": [
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-12-10",
+   "org": "용인특례시 반도체국가산단과",
+   "no": "용인시 공고 제2026-3482호 외 1건",
+   "title": "재결서 정본 공시송달 공고(용인 첨단시스템반도체 클러스터 국가산업단지) 11·14차 (2건)",
+   "scope": "town",
+   "cat": "comp",
+   "until": "2026-12-28",
+   "nos": [
+    "용인시공고제2026-3482호",
+    "용인시공고제2026-3483호"
+   ],
+   "parts": [
+    {
+     "mgt": "150275",
+     "title": "재결서 정본 공시송달 공고(26경정0232, 용인 첨단시스템반도체 클러스터 국가산업단지, 11차)",
+     "no": "용인시 공고 제2026-3482호",
+     "dept": "반도체국가산단과",
+     "date": "2026-12-10",
+     "until": "2026-12-28"
+    },
+    {
+     "mgt": "150276",
+     "title": "재결서 정본 공시송달 공고(26경정0226, 용인 첨단시스템반도체 클러스터 국가산업단지, 14차)",
+     "no": "용인시 공고 제2026-3483호",
+     "dept": "반도체국가산단과",
+     "date": "2026-12-10",
+     "until": "2026-12-28"
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150275"
+  },
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-12-10",
+   "org": "용인특례시 반도체국가산단과",
+   "no": "용인시 공고 제2026-3487호",
+   "title": "공시송달 공고[용인 첨단시스템반도체 클러스터 국가산업단지 수용재결]",
+   "scope": "town",
+   "cat": "comp",
+   "until": "2026-12-28",
+   "nos": [
+    "용인시공고제2026-3487호"
+   ],
+   "parts": [
+    {
+     "mgt": "150281",
+     "title": "공시송달 공고[용인 첨단시스템반도체 클러스터 국가산업단지 수용재결]",
+     "no": "용인시 공고 제2026-3487호",
+     "dept": "반도체국가산단과",
+     "date": "2026-12-10",
+     "until": "2026-12-28"
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150281"
+  },
   {
    "src": "용인시 보도자료",
    "date": "2026-12-09",
@@ -1728,33 +1787,6 @@
     }
    ],
    "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=149160"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-09",
-   "org": "용인특례시",
-   "no": "",
-   "title": "용인특례시 처인구, 주요 도로 가로수 돌출뿌리 정비",
-   "scope": "town",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261109081031364"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-09",
-   "org": "용인특례시",
-   "no": "",
-   "title": "이상일 용인특례시장, 동천동·남사읍·중앙동 주민 화합 행사 참석해 시민들과 소통",
-   "scope": "town",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261109080926653"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-09",
-   "org": "용인특례시",
-   "no": "",
-   "title": "용인특례시, 용천초 어울림센터 9일부터 시범 운영",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261109080615173"
   },
   {
    "src": "용인시 고시·공고",
