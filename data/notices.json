@@ -1,7 +1,34 @@
 {
- "updated_at": "2026-12-10T06:49+09:00",
+ "updated_at": "2026-12-10T09:05+09:00",
  "errors": [],
  "items": [
+  {
+   "src": "용인시 보도자료",
+   "date": "2026-12-10",
+   "org": "용인특례시",
+   "no": "",
+   "title": "용인특례시, 바쁜 일상 속 간편한 독서 ‘책(북) 도시락’ 운영",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261210080704734"
+  },
+  {
+   "src": "용인시 보도자료",
+   "date": "2026-12-10",
+   "org": "용인특례시",
+   "no": "",
+   "title": "용인특례시, 현장 중심 행정지원으로 재건축사업 부담 완화 노력",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261210080648443"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-10",
+   "org": "용인특례시 도시철도과",
+   "no": "",
+   "title": "전국철도노동조합 총파업 유보 안내(열차 정상운행)",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261210083752992"
+  },
   {
    "src": "용인시 고시·공고",
    "via": "새올",
