@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T18:49+09:00",
+ "updated_at": "2026-12-11T06:49+09:00",
  "errors": [],
  "items": [
   {
@@ -168,6 +168,15 @@
    "url": "https://www.cheoingu.go.kr/home/promotionView.do?brd_no=85359&brd_mgrno=366&menu_no=1683"
   },
   {
+   "src": "용인시 카카오채널",
+   "date": "2026-12-08",
+   "org": "용인특례시 카카오톡 채널",
+   "no": "",
+   "title": "용인시 LIVE 속보",
+   "scope": "city",
+   "url": "https://pf.kakao.com/_SxkxoYxl/115409309"
+  },
+  {
    "src": "용인시 고시·공고",
    "via": "새올",
    "date": "2026-12-08",
@@ -313,6 +322,15 @@
    "title": "2027년 (사)대한노인회 용인시 처인구지회 경로당 여가 프로그램 강사 모집 .",
    "scope": "town",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261207133622376"
+  },
+  {
+   "src": "용인시 카카오채널",
+   "date": "2026-12-07",
+   "org": "용인특례시 카카오톡 채널",
+   "no": "",
+   "title": "12월 2주차 위클리 뉴스용",
+   "scope": "city",
+   "url": "https://pf.kakao.com/_SxkxoYxl/115481588"
   },
   {
    "src": "용인시 고시·공고",
@@ -1592,33 +1610,6 @@
     }
    ],
    "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=147800"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-10",
-   "org": "용인특례시",
-   "no": "",
-   "title": "이상일 용인특례시장, “국가산단 공사 관련 시민 불편 최소화하도록 철저한 대책 마련할 것”",
-   "scope": "town",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261110075645881"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-10",
-   "org": "용인특례시",
-   "no": "",
-   "title": "용인특례시, 시민 대상 반도체 교육 진행",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261110075523967"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-10",
-   "org": "용인특례시",
-   "no": "",
-   "title": "용인특례시, 2027년 장애인일자리사업 참여자 299명 모집",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261110075509021"
   },
   {
    "src": "용인시 고시·공고",
@@ -3152,5 +3143,5 @@
   "97280",
   "97759"
  ],
- "kakao_at": "2026-12-04T18:47+09:00"
+ "kakao_at": "2026-12-11T06:47+09:00"
 }
