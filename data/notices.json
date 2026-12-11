@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T11:34+09:00",
+ "updated_at": "2026-12-11T18:49+09:00",
  "errors": [],
  "items": [
   {
@@ -19,6 +19,24 @@
    "title": "용인특례시와 용인예술과학대 공동 운영한 ‘용인 시니어아카데미’ 2학기 수료식 개최",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261211074906573"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-11",
+   "org": "용인특례시 대중교통과",
+   "no": "",
+   "title": "국가유공자 등 마을버스 무료이용 안내",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261211153745895"
+  },
+  {
+   "src": "용인시 카카오채널",
+   "date": "2026-12-11",
+   "org": "용인특례시 카카오톡 채널",
+   "no": "",
+   "title": "2027년부터 용인시 마을버스 보훈대상자 무료 이용!",
+   "scope": "city",
+   "url": "https://pf.kakao.com/_SxkxoYxl/115568253"
   },
   {
    "src": "용인시 보도자료",
@@ -3136,5 +3154,5 @@
   "97280",
   "97759"
  ],
- "kakao_at": "2026-12-11T06:47+09:00"
+ "kakao_at": "2026-12-11T18:47+09:00"
 }
