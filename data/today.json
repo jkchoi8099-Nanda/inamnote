@@ -1,31 +1,29 @@
 {
- "generated_at": "2026-12-13T03:15+09:00",
+ "generated_at": "2026-12-13T04:00+09:00",
  "example": false,
  "sources": {
   "weather": {
-   "ok": false,
-   "at": "2026-12-13T02:30+09:00",
+   "ok": true,
+   "at": "2026-12-13T04:00+09:00",
    "data": {
     "temp": "2",
     "sky": "흐림",
     "rain_1h": "0",
     "pop_max": 30,
-    "pop_at": "03시",
+    "pop_at": "04시",
     "tmx": "9.0",
     "tmn": "1.0",
-    "base": "01:00",
+    "base": "03:00",
     "now": {
      "t1h": "2",
-     "reh": "81",
-     "wsd": "0.4",
-     "vec": "90",
+     "reh": "83",
+     "wsd": "0.2",
+     "vec": "180",
      "rn1": "0",
      "pty": "0"
     },
-    "yday_temp": "2.8",
+    "yday_temp": "3.5",
     "hist": {
-     "2026121123": "2.3",
-     "2026121200": "2.7",
      "2026121201": "2.8",
      "2026121202": "2.8",
      "2026121203": "3.5",
@@ -49,23 +47,11 @@
      "2026121222": "2.3",
      "2026121223": "2.4",
      "2026121300": "1.9",
-     "2026121301": "2"
+     "2026121301": "2",
+     "2026121303": "2"
     },
     "fcst_base": "202612130200",
     "hourly": [
-     {
-      "d": "20261213",
-      "h": "0300",
-      "tmp": "1",
-      "sky": "4",
-      "pty": "0",
-      "pop": "30",
-      "pcp": "강수없음",
-      "sno": "적설없음",
-      "reh": "80",
-      "wsd": "0.2",
-      "vec": "0"
-     },
      {
       "d": "20261213",
       "h": "0400",
@@ -1130,12 +1116,11 @@
       }
      }
     ]
-   },
-   "error": "<urlopen error timed out>"
+   }
   },
   "mid": {
-   "ok": false,
-   "at": "2026-12-13T02:30+09:00",
+   "ok": true,
+   "at": "2026-12-13T04:00+09:00",
    "data": {
     "tmfc": "202612121800",
     "days": [
@@ -1218,45 +1203,41 @@
       }
      }
     ]
-   },
-   "error": "<urlopen error timed out>"
+   }
   },
   "alerts": {
-   "ok": false,
-   "at": "2026-12-13T02:31+09:00",
+   "ok": true,
+   "at": "2026-12-13T04:00+09:00",
    "data": {
     "items": []
-   },
-   "error": "<urlopen error timed out>"
+   }
   },
   "air": {
-   "ok": false,
-   "at": "2026-12-13T02:31+09:00",
+   "ok": true,
+   "at": "2026-12-13T04:01+09:00",
    "data": {
     "station": "이동읍",
-    "time": "2026-12-13 02:00",
-    "pm10": "41",
-    "pm25": "29",
+    "time": "2026-12-13 03:00",
+    "pm10": "43",
+    "pm25": "28",
     "pm10_grade": "보통",
     "pm25_grade": "보통",
-    "o3": "0.002",
+    "o3": "0.006",
     "o3_grade": "좋음",
     "khai": "74",
     "khai_grade": "보통"
-   },
-   "error": "<urlopen error timed out>"
+   }
   },
   "holiday": {
-   "ok": false,
-   "at": "2026-12-13T02:31+09:00",
+   "ok": true,
+   "at": "2026-12-13T04:01+09:00",
    "data": {
     "today": false,
     "tomorrow": false,
     "days": [
      "20261225"
     ]
-   },
-   "error": "<urlopen error timed out>"
+   }
   },
   "pharmacies": {
    "ok": false,
@@ -1509,7 +1490,7 @@
      }
     ]
    },
-   "error": "<urlopen error timed out>"
+   "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"
   }
  }
 }
