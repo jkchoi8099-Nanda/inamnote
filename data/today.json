@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-14T06:50+09:00",
+ "generated_at": "2026-12-14T07:30+09:00",
  "example": false,
  "sources": {
   "weather": {
    "ok": true,
-   "at": "2026-12-14T06:50+09:00",
+   "at": "2026-12-14T07:30+09:00",
    "data": {
     "temp": "4.5",
     "sky": "흐림",
     "rain_1h": "0",
     "pop_max": 30,
-    "pop_at": "06시",
+    "pop_at": "07시",
     "tmx": "9.0",
     "tmn": "4.0",
     "base": "06:00",
@@ -50,19 +50,6 @@
     },
     "fcst_base": "202612140500",
     "hourly": [
-     {
-      "d": "20261214",
-      "h": "0600",
-      "tmp": "4",
-      "sky": "4",
-      "pty": "0",
-      "pop": "30",
-      "pcp": "강수없음",
-      "sno": "적설없음",
-      "reh": "85",
-      "wsd": "3.5",
-      "vec": "37"
-     },
      {
       "d": "20261214",
       "h": "0700",
@@ -1092,7 +1079,7 @@
   },
   "mid": {
    "ok": true,
-   "at": "2026-12-14T06:50+09:00",
+   "at": "2026-12-14T07:31+09:00",
    "data": {
     "tmfc": "202612131800",
     "days": [
@@ -1178,14 +1165,15 @@
    }
   },
   "alerts": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-14T06:50+09:00",
    "data": {
     "items": []
-   }
+   },
+   "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"
   },
   "air": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-14T06:50+09:00",
    "data": {
     "station": "이동읍",
@@ -1198,11 +1186,12 @@
     "o3_grade": "좋음",
     "khai": "40",
     "khai_grade": "좋음"
-   }
+   },
+   "error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
   },
   "holiday": {
    "ok": true,
-   "at": "2026-12-14T06:50+09:00",
+   "at": "2026-12-14T07:31+09:00",
    "data": {
     "today": false,
     "tomorrow": false,
@@ -1213,7 +1202,7 @@
   },
   "pharmacies": {
    "ok": true,
-   "at": "2026-12-14T06:50+09:00",
+   "at": "2026-12-14T07:31+09:00",
    "data": {
     "items": [
      {
