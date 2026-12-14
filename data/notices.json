@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14T09:51+09:00",
+ "updated_at": "2026-12-14T18:50+09:00",
  "errors": [],
  "items": [
   {
@@ -68,6 +68,33 @@
   {
    "src": "용인시 공지",
    "date": "2026-12-14",
+   "org": "용인특례시 정보통신과",
+   "no": "",
+   "title": "용인시 홈페이지 AI 검색 서비스 일시 중단 안내",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261214165853453"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-14",
+   "org": "용인특례시 도시정책과",
+   "no": "",
+   "title": "「고시문 속 QR코드를 통한 도시계획 정보 바로안내 서비스」안내",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261214104313971"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-14",
+   "org": "용인특례시 보건정책과",
+   "no": "",
+   "title": "[보건소] 용인시민 건강진단결과서(구 보건증) 수수료 무료 안내 (2027년 1월 1일부터 시행)",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1019&q_clCode=1&q_bbscttSn=20261214095105043&q_category=main"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-14",
    "org": "용인특례시 세정과",
    "no": "",
    "title": "2026년 12월 정기분 자동차세 납부안내",
@@ -77,20 +104,36 @@
   {
    "src": "용인시 공지",
    "date": "2026-12-14",
-   "org": "용인특례시 보건정책과",
-   "no": "",
-   "title": "[보건소] 용인시민 건강진단결과서(구 보건증) 수수료 무료 (2027년 1월 1일부터 시행)",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261214092038483"
-  },
-  {
-   "src": "용인시 공지",
-   "date": "2026-12-14",
    "org": "용인특례시 기술지원과",
    "no": "",
    "title": "[농업기술] [정보화교육] 1월 - 3월 교육생 모집",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1018&q_clCode=2&q_bbscttSn=20261214091810078"
+  },
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-12-14",
+   "org": "용인특례시 남사읍",
+   "no": "용인시 처인구 남사읍 공고 제2026-65호",
+   "title": "남사읍 이장 모집 공고(통삼1리)",
+   "scope": "town",
+   "cat": "gosi",
+   "until": "2026-12-28",
+   "nos": [
+    "용인시처인구남사읍공고제2026-65호"
+   ],
+   "parts": [
+    {
+     "mgt": "150500",
+     "title": "남사읍 이장 모집 공고(통삼1리)",
+     "no": "용인시 처인구 남사읍 공고 제2026-65호",
+     "dept": "남사읍",
+     "date": "2026-12-14",
+     "until": "2026-12-28"
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150500"
   },
   {
    "src": "용인시 공지",
@@ -1409,24 +1452,6 @@
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261119075605126"
   },
   {
-   "src": "용인시 공지",
-   "date": "2026-11-19",
-   "org": "용인특례시 민생경제과",
-   "no": "",
-   "title": "「2026년 경기도 공정무역 포트나잇」행사 개최 안내",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261119152350889"
-  },
-  {
-   "src": "용인시 공지",
-   "date": "2026-11-19",
-   "org": "용인특례시 문화예술과",
-   "no": "",
-   "title": "(재)용인문화재단 선임직 임원(비상임 감사) 모집 공고",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261119125010160"
-  },
-  {
    "src": "용인시 보도자료",
    "date": "2026-11-18",
    "org": "용인특례시",
@@ -2452,14 +2477,6 @@
    "url": "https://www.lh.or.kr/gallery.es?mid=a10502000000&bid=0003&act=view&list_no=12107"
   },
   {
-   "src": "토지이음 고시",
-   "date": "2026-08-24",
-   "org": "용인시",
-   "no": "경기도 용인시 고시 제2026-474호",
-   "title": "[신규] 공원조성계획 결정고시(송전3지구 근린공원)",
-   "url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=644895"
-  },
-  {
    "src": "용인시 고시·공고",
    "via": "새올",
    "date": "2026-08-24",
@@ -2804,6 +2821,31 @@
     }
    ],
    "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=141801"
+  },
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-01-26",
+   "org": "용인특례시 주택정비과",
+   "no": "용인시 공고 제2026-306호",
+   "title": "보상계획 열람 및 토지출입 공고(이동2구역 주거환경개선사업)",
+   "scope": "town",
+   "cat": "comp",
+   "until": "",
+   "nos": [
+    "용인시공고제2026-306호"
+   ],
+   "parts": [
+    {
+     "mgt": "140268",
+     "title": "보상계획 열람 및 토지출입 공고(이동2구역 주거환경개선사업)",
+     "no": "용인시 공고 제2026-306호",
+     "dept": "주택정비과",
+     "date": "2026-01-26",
+     "until": ""
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=140268"
   },
   {
    "src": "용인시 고시·공고",

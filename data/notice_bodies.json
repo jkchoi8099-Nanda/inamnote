@@ -114,20 +114,42 @@
 "at": "2026-12-14",
 "v": 2
 },
-"https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261214092916074": {
-"text": "※ 2026년 12월 정기분 자동차세 납부안내\n\n1. 납부기간 : 2026. 12. 16.(수) ~ 12. 31.(목)\n\n2. 납세의무자 : 과세기준일(2026. 12. 1.) 현재 자동차등록원부상의 소유자\n(과세제외 : 2026년 자동차세 연세액을 미리 납부한 자)\n\n3. 납부방법\n\n가. 전국 은행 CD/ATM\n\n나. 인터넷 납부\n- 위택스 (www.wetax.go.kr) 및 인터넷 지로 (www.giro.or.kr)\n\n다. 가상계좌이체 납부\n- 가상계좌번호 확인 : 고지서 또는 용인시 콜센터(☎1577-1122)\n\n라. ARS (☎142211) 납부\n\n마. 「지방세입계좌 납부서비스」 : 이체정보 입력 시 입금은행에 ‘지방세입’ 입금계좌번호에 ‘지방세입계좌(전자납부번호)’를 입력 후 계좌이체 실행\n\n4. 문의처 : 구청 세무과 (처인구 ☎ 031-6193-5173, 기흥구 ☎ 031-6193-6173, 수지구 ☎ 031-6193-8173)",
+"https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261214165853453": {
+"text": "서비스 점검 및 보안작업을 위하여 용인시 홈페이지 AI검색 서비스가 일시 중단됨을 알려드립니다.\n○ 중단일시 : 2026. 12. 14.(월) 9:00 ~ 추후 안내시까지\n○ 중단사유 : AI검색 서비스 점검 및 보안작업\n○ 문의전화 : 용인시 정보통신과(031-6193-2906)\n\n서비스 이용에 불편을 드려 죄송합니다.\n기존 홈페이지 통합검색은 정상적으로 사용이 가능함을 알려드립니다.",
+"imgs": [],
+"files": [],
+"license": "용인특례시 · 공공누리 제1유형(출처표시)",
+"at": "2026-12-14",
+"v": 2
+},
+"https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261214104313971": {
+"text": "용인특례시(도시정책과)는 시민 여러분이 도시계획 정보를 보다 간편하게 확인할 수 있도록 지구단위계획 고시문에 국토교통부의 ‘토지이음‘ 누리집과 연계되는 QR코드를 삽입해 게시하고 있습니다.\n\n고시문에 표시된 QR코드를 스캔하면 토지이음 누리집의 해당 지구단위계획구역 대표 지번으로 바로 연결되어 각종 도시계획 정보와 토지이용규제 정보를 확인할 수 있습니다.\n\n시민 여러분의 많은 이용 바랍니다.\n\n※ QR코드는 2026년 4월 이후 고시된 지구단위계획 고시문에서 확인하실 수 있습니다.\n\n붙임 안내자료 1부.",
+"imgs": [],
+"files": [
+{
+"name": "안내자료(고시문 속 QR 코드를 통한 도시계획 정보 바로안내 서비스).pdf",
+"url": "https://www.yongin.go.kr/component/file/ND_fileDownload.do?q_fileSn=530188&q_fileId=c088bfe7-eb3f-4ece-a4a9-397360ffc6bf",
+"view": "https://www.yongin.go.kr/home/preview.jsp?f=/upload/bbs/2026/12/14/39c83dc5-b855-449a-9520-4e18e9235266.pdf&sn=530188&id=c088bfe7-eb3f-4ece-a4a9-397360ffc6bf&rs=/webcontent/convert/"
+}
+],
+"license": "용인특례시 · 공공누리 제1유형(출처표시)",
+"at": "2026-12-14",
+"v": 2
+},
+"https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1019&q_clCode=1&q_bbscttSn=20261214095105043&q_category=main": {
+"text": "2027년 1월 1일부터 용인시민을 대상으로 건강진단결과서(구 보건증) 발급 수수료 무료화가 시행됩니다.\n\n○ 시행일 : 2027. 1. 1.\n○ 지원대상 : 검사일 현재 용인시에 주민등록을 두고 있는 용인시민\n○ 지원내용 : 건강진단결과서(구 보건증) 신규 발급 수수료 무료(기존 3,000원 → 0원)\n※ 재발급 수수료는 현행 500원 유지됩니다.\n○ 발급장소 : 용인시보건소(처인구, 기흥구, 수지구)\n○ 문의 : 처인구보건소 (031-6193-0025~0026)\n기흥구보건소 (031-6193-0268~0269)\n수지구보건소 (031-6193-0767~0768)",
 "imgs": [
-"https://www.yongin.go.kr/component/file/ND_fileDownload.do?q_fileSn=530179&q_fileId=dc5024a0-561a-4b65-8fde-3e0f56ddad98"
+"https://www.yongin.go.kr/webcontent/ckeditor/2026/12/14/a0e4572b-3449-430b-94ad-7afa4ecec112.jpg"
 ],
 "files": [],
 "license": "용인특례시 · 공공누리 제1유형(출처표시)",
 "at": "2026-12-14",
 "v": 2
 },
-"https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261214092038483": {
-"text": "2027년 1월 1일부터 용인시민을 대상으로 건강진단결과서(구 보건증) 발급 수수료 무료화가 시행됩니다.\n○ 시행일 : 2027. 1. 1.\n○ 지원대상 : 검사일 현재 용인시에 주민등록을 두고 있는 용인시민\n○ 지원내용 : 건강진단결과서(구 보건증) 신규 발급 수수료 무료(기존 3,000원 → 0원)\n※ 재발급 수수료는 현행 500원 유지됩니다.\n○ 발급장소 : 용인시보건소(처인구, 기흥구, 수지구)",
+"https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261214092916074": {
+"text": "※ 2026년 12월 정기분 자동차세 납부안내\n\n1. 납부기간 : 2026. 12. 16.(수) ~ 12. 31.(목)\n\n2. 납세의무자 : 과세기준일(2026. 12. 1.) 현재 자동차등록원부상의 소유자\n(과세제외 : 2026년 자동차세 연세액을 미리 납부한 자)\n\n3. 납부방법\n\n가. 전국 은행 CD/ATM\n\n나. 인터넷 납부\n- 위택스 (www.wetax.go.kr) 및 인터넷 지로 (www.giro.or.kr)\n\n다. 가상계좌이체 납부\n- 가상계좌번호 확인 : 고지서 또는 용인시 콜센터(☎1577-1122)\n\n라. ARS (☎142211) 납부\n\n마. 「지방세입계좌 납부서비스」 : 이체정보 입력 시 입금은행에 ‘지방세입’ 입금계좌번호에 ‘지방세입계좌(전자납부번호)’를 입력 후 계좌이체 실행\n\n4. 문의처 : 구청 세무과 (처인구 ☎ 031-6193-5173, 기흥구 ☎ 031-6193-6173, 수지구 ☎ 031-6193-8173)",
 "imgs": [
-"https://www.yongin.go.kr/webcontent/ckeditor/2026/12/14/fb3c4cb2-2ae0-4858-b6f8-9227cb233a56.jpg"
+"https://www.yongin.go.kr/component/file/ND_fileDownload.do?q_fileSn=530179&q_fileId=dc5024a0-561a-4b65-8fde-3e0f56ddad98"
 ],
 "files": [],
 "license": "용인특례시 · 공공누리 제1유형(출처표시)",
@@ -142,6 +164,41 @@
 ],
 "files": [],
 "license": "용인특례시 · 공공누리 제1유형(출처표시)",
+"at": "2026-12-14",
+"v": 2
+},
+"https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150500": {
+"text": "「용인시 통장·이장 임명에 관한 규칙」 제3조(통장·이장의 임명)에 의거 처인구 남사읍 이장을 아래와 같이 공고하오니, 관심있는 주민 여러분의 많은 참여 바랍니다.\n\n○ 공고기간: 2026. 12. 15.(화) ~ 2026. 12. 28.(월) [14일간]\n○ 공고방법: 남사읍행정복지센터 홈페이지 및 게시판, 마을 게시판 등 게시\n○ 모집대상: 통삼1리\n○ 접수장소: 남사읍행정복지센터(☎031-6193-5641)\n○ 지원자격: 공고일 현재 해당 리에 2년 이상 주민등록을 두고 상시 거주하는 주민(재외국민 제외)\n○ 제출서류: 이장후보자 지원신청서, 주민추천서, 자기소개서, 기타 증빙 서류 등",
+"imgs": [],
+"files": [
+{
+"name": "이장 후보자 제출서식 각 1부.hwpx",
+"url": "https://eminwon.yongin.go.kr/emwp/jsp/ofr/FileDown.jsp?user_file_nm=%EC%9D%B4%EC%9E%A5+%ED%9B%84%EB%B3%B4%EC%9E%90+%EC%A0%9C%EC%B6%9C%EC%84%9C%EC%8B%9D+%EA%B0%81+1%EB%B6%80.hwpx&sys_file_nm=%EC%9D%B4%EC%9E%A5+%ED%9B%84%EB%B3%B4%EC%9E%90+%EC%A0%9C%EC%B6%9C%EC%84%9C%EC%8B%9D+%EA%B0%81+1%EB%B6%80_ofr_ofr_NJR4Ai%40sc75A5wC0_20261214174938023_2.hwpx&file_path=%2Fntishome%2Ffile%2Fupload%2Fofr%2Fofr%2F20261214"
+},
+{
+"name": "2027년 남사읍 이장 모집 공고문(통삼1리).pdf",
+"url": "https://eminwon.yongin.go.kr/emwp/jsp/ofr/FileDown.jsp?user_file_nm=2027%EB%85%84+%EB%82%A8%EC%82%AC%EC%9D%8D+%EC%9D%B4%EC%9E%A5+%EB%AA%A8%EC%A7%91+%EA%B3%B5%EA%B3%A0%EB%AC%B8%28%ED%86%B5%EC%82%BC1%EB%A6%AC%29.pdf&sys_file_nm=2027%EB%85%84+%EB%82%A8%EC%82%AC%EC%9D%8D+%EC%9D%B4%EC%9E%A5+%EB%AA%A8%EC%A7%91+%EA%B3%B5%EA%B3%A0%EB%AC%B8%28%ED%86%B5%EC%82%BC1%EB%A6%AC%29_ofr_ofr_NJR4Ai%40sc75A5wC0_20261214174938023_3.pdf&file_path=%2Fntishome%2Ffile%2Fupload%2Fofr%2Fofr%2F20261214"
+}
+],
+"info": [
+[
+"고시공고번호",
+"용인시 처인구 남사읍 공고 제2026-65호"
+],
+[
+"등록일",
+"2026-12-14"
+],
+[
+"담당부서",
+"남사읍"
+],
+[
+"담당자/연락처",
+"백인수 / 031-6193-5641"
+]
+],
+"license": "용인특례시 고시·공고(새올) · 고시·공고는 저작권 보호 대상이 아님(저작권법 7조)",
 "at": "2026-12-14",
 "v": 2
 },
@@ -2052,30 +2109,6 @@
 "at": "2026-11-19",
 "v": 2
 },
-"https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261119152350889": {
-"text": "공정무역 인식 제고 및 네크워크의 장을 조성하기 위해\n「제8회 대한민국 사회연대경제 박람회 및 국제컨퍼런스」와 연계하여 「2026년 경기도 공정무역 포트나잇」행사를 아래와 같이 개최합니다.\n\n□ 공정무역 특별관\n○ 슬 로 건 : 공정한 오늘, 함께 만드는 내일\n○ 일시/장소 : 2026. 11. 27.(금) ~ 29.(일) / 킨텍스 제1전시장 hall 5\n○ 내 용 : 전시, 체험, 판매 부스 운영\n- 공정무역 전시 및 체험, 퀴즈 등을 통한 도민 참여형 특별관 조성\n\n□ 공정무역 포럼\n○ 일자/장소 : 2026. 11. 28.(토) 14:00 ~ 17:00 / 킨텍스 제1전시장 305호 회의실\n○ 포럼주제 : 사회연대경제를 기반으로 한 로컬페어트레이드 제도화 가능한가?\n○ 사전등록 : https://apply.event-us.kr/kssefair/event/137892/applicant?GroupId=Group57",
-"imgs": [
-"https://www.yongin.go.kr/component/file/ND_fileDownload.do?q_fileSn=527127&q_fileId=6bcf3ca1-fafc-48c8-a8a5-c53b58f026cc"
-],
-"files": [],
-"license": "용인특례시 · 공공누리 제1유형(출처표시)",
-"at": "2026-11-19",
-"v": 2
-},
-"https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261119125010160": {
-"text": "(재)용인문화재단의 선임직 임원(비상임 감사)을 붙임과 같이 모집하오니\n관심있는 분들의 많은 참여 바랍니다.\n※ 자세한 사항은 첨부파일을 확인해 주시기 바랍니다. (문의 : 용인문화재단 기획조정팀 031-260-3309)",
-"imgs": [],
-"files": [
-{
-"name": "(붙임)(재)용인문화재단 선임직 임원(비상임 감사) 모집 공고문.hwp",
-"url": "https://www.yongin.go.kr/component/file/ND_fileDownload.do?q_fileSn=527108&q_fileId=96be3253-1b8a-4740-b1ec-f3ecc1ca4e53",
-"view": "https://www.yongin.go.kr/home/preview.jsp?f=/upload/bbs/2026/11/19/d016c52d-09fd-45f2-82eb-6ca1f586a513.hwp&sn=527108&id=96be3253-1b8a-4740-b1ec-f3ecc1ca4e53&rs=/webcontent/convert/"
-}
-],
-"license": "용인특례시 · 공공누리 제1유형(출처표시)",
-"at": "2026-11-19",
-"v": 2
-},
 "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261118080613601": {
 "text": "- 8개 단지 감사 후 지적한 189건 수록…법령 위반과 주민 간 분쟁 예방 위해 -\n\n용인특례시 처인구는 공동주택에서 반복적으로 발생하는 법령 위반 사례를 줄이고 입주민 간 분쟁도 예방하도록 돕기 위해 ‘공동주택 관리감사 사례집’을 제작했다고 17일 밝혔다.\n\n최근 지역 내 신규 공동주택이 급증하면서 발생하는 공동주택 내 다양한 불편 사항을 사전에 확인해 단지를 투명하게 관리하도록 도우려는 것이다.\n\n사례집에는 구가 2023년부터 2026년까지 지역 내 8개 단지의 공동주택 관리감사에서 지적한 189개 항목을 일목요연하게 정리한 34개의 질의응답이 담겼다.\n\n구체적으로 ▲관리비와 잡수입 공개 ▲입주자대표회의 운영과 선거관리 ▲장기수선계획과 장기수선충당금 ▲사업자 선정 및 계약 ▲시설물 안전관리 등으로 구성됐다.\n\n공동주택 입주민들의 이해도를 높이기 위해 ‘회의 결과만 공개하면 회의록은 공개하지 않아도 되는지’, ‘장기수선충당금은 먼저 쓰고 나중에 승인받아도 되는지’, ‘기존 업체와 재계약할 때 주민 의견을 받아야 하는지’ 등 관리 현장에서 궁금해하는 내용도 질문으로 담았다.\n\n구는 또 실제 감사 사례와 관계 법령, 개선 방향, 참고 자료를 한 장에 담아 함께 한눈에 다양한 정보를 확인하도록 했다. 자체 점검에 활용할 수 있는 20개 항목의 자율 점검표도 수록했다.\n\n구는 지역 내 의무관리대상 공동주택 관리주체에 공문으로 이번 사례집의 전자파일(PDF)을 보내고, 처인구청 누리집(www.cheoingu.go.kr)에도 게시해 시민 누구나 열람할 수 있도록 할 예정이다.\n\n구 관계자는 “처인구에서 최근 신규로 입주한 공동주택이 늘어나면서 다양한 불편 민원도 많이 접수됐는데, 입주민과 관리주체가 사전에 문제를 예방하는데 도움을 주기 위해 이번 사례집을 제작했다”며 “단지 내 게시판 등을 통해 입주민에게 주요 내용을 안내하고 자체 점검에 활용해주기 바란다”고 말했다.",
 "imgs": [
@@ -3460,37 +3493,6 @@
 "at": "2026-11-07",
 "v": 2
 },
-"https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=644895": {
-"text": "우리시 처인구 이동읍 송전리 805-2번지 일원 송전3지구 도시개발구역 내 도시계획시설 (공원 : 근린공원)에 대하여,「도시공원 및 녹지 등에 관한 법률」제16조의2 「국토의 계획 및 이용에 관한 법률」제30조 규정에 따라 공원조성계획을 아래와 같이 결정 고시합니다.",
-"imgs": [],
-"files": [
-{
-"name": "용인시_2026-474_2026-08-24_송전3지구근린공원_조성계획총괄도.jpg",
-"url": ""
-},
-{
-"name": "용인시고시제2026-474호.pdf",
-"url": ""
-}
-],
-"info": [
-[
-"고시번호",
-"경기도 용인시 고시 제2026-474호"
-],
-[
-"담당기관",
-"용인시"
-],
-[
-"고시일",
-"2026-08-24"
-]
-],
-"license": "토지이음(국토교통부) 고시정보 · 고시·공고는 저작권 보호 대상이 아님(저작권법 7조)",
-"at": "2026-11-15",
-"v": 2
-},
 "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=146942": {
 "text": "우리시 처인구 이동읍 송전리 805-2번지 일원 송전3지구 도시개발구역 내 도시계획시설 (공원 : 근린공원)에 대하여,「도시공원 및 녹지 등에 관한 법률」제16조의2 「국토의 계획 및 이용에 관한 법률」제30조 규정에 따라 공원조성계획을 아래와 같이 결정 고시합니다.",
 "imgs": [],
@@ -4007,6 +4009,41 @@
 ],
 "license": "용인특례시 고시·공고(새올) · 고시·공고는 저작권 보호 대상이 아님(저작권법 7조)",
 "at": "2026-10-29",
+"v": 2
+},
+"https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=140268": {
+"text": "용인시에서 사업 추진 중인 「이동2구역 주거환경개선사업」에 편입되는 토지와 지장물 등에 대하여 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제15조 규정에 따라 다음과 같이 공고하오니, 토지(물건)소유자 및 관계인께서는 기간 내에 열람하시고 토지(물건)조서 등의 내용에 대하여 이의가 있을 경우에는 서면으로 이의신청서를 제출하여 주시기 바랍니다.",
+"imgs": [],
+"files": [
+{
+"name": "토지조서 및 물건조서(이동2구역 주거환경개선사업).xlsx",
+"url": "https://eminwon.yongin.go.kr/emwp/jsp/ofr/FileDown.jsp?user_file_nm=%ED%86%A0%EC%A7%80%EC%A1%B0%EC%84%9C+%EB%B0%8F+%EB%AC%BC%EA%B1%B4%EC%A1%B0%EC%84%9C%28%EC%9D%B4%EB%8F%992%EA%B5%AC%EC%97%AD+%EC%A3%BC%EA%B1%B0%ED%99%98%EA%B2%BD%EA%B0%9C%EC%84%A0%EC%82%AC%EC%97%85%29.xlsx&sys_file_nm=%ED%86%A0%EC%A7%80%EC%A1%B0%EC%84%9C+%EB%B0%8F+%EB%AC%BC%EA%B1%B4%EC%A1%B0%EC%84%9C%28%EC%9D%B4%EB%8F%992%EA%B5%AC%EC%97%AD+%EC%A3%BC%EA%B1%B0%ED%99%98%EA%B2%BD%EA%B0%9C%EC%84%A0%EC%82%AC%EC%97%85%29_ofr_ofr_a6jHHNIp3lKjjANN_20260121111156428_2.xlsx&file_path=%2Fntishome%2Ffile%2Fupload%2Fofr%2Fofr%2F20260121"
+},
+{
+"name": "보상계획공고 및 토지출입 공고(이동2구역 주거환경개선사업).hwp",
+"url": "https://eminwon.yongin.go.kr/emwp/jsp/ofr/FileDown.jsp?user_file_nm=%EB%B3%B4%EC%83%81%EA%B3%84%ED%9A%8D%EA%B3%B5%EA%B3%A0+%EB%B0%8F+%ED%86%A0%EC%A7%80%EC%B6%9C%EC%9E%85+%EA%B3%B5%EA%B3%A0%28%EC%9D%B4%EB%8F%992%EA%B5%AC%EC%97%AD+%EC%A3%BC%EA%B1%B0%ED%99%98%EA%B2%BD%EA%B0%9C%EC%84%A0%EC%82%AC%EC%97%85%29.hwp&sys_file_nm=%EB%B3%B4%EC%83%81%EA%B3%84%ED%9A%8D%EA%B3%B5%EA%B3%A0+%EB%B0%8F+%ED%86%A0%EC%A7%80%EC%B6%9C%EC%9E%85+%EA%B3%B5%EA%B3%A0%28%EC%9D%B4%EB%8F%992%EA%B5%AC%EC%97%AD+%EC%A3%BC%EA%B1%B0%ED%99%98%EA%B2%BD%EA%B0%9C%EC%84%A0%EC%82%AC%EC%97%85%29_ofr_ofr_a6jHHNIp3lKjjANN_20260121111156428_3.hwp&file_path=%2Fntishome%2Ffile%2Fupload%2Fofr%2Fofr%2F20260121"
+}
+],
+"info": [
+[
+"고시공고번호",
+"용인시 공고 제2026-306호"
+],
+[
+"등록일",
+"2026-01-26"
+],
+[
+"담당부서",
+"주택정비과"
+],
+[
+"담당자/연락처",
+"유성민 / 031-6193-3232"
+]
+],
+"license": "용인특례시 고시·공고(새올) · 고시·공고는 저작권 보호 대상이 아님(저작권법 7조)",
+"at": "2026-12-14",
 "v": 2
 },
 "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=140125": {
