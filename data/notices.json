@@ -1,7 +1,97 @@
 {
- "updated_at": "2026-12-14T06:49+09:00",
+ "updated_at": "2026-12-14T09:51+09:00",
  "errors": [],
  "items": [
+  {
+   "src": "용인시 보도자료",
+   "date": "2026-12-14",
+   "org": "용인특례시",
+   "no": "",
+   "title": "용인특례시 처인구, 공동주택 주민 생활민원 재점검",
+   "scope": "town",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261214082934269"
+  },
+  {
+   "src": "용인시 보도자료",
+   "date": "2026-12-14",
+   "org": "용인특례시",
+   "no": "",
+   "title": "용인특례시, 내년 임신 지원금 30→50만 원으로 확대",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261214082731619"
+  },
+  {
+   "src": "용인시 보도자료",
+   "date": "2026-12-14",
+   "org": "용인특례시",
+   "no": "",
+   "title": "용인특례시, 용인시장학재단 창립 25주년 기념식 개최",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261214082545324"
+  },
+  {
+   "src": "용인시 보도자료",
+   "date": "2026-12-14",
+   "org": "용인특례시",
+   "no": "",
+   "title": "용인특례시, 처인장애인복지관 ‘우리동네 온기가득 송년회’ 개최",
+   "scope": "town",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261214082515948"
+  },
+  {
+   "src": "용인시 보도자료",
+   "date": "2026-12-14",
+   "org": "용인특례시",
+   "no": "",
+   "title": "용인특례시, 처인구 경로당 31곳 시설 안전 점검",
+   "scope": "town",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261214082026608"
+  },
+  {
+   "src": "용인시 보도자료",
+   "date": "2026-12-14",
+   "org": "용인특례시",
+   "no": "",
+   "title": "용인특례시, 자치분권시민협의회 제2차 회의 개최",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261214082011392"
+  },
+  {
+   "src": "용인시 보도자료",
+   "date": "2026-12-14",
+   "org": "용인특례시",
+   "no": "",
+   "title": "용인특례시, 용인중앙시장에서 ‘인공지능 전자 광고판’ 운영",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261214081801370"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-14",
+   "org": "용인특례시 세정과",
+   "no": "",
+   "title": "2026년 12월 정기분 자동차세 납부안내",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261214092916074"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-14",
+   "org": "용인특례시 보건정책과",
+   "no": "",
+   "title": "[보건소] 용인시민 건강진단결과서(구 보건증) 수수료 무료 (2027년 1월 1일부터 시행)",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261214092038483"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-14",
+   "org": "용인특례시 기술지원과",
+   "no": "",
+   "title": "[농업기술] [정보화교육] 1월 - 3월 교육생 모집",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1018&q_clCode=2&q_bbscttSn=20261214091810078"
+  },
   {
    "src": "용인시 공지",
    "date": "2026-12-12",
@@ -1231,15 +1321,6 @@
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1018&q_clCode=2&q_bbscttSn=20261123093907922"
   },
   {
-   "src": "처인구 소식",
-   "date": "2026-11-23",
-   "org": "처인구 도시미관과",
-   "no": "",
-   "title": "처인구 소식! 소나무재선충병 예방 나무주사 실시",
-   "scope": "town",
-   "url": "https://www.cheoingu.go.kr/home/promotionView.do?brd_no=85243&brd_mgrno=366&menu_no=1683"
-  },
-  {
    "src": "용인시 카카오채널",
    "date": "2026-11-23",
    "org": "용인특례시 카카오톡 채널",
@@ -1344,15 +1425,6 @@
    "title": "(재)용인문화재단 선임직 임원(비상임 감사) 모집 공고",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261119125010160"
-  },
-  {
-   "src": "용인시 공지",
-   "date": "2026-11-19",
-   "org": "용인특례시 민원여권과",
-   "no": "",
-   "title": "※ 등기사항증명서 등 수수료 인상 안내 ※",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261119093804246"
   },
   {
    "src": "용인시 보도자료",
