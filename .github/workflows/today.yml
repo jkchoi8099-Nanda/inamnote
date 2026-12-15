@@ -2,6 +2,7 @@
 # 30분마다 공공데이터를 받아 data/today.json을 바꾸고, 바뀌었을 때만 커밋한다(GitHub Pages가 자동 반영).
 # 저장소 Settings > Secrets and variables > Actions 에 DATA_GO_KR_KEY(공공데이터포털 Decoding 키)를 넣는다.
 # 다섯 소스가 전부 실패하거나 키가 없으면 실패로 끝난다 → GitHub가 저장소 주인에게 메일을 보낸다(2026-10-14).
+# 단 전부 '시간 초과'면 마지막으로 받은 지 3시간이 넘었을 때만 실패로 친다(2026-12-15, 잠깐 끊김 메일 폭탄 방지).
 # 해외 서버(Modal)에서 apis.data.go.kr 접속 확인 2026-10-14. GitHub 서버에서의 실제 실행은 공개 뒤 첫 수동 실행으로 확인한다.
 name: today
 on:

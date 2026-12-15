@@ -298,8 +298,31 @@ def main():
             print("실패:", name, e, file=sys.stderr)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
-    # 전부 실패면(키 만료·해외 접속 차단 등) 실패로 끝낸다 → Actions 실패 메일. 일부 실패는 화면이 ok=false로 보여 준다
-    return 0 if any(v["ok"] for v in out["sources"].values()) else 1
+    # 일부 실패는 화면이 ok=false로 보여 준다
+    return exit_code(out["sources"], now_kst())
+
+
+# 전부 시간 초과(공공데이터포털이 잠깐 안 받음)는 다음 실행이 받아 온다. 12-11~15 하루 2~5번 이렇게 실패해 메일이 쌓였다.
+# 그래서 마지막으로 받은 지 STALE_HOURS가 넘었을 때만 실패 메일을 보낸다. 시간 초과가 아닌 오류(키 만료 등)는 바로 실패.
+STALE_HOURS = 3
+
+
+def exit_code(sources, now):
+    if any(v["ok"] for v in sources.values()):
+        return 0
+    errors = [v.get("error") or "" for v in sources.values()]
+    if not all("timed out" in e or "timeout" in e.lower() for e in errors):
+        return 1
+    times = []
+    for v in sources.values():
+        try:
+            times.append(datetime.fromisoformat(v["at"]))
+        except (TypeError, ValueError, KeyError):
+            pass
+    if times and now - max(times) < timedelta(hours=STALE_HOURS):
+        print("전부 시간 초과지만 %s에 받은 값이 있어 이번은 넘어간다" % max(times).isoformat(timespec="minutes"), file=sys.stderr)
+        return 0
+    return 1
 
 
 if __name__ == "__main__":
