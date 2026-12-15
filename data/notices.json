@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T15:34+09:00",
+ "updated_at": "2026-12-15T18:50+09:00",
  "errors": [],
  "items": [
   {
@@ -55,6 +55,24 @@
    "title": "용인특례시, 내년 3월까지 ‘제8차 미세먼지 계절관리제’ 시행",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261215074531238"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-15",
+   "org": "용인특례시 행정과",
+   "no": "",
+   "title": "2027년 용인시 동계 대학생 행정체험연수 추첨결과 게시",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261215180013552"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-15",
+   "org": "용인특례시 장애인복지과",
+   "no": "",
+   "title": "사랑의달팽이 협력 청각장애인 '인공달팽이관수술 및 외부장치교체 지원사업' 안내 및 홍보",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261215174255044"
   },
   {
    "src": "용인시 공지",
@@ -1470,24 +1488,6 @@
    "title": "2027년 노인일자리 및 사회활동 지원사업 참여자 모집 안내",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261120150701256"
-  },
-  {
-   "src": "용인시 공지",
-   "date": "2026-11-20",
-   "org": "용인특례시 건강증진과",
-   "no": "",
-   "title": "[보건소] 2026년 12월 요양원(성인) 식단표",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1019&q_clCode=1&q_bbscttSn=20261120131254098&q_category=main"
-  },
-  {
-   "src": "용인시 공지",
-   "date": "2026-11-20",
-   "org": "용인특례시 건강증진과",
-   "no": "",
-   "title": "[보건소] 2026년 12월 미취학 어린이 식단표",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1019&q_clCode=1&q_bbscttSn=20261120131205822&q_category=main"
   },
   {
    "src": "용인시 고시·공고",
