@@ -141,6 +141,8 @@
   var AREA_TAG = { yongin: '용인시 혜택', gg: '경기도 혜택', nation: '전국 혜택' };
   // notices.html key()와 같은 계산(원문 주소로 만든 짧은 키)
   var nkey = function (u) { var h = 5381; for (var i = 0; i < u.length; i++) h = (h * 33 + u.charCodeAt(i)) >>> 0; return h.toString(36); };
+  // 기사(feed.json) 한 건의 짧은 키 — 같은 기사 주소를 두 소식이 쓰기도 해서 날짜까지 넣는다
+  var akey = function (i) { return nkey(i.url + '#' + i.date); };
   var clean = function (t) { return String(t).replace(/^\[(신규|변경|폐지)\]\s*/, ''); };
   // 혜택 하나 → 혜택 화면 읽기 창(#b=서비스ID, 2026-10-23). 뒤에 깔린 목록은 그 혜택 이름으로 찾은 채로
   var benHref = function (x) { return 'benefits.html?area=' + x.area + '&q=' + encodeURIComponent(x.name) + (x.id ? '#b=' + x.id : ''); };
@@ -168,9 +170,10 @@
         meta: (edu ? '교육 ' + md(x.start) + (x.end ? ' · 신청 ' + md(x.end) + '까지' : '')
           : '접수 ' + md(x.start) + (x.end ? '~' + md(x.end) : ' · 상시 접수')) + ' · ' + esc(x.org) });
     });
+    // 기사도 원문 사이트를 새 창으로 열지 않고 소식 화면 읽기 창(news.html#a=키)에서 본다(2026-12-16 사용자)
     articles.forEach(function (i) {
       var t = TYPE[i.type] || TYPE.news, b = BADGE[i.badge] || BADGE.warn;
-      rows.push({ date: i.date, rank: 2, tag: t[1], cls: t[0], title: i.title, href: i.url, ext: true,
+      rows.push({ date: i.date, rank: 2, tag: t[1], cls: t[0], title: i.title, href: 'news.html#a=' + akey(i),
         meta: '<span class="badge ' + b[0] + '">' + b[1] + '</span>' + esc(i.source) });
     });
     return rows.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : a.rank - b.rank; });
@@ -223,6 +226,64 @@
   var alwaysN = $('always-n'), AL = (window.BENEFITS_RECENT && window.BENEFITS_RECENT.always) || [];
   if (alwaysN && AL.length) alwaysN.textContent = ' ' + AL.length + '건';
 
+  /* 기사 읽기 창(news.html, 2026-12-16 사용자 "글 누르면 새 창으로 열지 말고 이남노트 안에서 볼 수 있게").
+     notices.html 읽기 창과 같은 흐름: 주소 끝 #a=키로 열고, 휴대폰 뒤로가기·'소식' 버튼·Esc로 닫는다.
+     원문 기사는 같은 탭으로 열어 뒤로가기로 돌아온다. 본문은 운영자가 원문과 대조해 쓴 feed.json 요약이다. */
+  function articleReader(items) {
+    var rd = $('rd'), rdIn = $('rd-in'), main = document.querySelector('main');
+    if (!rd || !rdIn) return;
+    var openKey = null, closing = false, lastY = 0;
+    var fill = function (i) {
+      var t = TYPE[i.type] || TYPE.news, b = BADGE[i.badge] || BADGE.warn;
+      rdIn.innerHTML = '<span class="top"><span class="t ' + t[0] + '">' + esc(t[1]) + '</span><span class="badge ' + b[0] + '">' + b[1] + '</span><span class="num">' + esc(i.date_label || dotDate(i.date)) + '</span></span>' +
+        '<h2 id="rd-title">' + esc(i.title) + '</h2><p class="org">출처: ' + esc(i.source) + '</p>' +
+        '<div class="rd-body"><p>' + esc(i.body) + '</p></div>' +
+        '<a class="rd-go" href="' + esc(i.url) + '" rel="noopener">원문 기사 보기</a>' +
+        '<p class="rd-src">이남노트 운영자가 원문을 읽고 요약했어요. 일정·기한·신청 방법은 꼭 원문에서 확인하세요.</p>';
+    };
+    var route = function () {
+      var m = location.hash.match(/^#a=([a-z0-9]+)$/), k = m && m[1];
+      var x = null;
+      if (k) for (var n = 0; n < items.length; n++) if (akey(items[n]) === k) { x = items[n]; break; }
+      closing = false;
+      if (!x) {
+        if (!rd.hidden) {
+          rd.hidden = true; if (main) main.inert = false; document.body.style.overflow = '';
+          var st = history.state;
+          scrollTo(0, st && st.y != null ? st.y : lastY);
+        }
+        openKey = null;
+        return;
+      }
+      if (openKey === k && !rd.hidden) return;  // popstate와 hashchange가 함께 와도 한 번만
+      if (rd.hidden) lastY = scrollY;
+      openKey = k;
+      rd.hidden = false; if (main) main.inert = true; rd.scrollTop = 0; document.body.style.overflow = 'hidden';
+      fill(x);
+      $('rd-back').focus({ preventScroll: true });
+    };
+    $('news-cards').addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[data-akey]');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      history.replaceState(Object.assign({}, history.state || {}, { y: scrollY }), '');
+      history.pushState({ reader: true }, '', '#a=' + a.getAttribute('data-akey'));
+      route();
+    });
+    // 카드에서 열었으면 뒤로가기와 똑같이, 첫 화면·공유 주소로 바로 들어왔으면 #a=만 지운다
+    var close = function () {
+      if (closing) return;
+      closing = true;
+      if (history.state && history.state.reader) history.back();
+      else { history.replaceState(null, '', location.pathname + location.search); route(); }
+    };
+    $('rd-back').addEventListener('click', close);
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' && !rd.hidden) close(); });
+    addEventListener('popstate', route);
+    addEventListener('hashchange', route);
+    route();
+  }
+
   var feedEl = $('feed'), cardsEl = $('news-cards');
   if (feedEl || cardsEl) {
     load('data/feed.json').then(function (f) {
@@ -231,13 +292,16 @@
       if (cardsEl) {
         cardsEl.innerHTML = items.map(function (i) {
           var b = BADGE[i.badge] || BADGE.warn;
-          return '<li class="card"><span class="date">' + esc(i.date_label || dotDate(i.date)) + '</span><h3>' + esc(i.title) + '</h3><p>' + esc(i.body) + '</p>' +
-            '<div class="meta"><span class="badge ' + b[0] + '">' + b[1] + '</span><span class="src">출처: <a href="' + esc(i.url) + '" rel="noopener" target="_blank">' + esc(i.source) + '</a></span></div></li>';
+          return '<li class="card"><span class="date">' + esc(i.date_label || dotDate(i.date)) + '</span><h3><a href="#a=' + akey(i) + '" data-akey="' + akey(i) + '">' + esc(i.title) + '</a></h3><p>' + esc(i.body) + '</p>' +
+            '<div class="meta"><span class="badge ' + b[0] + '">' + b[1] + '</span><span class="src">출처: <a href="' + esc(i.url) + '" rel="noopener">' + esc(i.source) + '</a></span></div></li>';
         }).join('');
+        articleReader(items);
       }
     }).catch(function () {
       // 기사(feed.json)를 못 받아도 공식 소식·혜택은 이미 이 화면에 있다 → 그것만으로 그린다
       if (feedEl) drawFeed(feedEl, feedRows([]), parseInt(feedEl.getAttribute('data-limit') || '8', 10));
+      // 소식 화면은 '불러오는 중…'에 멈추지 않게 알린다(읽기 창도 기사 내용이 있어야 열린다 — 2026-12-16 Codex 검수)
+      if (cardsEl) cardsEl.innerHTML = '<li class="card"><p>소식을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p></li>';
     });
   }
 })();
