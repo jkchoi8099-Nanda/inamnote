@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-17T04:30+09:00",
- "total": 10860,
+ "updated_at": "2026-12-17T06:50+09:00",
+ "total": 10858,
  "who": [
   [
    "kid",
@@ -51,7 +51,7 @@
     "dis",
     "low"
    ],
-   "views": 1895,
+   "views": 1899,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1000002&bnefType=all&svcId=405000000628"
   },
   {
@@ -71,7 +71,7 @@
    "tags": [
     "low"
    ],
-   "views": 1461,
+   "views": 1465,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1000077&bnefType=all&svcId=405000000629"
   },
   {
@@ -93,7 +93,7 @@
     "young",
     "low"
    ],
-   "views": 7682,
+   "views": 7715,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1001611&bnefType=all&svcId=405000000631"
   },
   {
@@ -113,7 +113,7 @@
    "tags": [
     "kid"
    ],
-   "views": 1636,
+   "views": 1640,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1001612&bnefType=all&svcId=405000000632"
   },
   {
@@ -131,7 +131,7 @@
    "tel": "용인시 장학재단/031-6193-4823",
    "kind": "현금(장학금)",
    "tags": [],
-   "views": 1559,
+   "views": 1563,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1001613&bnefType=all&svcId=405000000633"
   },
   {
@@ -151,7 +151,7 @@
    "tags": [
     "dis"
    ],
-   "views": 1464,
+   "views": 1467,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1001614&bnefType=all&svcId=405000000634"
   },
   {
@@ -172,7 +172,7 @@
     "dis",
     "low"
    ],
-   "views": 1612,
+   "views": 1616,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1001615&bnefType=all&svcId=405000000635"
   },
   {
@@ -192,7 +192,7 @@
    "tags": [
     "low"
    ],
-   "views": 3441,
+   "views": 3453,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1001616&bnefType=all&svcId=405000000636"
   },
   {
@@ -212,7 +212,7 @@
    "tags": [
     "old"
    ],
-   "views": 2535,
+   "views": 2538,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1001619&bnefType=all&svcId=405000000639"
   },
   {
@@ -230,7 +230,7 @@
    "tel": "복지정책과/031-6193-3133",
    "kind": "현금",
    "tags": [],
-   "views": 2009,
+   "views": 2013,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1003537&bnefType=all&svcId=405000000640"
   },
   {
@@ -251,7 +251,7 @@
     "kid",
     "dis"
    ],
-   "views": 1465,
+   "views": 1470,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1003836&bnefType=all&svcId=405000000641"
   },
   {
@@ -272,7 +272,7 @@
     "kid",
     "low"
    ],
-   "views": 1463,
+   "views": 1468,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1003972&bnefType=all&svcId=405000000644"
   },
   {
@@ -292,7 +292,7 @@
    "tags": [
     "kid"
    ],
-   "views": 2602,
+   "views": 2607,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1004059&bnefType=all&svcId=405000000645"
   },
   {
@@ -312,7 +312,7 @@
    "tags": [
     "kid"
    ],
-   "views": 1452,
+   "views": 1456,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1004312&bnefType=all&svcId=405000000647"
   },
   {
@@ -333,7 +333,7 @@
     "dis",
     "low"
    ],
-   "views": 6263,
+   "views": 6269,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1004786&bnefType=all&svcId=405000000649"
   },
   {
@@ -354,7 +354,7 @@
     "kid",
     "biz"
    ],
-   "views": 2094,
+   "views": 2098,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1005523&bnefType=all&svcId=405000000651"
   },
   {
@@ -374,7 +374,7 @@
    "tags": [
     "kid"
    ],
-   "views": 1457,
+   "views": 1460,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1005656&bnefType=all&svcId=405000000652"
   },
   {
@@ -392,7 +392,7 @@
    "tel": "자치분권과/031-6193-2638",
    "kind": "현금",
    "tags": [],
-   "views": 1503,
+   "views": 1505,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1005863&bnefType=all&svcId=405000000654"
   },
   {
@@ -412,7 +412,7 @@
    "tags": [
     "kid"
    ],
-   "views": 19723,
+   "views": 19795,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1005864&bnefType=all&svcId=405000000655"
   },
   {
@@ -432,7 +432,7 @@
    "tags": [
     "kid"
    ],
-   "views": 1452,
+   "views": 1455,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1005870&bnefType=all&svcId=405000000656"
   },
   {
@@ -452,7 +452,7 @@
    "tags": [
     "dis"
    ],
-   "views": 1461,
+   "views": 1463,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1005874&bnefType=all&svcId=405000000657"
   },
   {
@@ -472,7 +472,7 @@
    "tags": [
     "kid"
    ],
-   "views": 1320,
+   "views": 1324,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1006077&bnefType=all&svcId=405000000658"
   },
   {
@@ -492,7 +492,7 @@
    "tags": [
     "kid"
    ],
-   "views": 1393,
+   "views": 1397,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1006138&bnefType=all&svcId=405000000659"
   },
   {
@@ -512,7 +512,7 @@
    "tags": [
     "kid"
    ],
-   "views": 1645,
+   "views": 1648,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1006282&bnefType=all&svcId=405000000660"
   },
   {
@@ -532,7 +532,7 @@
    "tags": [
     "young"
    ],
-   "views": 1872,
+   "views": 1877,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1006501&bnefType=all&svcId=405000000661"
   },
   {
@@ -552,7 +552,7 @@
    "tags": [
     "dis"
    ],
-   "views": 1653,
+   "views": 1657,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=809767&bnefType=all&svcId=405000000665"
   },
   {
@@ -572,7 +572,7 @@
    "tags": [
     "kid"
    ],
-   "views": 1975,
+   "views": 1986,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2108801&bnefType=all&svcId=405000000671"
   },
   {
@@ -593,7 +593,7 @@
     "kid",
     "dis"
    ],
-   "views": 1348,
+   "views": 1352,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2110202&bnefType=all&svcId=405000000672"
   },
   {
@@ -611,7 +611,7 @@
    "tel": "처인구보건소/031-6193-0171||처인구보건소/031-6193-0175",
    "kind": "현금",
    "tags": [],
-   "views": 3737,
+   "views": 3742,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2113206&bnefType=all&svcId=405000000675"
   },
   {
@@ -631,7 +631,7 @@
    "tags": [
     "kid"
    ],
-   "views": 142918,
+   "views": 142996,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2115604&bnefType=all&svcId=405000000678"
   },
   {
@@ -649,7 +649,7 @@
    "tel": "처인구보건소/031-6193-0171||처인구보건소/031-6193-0175",
    "kind": "현금",
    "tags": [],
-   "views": 2065,
+   "views": 2068,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2121109&bnefType=all&svcId=405000000685"
   },
   {
@@ -669,7 +669,7 @@
    "tags": [
     "kid"
    ],
-   "views": 9436,
+   "views": 9453,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2126401&bnefType=all&svcId=405000000689"
   },
   {
@@ -687,7 +687,7 @@
    "tel": "기타/1522-3556",
    "kind": "현금(보험)",
    "tags": [],
-   "views": 4156,
+   "views": 4161,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128707&bnefType=all&svcId=405000000690"
   },
   {
@@ -707,7 +707,7 @@
    "tags": [
     "dis"
    ],
-   "views": 4129,
+   "views": 4134,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2109508&bnefType=all&svcId=O00009400001"
   },
   {
@@ -727,7 +727,7 @@
    "tags": [
     "kid"
    ],
-   "views": 19721,
+   "views": 19724,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1000205&bnefType=all&svcId=641000000111"
   },
   {
@@ -745,7 +745,7 @@
    "tel": "택시교통과/031-8030-3612",
    "kind": "현금",
    "tags": [],
-   "views": 1975,
+   "views": 1979,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1000464&bnefType=all&svcId=641000000113"
   },
   {
@@ -766,7 +766,7 @@
     "old",
     "low"
    ],
-   "views": 2435,
+   "views": 2440,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1000484&bnefType=all&svcId=641000000114"
   },
   {
@@ -787,7 +787,7 @@
     "dis",
     "low"
    ],
-   "views": 5862,
+   "views": 5865,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1000764&bnefType=all&svcId=641000000115"
   },
   {
@@ -810,7 +810,7 @@
     "dis",
     "low"
    ],
-   "views": 3108,
+   "views": 3111,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1000792&bnefType=all&svcId=641000000116"
   },
   {
@@ -828,7 +828,7 @@
    "tel": "수원시/031-5191-3313||고양시/031-8075-4604||용인시/031-6193-3465||성남…",
    "kind": "기타",
    "tags": [],
-   "views": 4366,
+   "views": 4372,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1000940&bnefType=all&svcId=641000000117"
   },
   {
@@ -848,7 +848,7 @@
    "tags": [
     "farm"
    ],
-   "views": 5249,
+   "views": 5276,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1001102&bnefType=all&svcId=641000000120"
   },
   {
@@ -866,7 +866,7 @@
    "tel": "택시교통과/031-8030-3612",
    "kind": "현금",
    "tags": [],
-   "views": 3251,
+   "views": 3254,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1001220&bnefType=all&svcId=641000000121"
   },
   {
@@ -886,7 +886,7 @@
    "tags": [
     "kid"
    ],
-   "views": 2791,
+   "views": 2794,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1001231&bnefType=all&svcId=641000000122"
   },
   {
@@ -907,7 +907,7 @@
     "young",
     "low"
    ],
-   "views": 3888,
+   "views": 3892,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002017&bnefType=all&svcId=641000000124"
   },
   {
@@ -930,7 +930,7 @@
     "dis",
     "low"
    ],
-   "views": 3497,
+   "views": 3509,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002029&bnefType=all&svcId=641000000125"
   },
   {
@@ -948,7 +948,7 @@
    "tel": "청소년과/031-8008-2575",
    "kind": "현금",
    "tags": [],
-   "views": 2549,
+   "views": 2553,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002031&bnefType=all&svcId=641000000127"
   },
   {
@@ -968,7 +968,7 @@
    "tags": [
     "low"
    ],
-   "views": 1658,
+   "views": 1661,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002032&bnefType=all&svcId=641000000128"
   },
   {
@@ -988,7 +988,7 @@
    "tags": [
     "kid"
    ],
-   "views": 12069,
+   "views": 12072,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002033&bnefType=all&svcId=641000000129"
   },
   {
@@ -1008,7 +1008,7 @@
    "tags": [
     "farm"
    ],
-   "views": 1416,
+   "views": 1419,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002054&bnefType=all&svcId=641000000130"
   },
   {
@@ -1028,7 +1028,7 @@
    "tags": [
     "farm"
    ],
-   "views": 1545,
+   "views": 1550,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002056&bnefType=all&svcId=641000000131"
   },
   {
@@ -1048,7 +1048,7 @@
    "tags": [
     "farm"
    ],
-   "views": 1600,
+   "views": 1604,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002194&bnefType=all&svcId=641000000133"
   },
   {
@@ -1068,7 +1068,7 @@
    "tags": [
     "farm"
    ],
-   "views": 1524,
+   "views": 1527,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002195&bnefType=all&svcId=641000000134"
   },
   {
@@ -1086,7 +1086,7 @@
    "tel": "가평군정신건강복지센터/031-581-8881||고양시정신건강복지센터/031-968-2333||과천시정신건강…",
    "kind": "현금",
    "tags": [],
-   "views": 6997,
+   "views": 7004,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002197&bnefType=all&svcId=641000000136"
   },
   {
@@ -1106,7 +1106,7 @@
    "tags": [
     "kid"
    ],
-   "views": 52993,
+   "views": 53181,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002198&bnefType=all&svcId=641000000137"
   },
   {
@@ -1126,7 +1126,7 @@
    "tags": [
     "young"
    ],
-   "views": 113029,
+   "views": 113040,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002199&bnefType=all&svcId=641000000138"
   },
   {
@@ -1146,7 +1146,7 @@
    "tags": [
     "kid"
    ],
-   "views": 449359,
+   "views": 449819,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002200&bnefType=all&svcId=641000000139"
   },
   {
@@ -1164,7 +1164,7 @@
    "tel": "경기도 고용평등과/031-8030-3232||경기도일자리재단 북부사업본부/031-270-9880||경기도일…",
    "kind": "서비스(일자리)",
    "tags": [],
-   "views": 20130,
+   "views": 20132,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002222&bnefType=all&svcId=641000000140"
   },
   {
@@ -1185,7 +1185,7 @@
     "old",
     "low"
    ],
-   "views": 4459,
+   "views": 4500,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002223&bnefType=all&svcId=641000000141"
   },
   {
@@ -1205,7 +1205,7 @@
    "tags": [
     "farm"
    ],
-   "views": 2138,
+   "views": 2145,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002224&bnefType=all&svcId=641000000142"
   },
   {
@@ -1225,7 +1225,7 @@
    "tags": [
     "dis"
    ],
-   "views": 2205,
+   "views": 2208,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002225&bnefType=all&svcId=641000000143"
   },
   {
@@ -1245,7 +1245,7 @@
    "tags": [
     "kid"
    ],
-   "views": 5423,
+   "views": 5427,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002226&bnefType=all&svcId=641000000144"
   },
   {
@@ -1263,7 +1263,7 @@
    "tel": "자치행정과/031-8008-4090",
    "kind": "현금",
    "tags": [],
-   "views": 3739,
+   "views": 3741,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002227&bnefType=all&svcId=641000000145"
   },
   {
@@ -1284,7 +1284,7 @@
     "dis",
     "low"
    ],
-   "views": 7200,
+   "views": 7204,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002247&bnefType=all&svcId=641000000146"
   },
   {
@@ -1305,7 +1305,7 @@
     "dis",
     "low"
    ],
-   "views": 7152,
+   "views": 7157,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002248&bnefType=all&svcId=641000000147"
   },
   {
@@ -1327,7 +1327,7 @@
     "dis",
     "low"
    ],
-   "views": 1547,
+   "views": 1550,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002250&bnefType=all&svcId=641000000149"
   },
   {
@@ -1347,7 +1347,7 @@
    "tags": [
     "farm"
    ],
-   "views": 5250,
+   "views": 5278,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002251&bnefType=all&svcId=641000000150"
   },
   {
@@ -1365,7 +1365,7 @@
    "tel": "경기도 노동정책과/031-8030-2595||경기관광공사/031-259-4750",
    "kind": "이용권",
    "tags": [],
-   "views": 11136,
+   "views": 11142,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002252&bnefType=all&svcId=641000000151"
   },
   {
@@ -1385,7 +1385,7 @@
    "tags": [
     "farm"
    ],
-   "views": 1847,
+   "views": 1851,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002253&bnefType=all&svcId=641000000152"
   },
   {
@@ -1405,7 +1405,7 @@
    "tags": [
     "farm"
    ],
-   "views": 1746,
+   "views": 1754,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1003869&bnefType=all&svcId=641000000154"
   },
   {
@@ -1425,7 +1425,7 @@
    "tags": [
     "low"
    ],
-   "views": 7098,
+   "views": 7104,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1003887&bnefType=all&svcId=641000000155"
   },
   {
@@ -1443,7 +1443,7 @@
    "tel": "가평군 자살예방센터/031-581-8881||고양시 자살예방센터/031-927-9275||과천시 자살예방센…",
    "kind": "서비스(의료)",
    "tags": [],
-   "views": 2891,
+   "views": 2894,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1004034&bnefType=all&svcId=641000000156"
   },
   {
@@ -1463,7 +1463,7 @@
    "tags": [
     "biz"
    ],
-   "views": 11734,
+   "views": 12065,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1004112&bnefType=all&svcId=641000000157"
   },
   {
@@ -1484,7 +1484,7 @@
     "kid",
     "young"
    ],
-   "views": 2835,
+   "views": 2842,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1004391&bnefType=all&svcId=641000000159"
   },
   {
@@ -1504,7 +1504,7 @@
    "tags": [
     "farm"
    ],
-   "views": 1546,
+   "views": 1550,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1004597&bnefType=all&svcId=641000000161"
   },
   {
@@ -1524,7 +1524,7 @@
    "tags": [
     "low"
    ],
-   "views": 32891,
+   "views": 32991,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1004941&bnefType=all&svcId=641000000164"
   },
   {
@@ -1544,7 +1544,7 @@
    "tags": [
     "farm"
    ],
-   "views": 1995,
+   "views": 1998,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1005141&bnefType=all&svcId=641000000166"
   },
   {
@@ -1564,7 +1564,7 @@
    "tags": [
     "farm"
    ],
-   "views": 1408,
+   "views": 1409,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1005249&bnefType=all&svcId=641000000168"
   },
   {
@@ -1584,7 +1584,7 @@
    "tags": [
     "farm"
    ],
-   "views": 1507,
+   "views": 1511,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1005429&bnefType=all&svcId=641000000169"
   },
   {
@@ -1604,7 +1604,7 @@
    "tags": [
     "farm"
    ],
-   "views": 6137,
+   "views": 6145,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1005583&bnefType=all&svcId=641000000170"
   },
   {
@@ -1625,7 +1625,7 @@
     "kid",
     "low"
    ],
-   "views": 4748,
+   "views": 4758,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1005609&bnefType=all&svcId=641000000171"
   },
   {
@@ -1645,7 +1645,7 @@
    "tags": [
     "farm"
    ],
-   "views": 1970,
+   "views": 1974,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1005676&bnefType=all&svcId=641000000172"
   },
   {
@@ -1666,7 +1666,7 @@
     "dis",
     "low"
    ],
-   "views": 3858,
+   "views": 3863,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1005757&bnefType=all&svcId=641000000173"
   },
   {
@@ -1687,7 +1687,7 @@
     "old",
     "low"
    ],
-   "views": 2065,
+   "views": 2068,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1005872&bnefType=all&svcId=641000000174"
   },
   {
@@ -1707,7 +1707,7 @@
    "tags": [
     "kid"
    ],
-   "views": 4922,
+   "views": 4928,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1006171&bnefType=all&svcId=641000000175"
   },
   {
@@ -1725,7 +1725,7 @@
    "tel": "복지정책과/031-8008-5664",
    "kind": "현금",
    "tags": [],
-   "views": 1744,
+   "views": 1747,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1006363&bnefType=all&svcId=641000000177"
   },
   {
@@ -1743,7 +1743,7 @@
    "tel": "택시교통과/031-8030-3613",
    "kind": "현금(감면)",
    "tags": [],
-   "views": 1674,
+   "views": 1679,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1006500&bnefType=all&svcId=641000000178"
   },
   {
@@ -1761,7 +1761,7 @@
    "tel": "경기도 청소년과/031-8008-2558",
    "kind": "이용권",
    "tags": [],
-   "views": 14540,
+   "views": 14542,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1006567&bnefType=all&svcId=641000000180"
   },
   {
@@ -1779,7 +1779,7 @@
    "tel": "경기도 복지정책과/031-8008-4303||경기도 복지정책과/031-8008-3363||경기도 복지정책과…",
    "kind": "현금",
    "tags": [],
-   "views": 9908,
+   "views": 9913,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1006636&bnefType=all&svcId=641000000181"
   },
   {
@@ -1799,7 +1799,7 @@
    "tags": [
     "farm"
    ],
-   "views": 1581,
+   "views": 1586,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1006669&bnefType=all&svcId=641000000182"
   },
   {
@@ -1820,7 +1820,7 @@
     "old",
     "biz"
    ],
-   "views": 2109,
+   "views": 2112,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=804387&bnefType=all&svcId=641000000183"
   },
   {
@@ -1840,7 +1840,7 @@
    "tags": [
     "biz"
    ],
-   "views": 3802,
+   "views": 3824,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=808910&bnefType=all&svcId=641000000184"
   },
   {
@@ -1860,7 +1860,7 @@
    "tags": [
     "biz"
    ],
-   "views": 11848,
+   "views": 12050,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=808911&bnefType=all&svcId=641000000185"
   },
   {
@@ -1882,7 +1882,7 @@
     "dis",
     "low"
    ],
-   "views": 5284,
+   "views": 5293,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=809804&bnefType=all&svcId=641000000189"
   },
   {
@@ -1902,7 +1902,7 @@
    "tags": [
     "young"
    ],
-   "views": 63510,
+   "views": 63637,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=810317&bnefType=all&svcId=641000000192"
   },
   {
@@ -1922,7 +1922,7 @@
    "tags": [
     "young"
    ],
-   "views": 47452,
+   "views": 47519,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=810356&bnefType=all&svcId=641000000193"
   },
   {
@@ -1942,7 +1942,7 @@
    "tags": [
     "kid"
    ],
-   "views": 2483,
+   "views": 2488,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2105305&bnefType=all&svcId=641000000196"
   },
   {
@@ -1963,7 +1963,7 @@
     "old",
     "low"
    ],
-   "views": 3099,
+   "views": 3107,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2114318&bnefType=all&svcId=641000000663"
   },
   {
@@ -1983,7 +1983,7 @@
    "tags": [
     "kid"
    ],
-   "views": 10656,
+   "views": 10657,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2115301&bnefType=all&svcId=641000000664"
   },
   {
@@ -2003,7 +2003,7 @@
    "tags": [
     "young"
    ],
-   "views": 510,
+   "views": 514,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128516&bnefType=all&svcId=641000000668"
   },
   {
@@ -2023,7 +2023,7 @@
    "tags": [
     "young"
    ],
-   "views": 3220,
+   "views": 3245,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128820&bnefType=all&svcId=641000000669"
   },
   {
@@ -2043,7 +2043,7 @@
    "tags": [
     "kid"
    ],
-   "views": 14748,
+   "views": 14864,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2132623&bnefType=all&svcId=641000000671"
   },
   {
@@ -2063,7 +2063,7 @@
    "tags": [
     "low"
    ],
-   "views": 1103,
+   "views": 1148,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2143621&bnefType=all&svcId=641000000672"
   },
   {
@@ -2081,7 +2081,7 @@
    "tel": "신용회복위원회/1600-5500||경기복지재단/031-267-9354",
    "kind": "현금(융자)",
    "tags": [],
-   "views": 1122,
+   "views": 1124,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2143622&bnefType=all&svcId=641000000673"
   },
   {
@@ -2101,7 +2101,7 @@
    "tags": [
     "old"
    ],
-   "views": 813,
+   "views": 820,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2144416&bnefType=all&svcId=641000000679"
   },
   {
@@ -2122,7 +2122,7 @@
     "young",
     "biz"
    ],
-   "views": 16949,
+   "views": 16971,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2144425&bnefType=all&svcId=641000000686"
   },
   {
@@ -2142,7 +2142,7 @@
    "tags": [
     "young"
    ],
-   "views": 5204,
+   "views": 5210,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2144426&bnefType=all&svcId=641000000687"
   },
   {
@@ -2162,7 +2162,7 @@
    "tags": [
     "biz"
    ],
-   "views": 736,
+   "views": 741,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2146417&bnefType=all&svcId=641000000690"
   },
   {
@@ -2182,7 +2182,7 @@
    "tags": [
     "low"
    ],
-   "views": 611,
+   "views": 614,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2147921&bnefType=all&svcId=641000000692"
   },
   {
@@ -2202,7 +2202,7 @@
    "tags": [
     "kid"
    ],
-   "views": 5529,
+   "views": 5537,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2148316&bnefType=all&svcId=641000000693"
   },
   {
@@ -2222,7 +2222,7 @@
    "tags": [
     "dis"
    ],
-   "views": 1167,
+   "views": 1169,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2150017&bnefType=all&svcId=641000000695"
   },
   {
@@ -2240,7 +2240,7 @@
    "tel": "경기남부청소년자립지원관(이용형)/031-360-1824||경기북부청소년자립지원관(이용형)/031-928-1…",
    "kind": "현금",
    "tags": [],
-   "views": 597,
+   "views": 600,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2153417&bnefType=all&svcId=641000000697"
   },
   {
@@ -2261,7 +2261,7 @@
     "old",
     "low"
    ],
-   "views": 586,
+   "views": 593,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2154328&bnefType=all&svcId=641000000698"
   },
   {
@@ -2282,7 +2282,7 @@
     "young",
     "biz"
    ],
-   "views": 687,
+   "views": 690,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2156429&bnefType=all&svcId=641000000699"
   },
   {
@@ -2302,7 +2302,7 @@
    "tags": [
     "biz"
    ],
-   "views": 625,
+   "views": 628,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2156430&bnefType=all&svcId=641000000700"
   },
   {
@@ -2320,7 +2320,7 @@
    "tel": "경기도 체육진흥과/031-8008-4535",
    "kind": "현금",
    "tags": [],
-   "views": 1340,
+   "views": 1345,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2156161&bnefType=all&svcId=641000000704"
   },
   {
@@ -2340,7 +2340,7 @@
    "tags": [
     "kid"
    ],
-   "views": 837,
+   "views": 841,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2156163&bnefType=all&svcId=641000000706"
   },
   {
@@ -2360,7 +2360,7 @@
    "tags": [
     "kid"
    ],
-   "views": 642,
+   "views": 647,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2158316&bnefType=all&svcId=641000000725"
   },
   {
@@ -2378,7 +2378,7 @@
    "tel": "경기도 콜센터/031-120||수원시 돌봄정책과/1899-3300||용인시 복지정책과/1577-1122||…",
    "kind": "서비스(돌봄)",
    "tags": [],
-   "views": 1002,
+   "views": 1009,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2158817&bnefType=all&svcId=641000000730"
   },
   {
@@ -2399,7 +2399,7 @@
     "young",
     "biz"
    ],
-   "views": 2866,
+   "views": 2882,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159416&bnefType=all&svcId=641000000737"
   },
   {
@@ -2417,7 +2417,7 @@
    "tel": "화성시 청년청소년정책과/031-5189-3146||평택시 반도체AI과/031-8024-3472||파주시 일…",
    "kind": "기타(교육)",
    "tags": [],
-   "views": 717,
+   "views": 720,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159417&bnefType=all&svcId=641000000739"
   },
   {
@@ -2435,7 +2435,7 @@
    "tel": "경기도 일자리재단/031-270-6655",
    "kind": "기타(교육)",
    "tags": [],
-   "views": 494,
+   "views": 496,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159420&bnefType=all&svcId=641000000742"
   },
   {
@@ -2453,7 +2453,7 @@
    "tel": "경기도일자리재단/031-270-6636",
    "kind": "기타(교육)",
    "tags": [],
-   "views": 486,
+   "views": 488,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159421&bnefType=all&svcId=641000000743"
   },
   {
@@ -2473,7 +2473,7 @@
    "tags": [
     "biz"
    ],
-   "views": 525,
+   "views": 526,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159568&bnefType=all&svcId=641000000786"
   },
   {
@@ -2515,7 +2515,7 @@
     "dis",
     "low"
    ],
-   "views": 431,
+   "views": 433,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159774&bnefType=all&svcId=641000000802"
   },
   {
@@ -2535,7 +2535,7 @@
    "tags": [
     "biz"
    ],
-   "views": 952,
+   "views": 956,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159780&bnefType=all&svcId=641000000806"
   },
   {
@@ -2555,7 +2555,7 @@
    "tags": [
     "biz"
    ],
-   "views": 882,
+   "views": 886,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159581&bnefType=all&svcId=641000000808"
   },
   {
@@ -2575,7 +2575,7 @@
    "tags": [
     "biz"
    ],
-   "views": 623,
+   "views": 626,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159583&bnefType=all&svcId=641000000812"
   },
   {
@@ -2595,7 +2595,7 @@
    "tags": [
     "biz"
    ],
-   "views": 679,
+   "views": 682,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159799&bnefType=all&svcId=641000000817"
   },
   {
@@ -2615,7 +2615,7 @@
    "tags": [
     "biz"
    ],
-   "views": 610,
+   "views": 615,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159838&bnefType=all&svcId=641000000824"
   },
   {
@@ -2635,7 +2635,7 @@
    "tags": [
     "biz"
    ],
-   "views": 596,
+   "views": 599,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159843&bnefType=all&svcId=641000000825"
   },
   {
@@ -2655,7 +2655,7 @@
    "tags": [
     "biz"
    ],
-   "views": 687,
+   "views": 691,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159918&bnefType=all&svcId=641000000826"
   },
   {
@@ -2675,7 +2675,7 @@
    "tags": [
     "biz"
    ],
-   "views": 937,
+   "views": 940,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2160021&bnefType=all&svcId=641000000837"
   },
   {
@@ -2695,7 +2695,7 @@
    "tags": [
     "biz"
    ],
-   "views": 760,
+   "views": 764,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2160026&bnefType=all&svcId=641000000846"
   },
   {
@@ -2715,7 +2715,7 @@
    "tags": [
     "biz"
    ],
-   "views": 728,
+   "views": 732,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2160027&bnefType=all&svcId=641000000847"
   },
   {
@@ -2735,7 +2735,7 @@
    "tags": [
     "biz"
    ],
-   "views": 860,
+   "views": 864,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2161617&bnefType=all&svcId=641000000851"
   },
   {
@@ -2755,7 +2755,7 @@
    "tags": [
     "low"
    ],
-   "views": 481,
+   "views": 483,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2160074&bnefType=all&svcId=641000000852"
   },
   {
@@ -2796,7 +2796,7 @@
     "old",
     "low"
    ],
-   "views": 627,
+   "views": 630,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2170427&bnefType=all&svcId=641000000855"
   },
   {
@@ -2816,7 +2816,7 @@
    "tags": [
     "low"
    ],
-   "views": 458,
+   "views": 460,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2174116&bnefType=all&svcId=641000000856"
   },
   {
@@ -2836,7 +2836,7 @@
    "tags": [
     "young"
    ],
-   "views": 2607,
+   "views": 2630,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2185016&bnefType=all&svcId=641000000858"
   },
   {
@@ -2857,7 +2857,7 @@
     "kid",
     "old"
    ],
-   "views": 338,
+   "views": 340,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2185216&bnefType=all&svcId=641000000859"
   },
   {
@@ -2875,7 +2875,7 @@
    "tel": "신청 관련 - 경기도일자리재단/031-270-9940||사업 관련 - 경기도청 노동권익과/031-8030-…",
    "kind": "현금",
    "tags": [],
-   "views": 84,
+   "views": 85,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2185627&bnefType=all&svcId=641000000874"
   },
   {
@@ -2913,7 +2913,7 @@
    "tel": "경기도 청소년과/031-8008-2591",
    "kind": "서비스(돌봄)·서비스(의료)·서비스(일자리)·현금",
    "tags": [],
-   "views": 142,
+   "views": 144,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2189139&bnefType=all&svcId=641000000878"
   },
   {
@@ -2933,7 +2933,7 @@
    "tags": [
     "dis"
    ],
-   "views": 6,
+   "views": 10,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2189145&bnefType=all&svcId=641000000882"
   },
   {
@@ -2953,13 +2953,13 @@
    "tags": [
     "low"
    ],
-   "views": 9166,
+   "views": 9173,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2001673&bnefType=all&svcId=O00003000001"
   },
   {
    "id": "O00043900003",
    "area": "gg",
-   "name": "2026년 경기도 장애인 평생교육이용권 지원(우수이용자[2차] 모집)",
+   "name": "[모집종료] 2026년 경기도 장애인 평생교육이용권 지원(우수이용자[2차] 모집)",
    "sum": "장애인 평생교육이용권 포인트 추가 지원(1인 35만원)",
    "who": "< 지원대상 > · 신청자격 : 2026년 경기도 장애인 평생교육이용권 이용자* 로 2026.11.27.(금)까지 이용권 지원금(35만원) 전액을 사용한 자(잔액 0원) · 경기…",
    "what": "< 2026년 경기도 장애인 평생교육이용권 지원(우수이용자[2차] 모집) 개요 > · 신청기간 : 2026. 12. 1.(화) 10:00 ~ 12. 1.(목) 18:00 · 신청…",
@@ -2973,7 +2973,7 @@
    "tags": [
     "dis"
    ],
-   "views": 15866,
+   "views": 15874,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2138326&bnefType=all&svcId=O00043900003"
   },
   {
@@ -2997,7 +2997,7 @@
     "dis",
     "low"
    ],
-   "views": 10660,
+   "views": 10663,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2001456&bnefType=all&svcId=O00044100001"
   },
   {
@@ -3017,7 +3017,7 @@
    "tags": [
     "low"
    ],
-   "views": 1607,
+   "views": 1609,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2001791&bnefType=all&svcId=O00044700005"
   },
   {
@@ -3037,7 +3037,7 @@
    "tags": [
     "biz"
    ],
-   "views": 6316,
+   "views": 6319,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2001324&bnefType=all&svcId=O00045200001"
   },
   {
@@ -3057,7 +3057,7 @@
    "tags": [
     "biz"
    ],
-   "views": 857,
+   "views": 867,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159576&bnefType=all&svcId=O00045200002"
   },
   {
@@ -3077,7 +3077,7 @@
    "tags": [
     "biz"
    ],
-   "views": 555,
+   "views": 557,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159579&bnefType=all&svcId=O00045200003"
   },
   {
@@ -3097,7 +3097,7 @@
    "tags": [
     "biz"
    ],
-   "views": 2199,
+   "views": 2202,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2156177&bnefType=all&svcId=O00045700002"
   },
   {
@@ -3117,7 +3117,7 @@
    "tags": [
     "biz"
    ],
-   "views": 391,
+   "views": 392,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2156178&bnefType=all&svcId=O00045700003"
   },
   {
@@ -3137,7 +3137,7 @@
    "tags": [
     "biz"
    ],
-   "views": 1213,
+   "views": 1216,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2156182&bnefType=all&svcId=O00045700007"
   },
   {
@@ -3157,7 +3157,7 @@
    "tags": [
     "biz"
    ],
-   "views": 680,
+   "views": 681,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2156183&bnefType=all&svcId=O00045700008"
   },
   {
@@ -3198,7 +3198,7 @@
    "tags": [
     "biz"
    ],
-   "views": 444,
+   "views": 446,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2156185&bnefType=all&svcId=O00045700010"
   },
   {
@@ -3218,7 +3218,7 @@
    "tags": [
     "biz"
    ],
-   "views": 593,
+   "views": 594,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2156186&bnefType=all&svcId=O00045700011"
   },
   {
@@ -3239,7 +3239,7 @@
     "young",
     "biz"
    ],
-   "views": 289,
+   "views": 290,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2156187&bnefType=all&svcId=O00045700012"
   },
   {
@@ -3259,7 +3259,7 @@
    "tags": [
     "biz"
    ],
-   "views": 304,
+   "views": 305,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2156190&bnefType=all&svcId=O00045700015"
   },
   {
@@ -3279,7 +3279,7 @@
    "tags": [
     "biz"
    ],
-   "views": 390,
+   "views": 391,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2156194&bnefType=all&svcId=O00045700018"
   },
   {
@@ -3299,7 +3299,7 @@
    "tags": [
     "biz"
    ],
-   "views": 451,
+   "views": 452,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2156195&bnefType=all&svcId=O00045700019"
   },
   {
@@ -3319,7 +3319,7 @@
    "tags": [
     "biz"
    ],
-   "views": 449,
+   "views": 450,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2156196&bnefType=all&svcId=O00045700020"
   },
   {
@@ -3339,7 +3339,7 @@
    "tags": [
     "biz"
    ],
-   "views": 407,
+   "views": 408,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159016&bnefType=all&svcId=O00045700023"
   },
   {
@@ -3359,7 +3359,7 @@
    "tags": [
     "biz"
    ],
-   "views": 463,
+   "views": 464,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159018&bnefType=all&svcId=O00045700025"
   },
   {
@@ -3379,7 +3379,7 @@
    "tags": [
     "old"
    ],
-   "views": 1552,
+   "views": 1555,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2001379&bnefType=all&svcId=O00045800002"
   },
   {
@@ -3399,7 +3399,7 @@
    "tags": [
     "old"
    ],
-   "views": 5640,
+   "views": 5644,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2001380&bnefType=all&svcId=O00045800003"
   },
   {
@@ -3420,7 +3420,7 @@
     "kid",
     "biz"
    ],
-   "views": 5245304,
+   "views": 5248974,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=754680&bnefType=all&svcId=149200000026"
   },
   {
@@ -3440,7 +3440,7 @@
    "tags": [
     "kid"
    ],
-   "views": 2464143,
+   "views": 2465561,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=556551&bnefType=all&svcId=105100000001"
   },
   {
@@ -3460,7 +3460,7 @@
    "tags": [
     "young"
    ],
-   "views": 1353359,
+   "views": 1355316,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=797786&bnefType=all&svcId=149200005007"
   },
   {
@@ -3480,7 +3480,7 @@
    "tags": [
     "kid"
    ],
-   "views": 1089692,
+   "views": 1090034,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999071&bnefType=all&svcId=B55140800003"
   },
   {
@@ -3501,7 +3501,7 @@
     "biz",
     "low"
    ],
-   "views": 851160,
+   "views": 852646,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=516503&bnefType=all&svcId=SD0000015536"
   },
   {
@@ -3521,7 +3521,7 @@
    "tags": [
     "young"
    ],
-   "views": 750650,
+   "views": 752060,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2126303&bnefType=all&svcId=161300000103"
   },
   {
@@ -3541,7 +3541,7 @@
    "tags": [
     "low"
    ],
-   "views": 704378,
+   "views": 704951,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=900010&bnefType=all&svcId=135200005003"
   },
   {
@@ -3559,7 +3559,7 @@
    "tel": "서울주택도시공사/1600-3456",
    "kind": "기타",
    "tags": [],
-   "views": 676061,
+   "views": 676127,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999075&bnefType=all&svcId=999000000024"
   },
   {
@@ -3579,7 +3579,7 @@
    "tags": [
     "kid"
    ],
-   "views": 647708,
+   "views": 648382,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=739245&bnefType=all&svcId=161300000076"
   },
   {
@@ -3599,7 +3599,7 @@
    "tags": [
     "young"
    ],
-   "views": 615801,
+   "views": 616031,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=805494&bnefType=all&svcId=135200005013"
   },
   {
@@ -3617,7 +3617,7 @@
    "tel": "고용노동부 고객상담센터/1350",
    "kind": "현금",
    "tags": [],
-   "views": 593379,
+   "views": 594295,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999029&bnefType=all&svcId=999000000008"
   },
   {
@@ -3638,7 +3638,7 @@
     "young",
     "low"
    ],
-   "views": 579178,
+   "views": 579533,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999078&bnefType=all&svcId=161300000088"
   },
   {
@@ -3659,7 +3659,7 @@
     "kid",
     "old"
    ],
-   "views": 558675,
+   "views": 559246,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=749131&bnefType=all&svcId=135200000115"
   },
   {
@@ -3679,7 +3679,7 @@
    "tags": [
     "young"
    ],
-   "views": 556135,
+   "views": 556237,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=758402&bnefType=all&svcId=SD0000011848"
   },
   {
@@ -3697,7 +3697,7 @@
    "tel": "국민연금공단(중앙노후준비지원센터)/1355",
    "kind": "기타(교육)",
    "tags": [],
-   "views": 552560,
+   "views": 552601,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999132&bnefType=all&svcId=WII000000310"
   },
   {
@@ -3717,7 +3717,7 @@
    "tags": [
     "low"
    ],
-   "views": 494613,
+   "views": 495159,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=575760&bnefType=all&svcId=WII000001410"
   },
   {
@@ -3737,7 +3737,7 @@
    "tags": [
     "low"
    ],
-   "views": 431781,
+   "views": 431917,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=663171&bnefType=all&svcId=424000000006"
   },
   {
@@ -3755,7 +3755,7 @@
    "tel": "국토교통부/1599-0001||주택도시보증공사/1566-9009||우리은행/1599-0800||국민은행/1…",
    "kind": "현금(융자)",
    "tags": [],
-   "views": 428203,
+   "views": 428235,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=739256&bnefType=all&svcId=161300000001"
   },
   {
@@ -3776,7 +3776,7 @@
     "old",
     "low"
    ],
-   "views": 421641,
+   "views": 421705,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=748477&bnefType=all&svcId=171000000005"
   },
   {
@@ -3796,7 +3796,7 @@
    "tags": [
     "low"
    ],
-   "views": 373838,
+   "views": 374131,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999076&bnefType=all&svcId=336000000096"
   },
   {
@@ -3816,7 +3816,7 @@
    "tags": [
     "low"
    ],
-   "views": 330718,
+   "views": 330854,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999077&bnefType=all&svcId=999000000025"
   },
   {
@@ -3837,7 +3837,7 @@
     "kid",
     "dis"
    ],
-   "views": 305211,
+   "views": 305241,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=75100&bnefType=all&svcId=SD0000016138"
   },
   {
@@ -3855,7 +3855,7 @@
    "tel": "상생페이백 콜센터/1533-2800",
    "kind": "기타",
    "tags": [],
-   "views": 283208,
+   "views": 283279,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2152556&bnefType=all&svcId=142100000062"
   },
   {
@@ -3875,7 +3875,7 @@
    "tags": [
     "low"
    ],
-   "views": 259573,
+   "views": 259695,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999145&bnefType=all&svcId=B55201500004"
   },
   {
@@ -3897,7 +3897,7 @@
     "dis",
     "low"
    ],
-   "views": 245491,
+   "views": 245655,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=753134&bnefType=all&svcId=140000000176"
   },
   {
@@ -3920,7 +3920,7 @@
     "dis",
     "low"
    ],
-   "views": 239350,
+   "views": 239676,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999178&bnefType=all&svcId=B55353000001"
   },
   {
@@ -3938,7 +3938,7 @@
    "tel": "도로교통공단/1577-1120",
    "kind": "현금(감면)",
    "tags": [],
-   "views": 226910,
+   "views": 227005,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=761842&bnefType=all&svcId=132000000006"
   },
   {
@@ -3958,7 +3958,7 @@
    "tags": [
     "kid"
    ],
-   "views": 226109,
+   "views": 226302,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=758582&bnefType=all&svcId=WII000001460"
   },
   {
@@ -3980,7 +3980,7 @@
     "biz",
     "low"
    ],
-   "views": 222093,
+   "views": 222338,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=105992&bnefType=all&svcId=149200000009"
   },
   {
@@ -4000,7 +4000,7 @@
    "tags": [
     "low"
    ],
-   "views": 218726,
+   "views": 218820,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=762701&bnefType=all&svcId=134200000045"
   },
   {
@@ -4018,7 +4018,7 @@
    "tel": "고용노동부 고객상담센터/1350",
    "kind": "상담/법률지원·서비스(일자리)",
    "tags": [],
-   "views": 210042,
+   "views": 210056,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=517149&bnefType=all&svcId=149200000092"
   },
   {
@@ -4038,7 +4038,7 @@
    "tags": [
     "young"
    ],
-   "views": 206340,
+   "views": 207118,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=805687&bnefType=all&svcId=161300000099"
   },
   {
@@ -4058,7 +4058,7 @@
    "tags": [
     "kid"
    ],
-   "views": 198830,
+   "views": 198846,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=83660&bnefType=all&svcId=SD0000004508"
   },
   {
@@ -4078,7 +4078,7 @@
    "tags": [
     "old"
    ],
-   "views": 198058,
+   "views": 198672,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=72548&bnefType=all&svcId=SSE000000170"
   },
   {
@@ -4098,7 +4098,7 @@
    "tags": [
     "low"
    ],
-   "views": 187422,
+   "views": 187556,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=900011&bnefType=all&svcId=135200005004"
   },
   {
@@ -4119,7 +4119,7 @@
     "dis",
     "low"
    ],
-   "views": 186744,
+   "views": 186758,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=573411&bnefType=all&svcId=999000000023"
   },
   {
@@ -4139,7 +4139,7 @@
    "tags": [
     "kid"
    ],
-   "views": 183474,
+   "views": 183589,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999073&bnefType=all&svcId=WII000001470"
   },
   {
@@ -4162,7 +4162,7 @@
     "dis",
     "low"
    ],
-   "views": 180619,
+   "views": 181473,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2000928&bnefType=all&svcId=B41000200003"
   },
   {
@@ -4182,7 +4182,7 @@
    "tags": [
     "low"
    ],
-   "views": 172358,
+   "views": 172377,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=760851&bnefType=all&svcId=WII000000300"
   },
   {
@@ -4202,7 +4202,7 @@
    "tags": [
     "kid"
    ],
-   "views": 163625,
+   "views": 163932,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=700023&bnefType=all&svcId=135200000120"
   },
   {
@@ -4222,7 +4222,7 @@
    "tags": [
     "kid"
    ],
-   "views": 163090,
+   "views": 163228,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=593069&bnefType=all&svcId=174000000029"
   },
   {
@@ -4242,7 +4242,7 @@
    "tags": [
     "dis"
    ],
-   "views": 158096,
+   "views": 158109,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=728849&bnefType=all&svcId=GMO000000010"
   },
   {
@@ -4260,7 +4260,7 @@
    "tel": "중장년내일센터/02-6021-1100",
    "kind": "서비스(일자리)",
    "tags": [],
-   "views": 154519,
+   "views": 154843,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=518133&bnefType=all&svcId=149200000041"
   },
   {
@@ -4281,7 +4281,7 @@
     "kid",
     "young"
    ],
-   "views": 149445,
+   "views": 149479,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999161&bnefType=all&svcId=999000000044"
   },
   {
@@ -4299,7 +4299,7 @@
    "tel": "한국환경공단 탄소중립실천지원부/032-590-3434",
    "kind": "현금",
    "tags": [],
-   "views": 143705,
+   "views": 143712,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999225&bnefType=all&svcId=B55258400009"
   },
   {
@@ -4319,7 +4319,7 @@
    "tags": [
     "kid"
    ],
-   "views": 137958,
+   "views": 137964,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=588799&bnefType=all&svcId=326000000053"
   },
   {
@@ -4340,7 +4340,7 @@
     "old",
     "dis"
    ],
-   "views": 137777,
+   "views": 137788,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=172402&bnefType=all&svcId=135200000017"
   },
   {
@@ -4360,7 +4360,7 @@
    "tags": [
     "low"
    ],
-   "views": 128736,
+   "views": 128770,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=108010&bnefType=all&svcId=GKE000000070"
   },
   {
@@ -4381,7 +4381,7 @@
     "kid",
     "low"
    ],
-   "views": 127624,
+   "views": 128074,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999124&bnefType=all&svcId=SD0000007672"
   },
   {
@@ -4401,7 +4401,7 @@
    "tags": [
     "old"
    ],
-   "views": 120994,
+   "views": 121197,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=701075&bnefType=all&svcId=135200000125"
   },
   {
@@ -4423,7 +4423,7 @@
     "young",
     "low"
    ],
-   "views": 109233,
+   "views": 109270,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=87903&bnefType=all&svcId=SSI000000020"
   },
   {
@@ -4443,7 +4443,7 @@
    "tags": [
     "low"
    ],
-   "views": 108726,
+   "views": 108917,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999152&bnefType=all&svcId=999000000043"
   },
   {
@@ -4468,7 +4468,7 @@
     "dis",
     "low"
    ],
-   "views": 105166,
+   "views": 105171,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999070&bnefType=all&svcId=999000000022"
   },
   {
@@ -4488,7 +4488,7 @@
    "tags": [
     "kid"
    ],
-   "views": 104635,
+   "views": 104808,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999002&bnefType=all&svcId=131200000008"
   },
   {
@@ -4508,7 +4508,7 @@
    "tags": [
     "kid"
    ],
-   "views": 104331,
+   "views": 104487,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=753142&bnefType=all&svcId=SME000000100"
   },
   {
@@ -4528,7 +4528,7 @@
    "tags": [
     "kid"
    ],
-   "views": 104166,
+   "views": 104341,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999019&bnefType=all&svcId=999000000004"
   },
   {
@@ -4548,7 +4548,7 @@
    "tags": [
     "old"
    ],
-   "views": 102240,
+   "views": 102285,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=790133&bnefType=all&svcId=137100000033"
   },
   {
@@ -4566,7 +4566,7 @@
    "tel": "주택도시보증공사/1566-9009",
    "kind": "현금(융자)",
    "tags": [],
-   "views": 100899,
+   "views": 100910,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999074&bnefType=all&svcId=PTR000051706"
   },
   {
@@ -4589,7 +4589,7 @@
     "dis",
     "low"
    ],
-   "views": 99250,
+   "views": 99375,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999259&bnefType=all&svcId=999000000092"
   },
   {
@@ -4609,7 +4609,7 @@
    "tags": [
     "low"
    ],
-   "views": 97160,
+   "views": 97177,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=508718&bnefType=all&svcId=138300000017"
   },
   {
@@ -4632,7 +4632,7 @@
     "dis",
     "low"
    ],
-   "views": 96378,
+   "views": 97072,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2110213&bnefType=all&svcId=172100000012"
   },
   {
@@ -4652,7 +4652,7 @@
    "tags": [
     "low"
    ],
-   "views": 95803,
+   "views": 95841,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=900008&bnefType=all&svcId=135200005001"
   },
   {
@@ -4672,7 +4672,7 @@
    "tags": [
     "young"
    ],
-   "views": 90833,
+   "views": 90946,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2182516&bnefType=all&svcId=B55370100044"
   },
   {
@@ -4693,7 +4693,7 @@
     "kid",
     "low"
    ],
-   "views": 89687,
+   "views": 89703,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999023&bnefType=all&svcId=149200000020"
   },
   {
@@ -4711,7 +4711,7 @@
    "tel": "국민건강보험공단 고객센터/1577-1000",
    "kind": "서비스(의료)·의료지원",
    "tags": [],
-   "views": 89500,
+   "views": 89558,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=729189&bnefType=all&svcId=SD0000008743"
   },
   {
@@ -4732,7 +4732,7 @@
     "kid",
     "biz"
    ],
-   "views": 88665,
+   "views": 88667,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=579594&bnefType=all&svcId=GFO000000030"
   },
   {
@@ -4752,7 +4752,7 @@
    "tags": [
     "low"
    ],
-   "views": 87905,
+   "views": 87916,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=747031&bnefType=all&svcId=171000000009"
   },
   {
@@ -4775,7 +4775,7 @@
     "old",
     "low"
    ],
-   "views": 87818,
+   "views": 87868,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999079&bnefType=all&svcId=999000000026"
   },
   {
@@ -4795,7 +4795,7 @@
    "tags": [
     "low"
    ],
-   "views": 85122,
+   "views": 85126,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999015&bnefType=all&svcId=149200005002"
   },
   {
@@ -4815,7 +4815,7 @@
    "tags": [
     "kid"
    ],
-   "views": 84221,
+   "views": 84337,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999257&bnefType=all&svcId=999000000090"
   },
   {
@@ -4836,7 +4836,7 @@
     "kid",
     "low"
    ],
-   "views": 83359,
+   "views": 83477,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=726481&bnefType=all&svcId=134200000003"
   },
   {
@@ -4857,7 +4857,7 @@
     "old",
     "low"
    ],
-   "views": 82783,
+   "views": 82851,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=167950&bnefType=all&svcId=SBA000000100"
   },
   {
@@ -4877,7 +4877,7 @@
    "tags": [
     "low"
    ],
-   "views": 82613,
+   "views": 82619,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999153&bnefType=all&svcId=337000000013"
   },
   {
@@ -4897,7 +4897,7 @@
    "tags": [
     "kid"
    ],
-   "views": 79933,
+   "views": 79962,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=900001&bnefType=all&svcId=134200005002"
   },
   {
@@ -4919,7 +4919,7 @@
     "dis",
     "low"
    ],
-   "views": 77172,
+   "views": 77786,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2110157&bnefType=all&svcId=B55121000003"
   },
   {
@@ -4939,26 +4939,8 @@
    "tags": [
     "biz"
    ],
-   "views": 74095,
+   "views": 74100,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=39748&bnefType=all&svcId=SD0000007429"
-  },
-  {
-   "id": "148000000007",
-   "area": "nation",
-   "name": "운행 자동차 저공해 조치 지원",
-   "sum": "매연 초과 차량 또는 저공해조치 의무화 차량을 대상으로 조기폐치, 저감장치 부착 등 지원",
-   "who": "대기관리권역에 등록된 특정경유자동차의 소유자 중 자동차 정밀검사(매연) 초과 차량 또는 지자체 조례에 의한 저공해조치(매연저감장치 부착 등) 의무화 차량",
-   "what": "노후 경유 자동차 저공해조치 지원 · 매연저감장치(DPF) 및 PM-NOx 동시저감장치 부착 비용 지원(90% 지원) · 조기폐차 보조금 지원(연식에 따른 차등 지원) 등",
-   "when": "각 지자체 공고 참조",
-   "start": null,
-   "end": null,
-   "how": "기타 온라인신청·방문신청",
-   "org": "기후에너지환경부 · 교통환경과",
-   "tel": "기후에너지환경부 교통환경과/044-201-6930||한국자동차환경협회 콜센터/1544-0907||한국자동차…",
-   "kind": "현금",
-   "tags": [],
-   "views": 73798,
-   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=558379&bnefType=all&svcId=148000000007"
   },
   {
    "id": "135200005015",
@@ -4977,8 +4959,26 @@
    "tags": [
     "kid"
    ],
-   "views": 73746,
+   "views": 73971,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=805790&bnefType=all&svcId=135200005015"
+  },
+  {
+   "id": "148000000007",
+   "area": "nation",
+   "name": "운행 자동차 저공해 조치 지원",
+   "sum": "매연 초과 차량 또는 저공해조치 의무화 차량을 대상으로 조기폐치, 저감장치 부착 등 지원",
+   "who": "대기관리권역에 등록된 특정경유자동차의 소유자 중 자동차 정밀검사(매연) 초과 차량 또는 지자체 조례에 의한 저공해조치(매연저감장치 부착 등) 의무화 차량",
+   "what": "노후 경유 자동차 저공해조치 지원 · 매연저감장치(DPF) 및 PM-NOx 동시저감장치 부착 비용 지원(90% 지원) · 조기폐차 보조금 지원(연식에 따른 차등 지원) 등",
+   "when": "각 지자체 공고 참조",
+   "start": null,
+   "end": null,
+   "how": "기타 온라인신청·방문신청",
+   "org": "기후에너지환경부 · 교통환경과",
+   "tel": "기후에너지환경부 교통환경과/044-201-6930||한국자동차환경협회 콜센터/1544-0907||한국자동차…",
+   "kind": "현금",
+   "tags": [],
+   "views": 73811,
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=558379&bnefType=all&svcId=148000000007"
   },
   {
    "id": "SSE000000100",
@@ -4998,7 +4998,7 @@
     "old",
     "low"
    ],
-   "views": 73193,
+   "views": 73450,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=577852&bnefType=all&svcId=SSE000000100"
   },
   {
@@ -5019,7 +5019,7 @@
     "old",
     "low"
    ],
-   "views": 71166,
+   "views": 71262,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=701248&bnefType=all&svcId=135200000015"
   },
   {
@@ -5041,7 +5041,7 @@
     "dis",
     "low"
    ],
-   "views": 70402,
+   "views": 70663,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=746602&bnefType=all&svcId=423000000362"
   },
   {
@@ -5063,7 +5063,7 @@
     "biz",
     "low"
    ],
-   "views": 69619,
+   "views": 69642,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999033&bnefType=all&svcId=149200000063"
   },
   {
@@ -5081,7 +5081,7 @@
    "tel": "고용노동부 고객상담센터/1350",
    "kind": "현금",
    "tags": [],
-   "views": 69109,
+   "views": 69261,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999028&bnefType=all&svcId=999000000007"
   },
   {
@@ -5103,7 +5103,7 @@
     "biz",
     "low"
    ],
-   "views": 67530,
+   "views": 67532,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999080&bnefType=all&svcId=999000000027"
   },
   {
@@ -5124,7 +5124,7 @@
     "old",
     "low"
    ],
-   "views": 66710,
+   "views": 66807,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=757126&bnefType=all&svcId=SSE000000050"
   },
   {
@@ -5144,7 +5144,7 @@
    "tags": [
     "low"
    ],
-   "views": 65973,
+   "views": 65974,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999155&bnefType=all&svcId=408000000419"
   },
   {
@@ -5164,7 +5164,7 @@
    "tags": [
     "low"
    ],
-   "views": 65536,
+   "views": 65554,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=753387&bnefType=all&svcId=137100000236"
   },
   {
@@ -5184,8 +5184,26 @@
    "tags": [
     "low"
    ],
-   "views": 65345,
+   "views": 65349,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999034&bnefType=all&svcId=149200005001"
+  },
+  {
+   "id": "B55201500202",
+   "area": "nation",
+   "name": "4대사회보험 가입자 가입내역 확인서",
+   "sum": "4대사회보험 가입 현황을 편리하게 확인하실 수 있습니다. · (사업장 및 자격취득일)",
+   "who": "전국민(4대사회보험 가입자)",
+   "what": "개인 4대사회보험 가입 현황 파악 · 사업장 및 자격취득일 정보 등",
+   "when": "상시신청",
+   "start": null,
+   "end": null,
+   "how": "기타 온라인신청",
+   "org": "국민연금공단 · 4대사회보험정보연계센터",
+   "tel": "국민연금공단/063-711-7800",
+   "kind": "기타",
+   "tags": [],
+   "views": 64599,
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2100952&bnefType=all&svcId=B55201500202"
   },
   {
    "id": "135200005005",
@@ -5204,26 +5222,8 @@
    "tags": [
     "low"
    ],
-   "views": 64386,
+   "views": 64483,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=900012&bnefType=all&svcId=135200005005"
-  },
-  {
-   "id": "B55201500202",
-   "area": "nation",
-   "name": "4대사회보험 가입자 가입내역 확인서",
-   "sum": "4대사회보험 가입 현황을 편리하게 확인하실 수 있습니다. · (사업장 및 자격취득일)",
-   "who": "전국민(4대사회보험 가입자)",
-   "what": "개인 4대사회보험 가입 현황 파악 · 사업장 및 자격취득일 정보 등",
-   "when": "상시신청",
-   "start": null,
-   "end": null,
-   "how": "기타 온라인신청",
-   "org": "국민연금공단 · 4대사회보험정보연계센터",
-   "tel": "국민연금공단/063-711-7800",
-   "kind": "기타",
-   "tags": [],
-   "views": 64333,
-   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2100952&bnefType=all&svcId=B55201500202"
   },
   {
    "id": "161300000101",
@@ -5246,7 +5246,7 @@
     "dis",
     "low"
    ],
-   "views": 64189,
+   "views": 64226,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2103502&bnefType=all&svcId=161300000101"
   },
   {
@@ -5267,7 +5267,7 @@
     "dis",
     "low"
    ],
-   "views": 63493,
+   "views": 63504,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999118&bnefType=all&svcId=137100000006"
   },
   {
@@ -5287,7 +5287,7 @@
    "tags": [
     "low"
    ],
-   "views": 61292,
+   "views": 61295,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002174&bnefType=all&svcId=B55211100001"
   },
   {
@@ -5305,7 +5305,7 @@
    "tel": "국민행복기금관리처/051-794-3724",
    "kind": "현금(융자)",
    "tags": [],
-   "views": 61061,
+   "views": 61181,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2000537&bnefType=all&svcId=B01000300002"
   },
   {
@@ -5323,7 +5323,7 @@
    "tel": "중소벤처기업부 인력정책과/044-204-7746",
    "kind": "기타",
    "tags": [],
-   "views": 60002,
+   "views": 60007,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999197&bnefType=all&svcId=142000000014"
   },
   {
@@ -5343,7 +5343,7 @@
    "tags": [
     "kid"
    ],
-   "views": 59698,
+   "views": 59899,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=94779&bnefType=all&svcId=B55145700016"
   },
   {
@@ -5361,7 +5361,7 @@
    "tel": "(국번없이)132 법률상담 콜센타/132",
    "kind": "기타(상담)",
    "tags": [],
-   "views": 59193,
+   "views": 59312,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2000940&bnefType=all&svcId=B27000100005"
   },
   {
@@ -5382,7 +5382,7 @@
     "kid",
     "low"
    ],
-   "views": 58513,
+   "views": 58518,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=173701&bnefType=all&svcId=WLU000000020"
   },
   {
@@ -5404,7 +5404,7 @@
     "dis",
     "low"
    ],
-   "views": 58081,
+   "views": 58119,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=719747&bnefType=all&svcId=VOU000000020"
   },
   {
@@ -5424,7 +5424,7 @@
    "tags": [
     "kid"
    ],
-   "views": 57838,
+   "views": 57865,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999156&bnefType=all&svcId=135200000005"
   },
   {
@@ -5444,7 +5444,7 @@
    "tags": [
     "low"
    ],
-   "views": 57682,
+   "views": 57691,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002071&bnefType=all&svcId=B46001400003"
   },
   {
@@ -5465,7 +5465,7 @@
     "dis",
     "low"
    ],
-   "views": 56000,
+   "views": 56013,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=725443&bnefType=all&svcId=WII000001340"
   },
   {
@@ -5485,7 +5485,7 @@
    "tags": [
     "dis"
    ],
-   "views": 55160,
+   "views": 55175,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=749143&bnefType=all&svcId=SPE000000060"
   },
   {
@@ -5506,7 +5506,7 @@
     "kid",
     "dis"
    ],
-   "views": 54840,
+   "views": 54859,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=573410&bnefType=all&svcId=SD0000005037"
   },
   {
@@ -5524,7 +5524,7 @@
    "tel": "국가보훈부 보훈상담센터/1577-0606||주소지 관할 보훈지(방)청/1577-0606",
    "kind": "서비스(일자리)·의료지원",
    "tags": [],
-   "views": 53457,
+   "views": 53479,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=730957&bnefType=all&svcId=WII000001320"
   },
   {
@@ -5542,7 +5542,7 @@
    "tel": "고용노동부 고객상담센터/1350",
    "kind": "서비스(일자리)",
    "tags": [],
-   "views": 53326,
+   "views": 53331,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999016&bnefType=all&svcId=149200000147"
   },
   {
@@ -5562,7 +5562,7 @@
    "tags": [
     "low"
    ],
-   "views": 53226,
+   "views": 53270,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=805488&bnefType=all&svcId=135200005010"
   },
   {
@@ -5583,7 +5583,7 @@
     "kid",
     "dis"
    ],
-   "views": 53131,
+   "views": 53163,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=594728&bnefType=all&svcId=135200000114"
   },
   {
@@ -5601,7 +5601,7 @@
    "tel": "고객센터/1551-1212",
    "kind": "현금",
    "tags": [],
-   "views": 52899,
+   "views": 53144,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2123525&bnefType=all&svcId=B41000200041"
   },
   {
@@ -5622,7 +5622,7 @@
     "kid",
     "low"
    ],
-   "views": 52179,
+   "views": 52199,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=753167&bnefType=all&svcId=SHE000000020"
   },
   {
@@ -5643,7 +5643,7 @@
     "old",
     "biz"
    ],
-   "views": 50654,
+   "views": 50697,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2001384&bnefType=all&svcId=B55271100008"
   },
   {
@@ -5663,7 +5663,7 @@
    "tags": [
     "dis"
    ],
-   "views": 49391,
+   "views": 49434,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=756537&bnefType=all&svcId=SD0000016119"
   },
   {
@@ -5685,7 +5685,7 @@
     "dis",
     "low"
    ],
-   "views": 49354,
+   "views": 49380,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=7537&bnefType=all&svcId=SCY000000080"
   },
   {
@@ -5705,7 +5705,7 @@
    "tags": [
     "farm"
    ],
-   "views": 48872,
+   "views": 48920,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=510258&bnefType=all&svcId=507000000642"
   },
   {
@@ -5726,7 +5726,7 @@
     "biz",
     "low"
    ],
-   "views": 47553,
+   "views": 47566,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=754678&bnefType=all&svcId=149200000037"
   },
   {
@@ -5746,7 +5746,7 @@
    "tags": [
     "kid"
    ],
-   "views": 47374,
+   "views": 47429,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=746900&bnefType=all&svcId=149200000153"
   },
   {
@@ -5769,7 +5769,7 @@
     "dis",
     "low"
    ],
-   "views": 47026,
+   "views": 47110,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2000943&bnefType=all&svcId=B55037300001"
   },
   {
@@ -5789,7 +5789,7 @@
    "tags": [
     "dis"
    ],
-   "views": 46266,
+   "views": 46323,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999119&bnefType=all&svcId=999000000036"
   },
   {
@@ -5810,7 +5810,7 @@
     "kid",
     "low"
    ],
-   "views": 45767,
+   "views": 45795,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=754881&bnefType=all&svcId=116010000001"
   },
   {
@@ -5830,7 +5830,7 @@
    "tags": [
     "low"
    ],
-   "views": 45280,
+   "views": 45288,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=805492&bnefType=all&svcId=135200005012"
   },
   {
@@ -5850,7 +5850,7 @@
    "tags": [
     "biz"
    ],
-   "views": 44873,
+   "views": 45213,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2111602&bnefType=all&svcId=B41000200038"
   },
   {
@@ -5870,48 +5870,8 @@
    "tags": [
     "dis"
    ],
-   "views": 44571,
+   "views": 44778,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999003&bnefType=all&svcId=131200000004"
-  },
-  {
-   "id": "999000000013",
-   "area": "nation",
-   "name": "고교 취업연계 장려금",
-   "sum": "중소ㆍ중견기업 취업을 희망하는 직업계고 등 3학생에게 1인당 총 500만원 지원",
-   "who": "직업계고 및 일반고 직업교육위탁과정(6개월) 3학년 중 중소/중견기업에 취업한 자",
-   "what": "학생 1인당 총 500만원 지원(3개월 재직 시 2백만원, 추가 9개월 재직 시 3백만원 후지급)",
-   "when": "2024년 5~6월, 9~12월",
-   "start": null,
-   "end": null,
-   "how": "기타 온라인신청",
-   "org": "교육부 · 직업교육정책과",
-   "tel": "한국장학재단/1800-0499",
-   "kind": "현금",
-   "tags": [
-    "kid"
-   ],
-   "views": 43515,
-   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999050&bnefType=all&svcId=999000000013"
-  },
-  {
-   "id": "SD0000018904",
-   "area": "nation",
-   "name": "소기업·소상공인 신용보증 지원",
-   "sum": "소기업ㆍ소상공인을 위해 일반, 특례, 햇살론 등 각종 채무에 대한 보증서 제공",
-   "who": "중소기업 기본법상 중소기업으로서 영리를 목적으로 사업을 영위하는 개인사업자 및 법인 · 도박·사행성 게임, 사치, 향락, 부동산, 주류·담배 등 일부 업종은 보증지원 제한 · 지…",
-   "what": "소기업·소상공인 등이 금융기관 등에 대하여 부담하는 각종 채무에 대한 보증 · 주요 보증 제도 · 일반보증 : 담보력이 부족한 중소기업 및 소상공인 등을 대상으로 보증지원(보증비…",
-   "when": "상시신청",
-   "start": null,
-   "end": null,
-   "how": "기타 온라인신청·방문신청",
-   "org": "중소벤처기업부 · 기업금융과",
-   "tel": "신용보증재단중앙회 보증지원부/1588-7365",
-   "kind": "현금(융자)",
-   "tags": [
-    "biz"
-   ],
-   "views": 43470,
-   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=606474&bnefType=all&svcId=SD0000018904"
   },
   {
    "id": "SD0000016141",
@@ -5930,8 +5890,48 @@
    "tags": [
     "old"
    ],
-   "views": 43372,
+   "views": 43814,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=746536&bnefType=all&svcId=SD0000016141"
+  },
+  {
+   "id": "SD0000018904",
+   "area": "nation",
+   "name": "소기업·소상공인 신용보증 지원",
+   "sum": "소기업ㆍ소상공인을 위해 일반, 특례, 햇살론 등 각종 채무에 대한 보증서 제공",
+   "who": "중소기업 기본법상 중소기업으로서 영리를 목적으로 사업을 영위하는 개인사업자 및 법인 · 도박·사행성 게임, 사치, 향락, 부동산, 주류·담배 등 일부 업종은 보증지원 제한 · 지…",
+   "what": "소기업·소상공인 등이 금융기관 등에 대하여 부담하는 각종 채무에 대한 보증 · 주요 보증 제도 · 일반보증 : 담보력이 부족한 중소기업 및 소상공인 등을 대상으로 보증지원(보증비…",
+   "when": "상시신청",
+   "start": null,
+   "end": null,
+   "how": "기타 온라인신청·방문신청",
+   "org": "중소벤처기업부 · 기업금융과",
+   "tel": "신용보증재단중앙회 보증지원부/1588-7365",
+   "kind": "현금(융자)",
+   "tags": [
+    "biz"
+   ],
+   "views": 43581,
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=606474&bnefType=all&svcId=SD0000018904"
+  },
+  {
+   "id": "999000000013",
+   "area": "nation",
+   "name": "고교 취업연계 장려금",
+   "sum": "중소ㆍ중견기업 취업을 희망하는 직업계고 등 3학생에게 1인당 총 500만원 지원",
+   "who": "직업계고 및 일반고 직업교육위탁과정(6개월) 3학년 중 중소/중견기업에 취업한 자",
+   "what": "학생 1인당 총 500만원 지원(3개월 재직 시 2백만원, 추가 9개월 재직 시 3백만원 후지급)",
+   "when": "2024년 5~6월, 9~12월",
+   "start": null,
+   "end": null,
+   "how": "기타 온라인신청",
+   "org": "교육부 · 직업교육정책과",
+   "tel": "한국장학재단/1800-0499",
+   "kind": "현금",
+   "tags": [
+    "kid"
+   ],
+   "views": 43558,
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999050&bnefType=all&svcId=999000000013"
   },
   {
    "id": "SD0000001579",
@@ -5950,7 +5950,7 @@
    "tags": [
     "farm"
    ],
-   "views": 42382,
+   "views": 42383,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=686949&bnefType=all&svcId=SD0000001579"
   },
   {
@@ -5968,7 +5968,7 @@
    "tel": "한국장학재단 상담센터/1599-2000",
    "kind": "현금(융자)",
    "tags": [],
-   "views": 42224,
+   "views": 42232,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999061&bnefType=all&svcId=GES000000110"
   },
   {
@@ -5989,7 +5989,7 @@
     "young",
     "biz"
    ],
-   "views": 41563,
+   "views": 41642,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=514311&bnefType=all&svcId=142000000099"
   },
   {
@@ -6009,7 +6009,7 @@
    "tags": [
     "kid"
    ],
-   "views": 41203,
+   "views": 41297,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=726472&bnefType=all&svcId=GES000000120"
   },
   {
@@ -6029,7 +6029,7 @@
    "tags": [
     "low"
    ],
-   "views": 40710,
+   "views": 40725,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2149520&bnefType=all&svcId=B55370100033"
   },
   {
@@ -6049,7 +6049,7 @@
    "tags": [
     "dis"
    ],
-   "views": 40420,
+   "views": 40622,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=729489&bnefType=all&svcId=135200000090"
   },
   {
@@ -6070,7 +6070,7 @@
     "old",
     "low"
    ],
-   "views": 39685,
+   "views": 39926,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=746547&bnefType=all&svcId=135200000002"
   },
   {
@@ -6091,7 +6091,7 @@
     "dis",
     "low"
    ],
-   "views": 39485,
+   "views": 39498,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=731761&bnefType=all&svcId=429000000646"
   },
   {
@@ -6112,7 +6112,7 @@
     "biz",
     "dis"
    ],
-   "views": 39450,
+   "views": 39483,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=585576&bnefType=all&svcId=SD0000003857"
   },
   {
@@ -6132,7 +6132,7 @@
    "tags": [
     "low"
    ],
-   "views": 39185,
+   "views": 39360,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2100960&bnefType=all&svcId=B55190400005"
   },
   {
@@ -6154,7 +6154,7 @@
     "dis",
     "low"
    ],
-   "views": 38852,
+   "views": 38893,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=165908&bnefType=all&svcId=WII000000500"
   },
   {
@@ -6172,7 +6172,7 @@
    "tel": "복지계획부/052-704-7336",
    "kind": "시설이용",
    "tags": [],
-   "views": 37756,
+   "views": 37848,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2001618&bnefType=all&svcId=B49000100208"
   },
   {
@@ -6195,7 +6195,7 @@
     "farm",
     "low"
    ],
-   "views": 37523,
+   "views": 37529,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002090&bnefType=all&svcId=B55284500010"
   },
   {
@@ -6215,7 +6215,7 @@
    "tags": [
     "low"
    ],
-   "views": 37285,
+   "views": 37290,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=753155&bnefType=all&svcId=SHE000000090"
   },
   {
@@ -6237,7 +6237,7 @@
     "dis",
     "low"
    ],
-   "views": 36963,
+   "views": 37133,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=741282&bnefType=all&svcId=PTR000050390"
   },
   {
@@ -6258,7 +6258,7 @@
     "dis",
     "low"
    ],
-   "views": 36921,
+   "views": 36939,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999123&bnefType=all&svcId=127000000002"
   },
   {
@@ -6279,7 +6279,7 @@
     "old",
     "dis"
    ],
-   "views": 36217,
+   "views": 36222,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=790129&bnefType=all&svcId=SD0000007626"
   },
   {
@@ -6299,7 +6299,7 @@
    "tags": [
     "biz"
    ],
-   "views": 35751,
+   "views": 35762,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2000978&bnefType=all&svcId=B55271100006"
   },
   {
@@ -6319,48 +6319,8 @@
    "tags": [
     "kid"
    ],
-   "views": 35208,
+   "views": 35251,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=585138&bnefType=all&svcId=SD0000016094"
-  },
-  {
-   "id": "B01000300013",
-   "area": "nation",
-   "name": "소상공인·자영업자 새출발기금 채무조정 프로그램",
-   "sum": "소상공인·자영업자 채무조정 프로그램 '새출발기금'",
-   "who": "새출발기금은 코로나 기간(2020.4월 ~ 2025.6월) 중 사업을 영위한(휴업 및 폐업 포함) 법인 소상공인과 자영업자가 보유한 협약 금융회사의 대출을 상환능력 회복 속도에…",
-   "what": "ㅇ 새출발기금 대상자 · 1. 2020.4월 ~ 2025.6월 중 사업을 영위한(휴업 및 폐업 포함) 2. 개인사업자 또는 법인 소상공인으로서 3.부실이 발생(3개월 이상 장기연…",
-   "when": "2022.10.04~2026.12.31",
-   "start": "2022-10-04",
-   "end": "2026-12-31",
-   "how": "기타 온라인신청·방문신청",
-   "org": "한국자산관리공사 · 새출발인수운영처",
-   "tel": "새출발기금 고객지원센터/1660-1378",
-   "kind": "현금(감면)",
-   "tags": [
-    "biz"
-   ],
-   "views": 34608,
-   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2105847&bnefType=all&svcId=B01000300013"
-  },
-  {
-   "id": "SD0000001491",
-   "area": "nation",
-   "name": "소상공인 온·오프라인 교육",
-   "sum": "소상공인 및 예비창업자에게 교육, 컨설팅을 통한 역량강화 지원",
-   "who": "소상공인 및 예비창업자",
-   "what": "1. 소상공인 교육 : 소상공인 및 예비창업자의 점포경영 및 창업에 필요한 경영지식, 기술 고도화 등 이론‧실습 교육을 온‧오프라인 제공 · 2. 소상공인 컨설팅 :경영애로를 겪…",
-   "when": "접수기관 별 상이",
-   "start": null,
-   "end": null,
-   "how": "기타 온라인신청",
-   "org": "중소벤처기업부 · 소상공인성장촉진과",
-   "tel": "소상공인시장진흥공단/042-363-7728||소상공인시장진흥공단/042-363-7731",
-   "kind": "이용권",
-   "tags": [
-    "biz"
-   ],
-   "views": 34564,
-   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=78964&bnefType=all&svcId=SD0000001491"
   },
   {
    "id": "161300000104",
@@ -6380,8 +6340,48 @@
     "young",
     "low"
    ],
-   "views": 34466,
+   "views": 34848,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2143816&bnefType=all&svcId=161300000104"
+  },
+  {
+   "id": "SD0000001491",
+   "area": "nation",
+   "name": "소상공인 온·오프라인 교육",
+   "sum": "소상공인 및 예비창업자에게 교육, 컨설팅을 통한 역량강화 지원",
+   "who": "소상공인 및 예비창업자",
+   "what": "1. 소상공인 교육 : 소상공인 및 예비창업자의 점포경영 및 창업에 필요한 경영지식, 기술 고도화 등 이론‧실습 교육을 온‧오프라인 제공 · 2. 소상공인 컨설팅 :경영애로를 겪…",
+   "when": "접수기관 별 상이",
+   "start": null,
+   "end": null,
+   "how": "기타 온라인신청",
+   "org": "중소벤처기업부 · 소상공인성장촉진과",
+   "tel": "소상공인시장진흥공단/042-363-7728||소상공인시장진흥공단/042-363-7731",
+   "kind": "이용권",
+   "tags": [
+    "biz"
+   ],
+   "views": 34632,
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=78964&bnefType=all&svcId=SD0000001491"
+  },
+  {
+   "id": "B01000300013",
+   "area": "nation",
+   "name": "소상공인·자영업자 새출발기금 채무조정 프로그램",
+   "sum": "소상공인·자영업자 채무조정 프로그램 '새출발기금'",
+   "who": "새출발기금은 코로나 기간(2020.4월 ~ 2025.6월) 중 사업을 영위한(휴업 및 폐업 포함) 법인 소상공인과 자영업자가 보유한 협약 금융회사의 대출을 상환능력 회복 속도에…",
+   "what": "ㅇ 새출발기금 대상자 · 1. 2020.4월 ~ 2025.6월 중 사업을 영위한(휴업 및 폐업 포함) 2. 개인사업자 또는 법인 소상공인으로서 3.부실이 발생(3개월 이상 장기연…",
+   "when": "2022.10.04~2026.12.31",
+   "start": "2022-10-04",
+   "end": "2026-12-31",
+   "how": "기타 온라인신청·방문신청",
+   "org": "한국자산관리공사 · 새출발인수운영처",
+   "tel": "새출발기금 고객지원센터/1660-1378",
+   "kind": "현금(감면)",
+   "tags": [
+    "biz"
+   ],
+   "views": 34625,
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2105847&bnefType=all&svcId=B01000300013"
   },
   {
    "id": "155000000017",
@@ -6402,7 +6402,7 @@
     "old",
     "dis"
    ],
-   "views": 34436,
+   "views": 34442,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=510041&bnefType=all&svcId=155000000017"
   },
   {
@@ -6422,7 +6422,7 @@
    "tags": [
     "kid"
    ],
-   "views": 34193,
+   "views": 34203,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=62025&bnefType=all&svcId=WII000000040"
   },
   {
@@ -6442,7 +6442,7 @@
    "tags": [
     "kid"
    ],
-   "views": 33640,
+   "views": 33644,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=106347&bnefType=all&svcId=PTR000051390"
   }
  ]
