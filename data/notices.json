@@ -1,7 +1,25 @@
 {
- "updated_at": "2026-12-16T06:50+09:00",
+ "updated_at": "2026-12-16T13:19+09:00",
  "errors": [],
  "items": [
+  {
+   "src": "용인시 보도자료",
+   "date": "2026-12-16",
+   "org": "용인특례시",
+   "no": "",
+   "title": "용인특례시 처인구, 한국 국적 취득에 따른 지방세 체납관리 사각지대 해소",
+   "scope": "town",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261216075351284"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-16",
+   "org": "용인특례시 농촌테마과",
+   "no": "",
+   "title": "[농촌테마파크] -농촌테마파크 12월 3째주 주말상시체험진행 : 12/19(토)~12/20(일)",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1259&q_clCode=-1&q_bbscttSn=20261216093245123"
+  },
   {
    "src": "용인시 보도자료",
    "date": "2026-12-15",
@@ -287,15 +305,6 @@
    "title": "용인특례시, 현장 중심 행정지원으로 재건축사업 부담 완화 노력",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261210080648443"
-  },
-  {
-   "src": "용인시 공지",
-   "date": "2026-12-10",
-   "org": "용인특례시 농촌테마과",
-   "no": "",
-   "title": "[농촌테마파크] -농촌테마파크 12월 2째주 주말상시체험진행 : 12/12(토)~12/13(일)",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1259&q_clCode=-1&q_bbscttSn=20261210102352962"
   },
   {
    "src": "용인시 공지",
@@ -1445,15 +1454,6 @@
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261123081531285"
   },
   {
-   "src": "용인시 공지",
-   "date": "2026-11-23",
-   "org": "용인특례시 기술지원과",
-   "no": "",
-   "title": "[농업기술] 12월 정보화교육 안내",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1018&q_clCode=2&q_bbscttSn=20261123093907922"
-  },
-  {
    "src": "용인시 카카오채널",
    "date": "2026-11-23",
    "org": "용인특례시 카카오톡 채널",
@@ -1470,24 +1470,6 @@
    "title": "용인특례시, ‘로컬파미네이터’ 1기 수료식 개최",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261120074556781"
-  },
-  {
-   "src": "용인시 공지",
-   "date": "2026-11-20",
-   "org": "용인특례시 통합돌봄과",
-   "no": "",
-   "title": "2026년 개미천사(1004) 모금 안내",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261120172854824"
-  },
-  {
-   "src": "용인시 공지",
-   "date": "2026-11-20",
-   "org": "용인특례시 노인복지과",
-   "no": "",
-   "title": "2027년 노인일자리 및 사회활동 지원사업 참여자 모집 안내",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261120150701256"
   },
   {
    "src": "용인시 고시·공고",
