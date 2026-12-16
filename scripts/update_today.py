@@ -58,8 +58,18 @@ def get(url, params, key, timeout=20):
             print("시간 초과, 다시 시도:", url.rsplit("/", 1)[-1], file=sys.stderr)
 
 
+# 공공데이터포털은 키가 틀리거나 만료되면 JSON 대신 이런 이름이 든 오류 XML을 준다 → 'JSON 아님'(일시 오류)과 갈라 바로 실패로
+KEY_ERR = re.compile(r"SERVICE_KEY_IS_NOT_REGISTERED|DEADLINE_HAS_EXPIRED|SERVICE_ACCESS_DENIED|UNREGISTERED_IP|UNSIGNED_CALL")
+
+
 def items_json(text):
-    data = json.loads(text)
+    try:
+        data = json.loads(text)
+    except ValueError as e:
+        m = KEY_ERR.search(text)
+        if m:
+            raise RuntimeError("키 오류: " + m.group(0)) from None
+        raise ValueError("JSON 아님 — %s" % e) from None  # 점검 안내 HTML 같은 것(응답 글은 남기지 않는다)
     body = data["response"]["body"]
     it = body.get("items") or {}
     it = it.get("item", []) if isinstance(it, dict) else it
@@ -221,7 +231,13 @@ def holiday(key):
 def pharmacies(key):
     text = get("https://apis.data.go.kr/B552657/ErmctInsttInfoInqireService/getParmacyListInfoInqire",
                {"Q0": PHARM_Q0, "Q1": PHARM_Q1, "pageNo": 1, "numOfRows": 1000}, key, timeout=40)
-    root = ET.fromstring(text)
+    m = KEY_ERR.search(text)  # 키 오류 XML도 XML이라 그냥 읽으면 '약국 0곳'으로 성공해 버린다
+    if m:
+        raise RuntimeError("키 오류: " + m.group(0))
+    try:
+        root = ET.fromstring(text)
+    except ET.ParseError as e:
+        raise ValueError("XML 아님 — %s" % e) from None
     out = []
     for item in root.iter("item"):
         g = {c.tag: (c.text or "").strip() for c in item}
@@ -302,16 +318,29 @@ def main():
     return exit_code(out["sources"], now_kst())
 
 
-# 전부 시간 초과(공공데이터포털이 잠깐 안 받음)는 다음 실행이 받아 온다. 12-11~15 하루 2~5번 이렇게 실패해 메일이 쌓였다.
-# 그래서 마지막으로 받은 지 STALE_HOURS가 넘었을 때만 실패 메일을 보낸다. 시간 초과가 아닌 오류(키 만료 등)는 바로 실패.
+# 전부 일시 오류(공공데이터포털이 잠깐 안 받음)는 다음 실행이 받아 온다. 12-11~15 하루 2~5번 이렇게 실패해 메일이 쌓였다.
+# 그래서 마지막으로 받은 지 STALE_HOURS가 넘었을 때만 실패 메일을 보낸다. 일시 오류가 아닌 것(키 오류·키 만료 등)이 하나라도 있으면 바로 실패.
+# 일시 오류(2026-12-16 넓힘 — 그전엔 시간 초과만이라 연결 끊김이 섞이면 바로 메일): 시간 초과, 연결 끊김, 서버 5xx, JSON·XML이 아닌 응답
 STALE_HOURS = 3
+TRANSIENT = re.compile(r"timed out|timeout|Remote end closed connection|Connection reset|Connection aborted|IncompleteRead"
+                       r"|UNEXPECTED_EOF|EOF occurred in violation|HTTP Error 5\d\d|JSON 아님|XML 아님", re.I)
+
+
+def transient(error):
+    return "키 오류" not in error and bool(TRANSIENT.search(error))
+
+
+KEY_FAIL = re.compile(r"키 오류|HTTP Error 40[13]")
 
 
 def exit_code(sources, now):
+    # 키 오류(만료·권한)는 다른 출처가 성공해도 바로 실패 — 그 출처만 직전 값에 멈춰 있는 걸 숨기지 않는다(2026-12-16 Codex 검수 지적)
+    if any(KEY_FAIL.search(v.get("error") or "") for v in sources.values() if not v.get("ok")):
+        return 1
     if any(v["ok"] for v in sources.values()):
         return 0
     errors = [v.get("error") or "" for v in sources.values()]
-    if not all("timed out" in e or "timeout" in e.lower() for e in errors):
+    if not all(transient(e) for e in errors):
         return 1
     times = []
     for v in sources.values():
@@ -320,7 +349,8 @@ def exit_code(sources, now):
         except (TypeError, ValueError, KeyError):
             pass
     if times and now - max(times) < timedelta(hours=STALE_HOURS):
-        print("전부 시간 초과지만 %s에 받은 값이 있어 이번은 넘어간다" % max(times).isoformat(timespec="minutes"), file=sys.stderr)
+        print("전부 일시 오류(시간 초과·연결 끊김·5xx·JSON 아님)지만 %s에 받은 값이 있어 이번은 넘어간다"
+              % max(times).isoformat(timespec="minutes"), file=sys.stderr)
         return 0
     return 1
 

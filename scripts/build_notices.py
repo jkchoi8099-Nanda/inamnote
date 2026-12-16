@@ -31,6 +31,7 @@ import re
 import ssl
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone, timedelta
@@ -60,6 +61,16 @@ LH_BOARDS = [("LH 보상공고", "board", "a10403170500", "0060"),  # 보상계�
 LH_KEEP = re.compile(r"용인.{0,6}(반도체|국가산|첨단시스템)|용인이동|이동읍|남사")
 LH_KEEP_RECENT = re.compile(r"중리.{0,4}천리")  # 2016년부터 공고가 이어진 사업이라 최근 2년 것만
 LH_EXTRA_KW = {"LH 보상공고": ["%EC%B2%9C%EB%A6%AC"]}  # 천리
+
+# 한 출처가 이보다 오래 계속 실패할 때만 작업을 실패로 끝낸다(메일). collect_programs.py와 같은 방식·같은 값(2026-12-16:
+# 새올 시간 초과가 11-26·11-27·12-03에 한 번씩 메일이 됐고 다음 실행은 모두 정상이었다). 실패 시작 시각은 notices.json의 failing
+KEY_ERR = re.compile(r"SERVICE_KEY_IS_NOT_REGISTERED|DEADLINE_HAS_EXPIRED|SERVICE_ACCESS_DENIED|UNREGISTERED_IP|UNSIGNED_CALL")
+FAIL_GRACE_HOURS = 24
+
+
+class KeyProblem(RuntimeError):
+    """키 없음·키 오류 — 기다려도 안 낫는다 → 유예 없이 바로 실패(메일)"""
+
 
 LEGACY_TLS = ssl.create_default_context()
 LEGACY_TLS.set_ciphers("DEFAULT@SECLEVEL=1")
@@ -157,14 +168,28 @@ def lh():
 
 def lh_apply():
     env = ROOT.parent / ".env"
-    key = os.environ.get("DATA_GO_KR_KEY") or next((l.split("=", 1)[1].strip() for l in env.read_text(encoding="utf-8").splitlines()
-                                                     if l.startswith("DATA_GO_KR_KEY=")), "")
+    key = os.environ.get("DATA_GO_KR_KEY") or (next((l.split("=", 1)[1].strip() for l in env.read_text(encoding="utf-8").splitlines()
+                                                      if l.startswith("DATA_GO_KR_KEY=")), "") if env.exists() else "")
+    if not key:
+        raise KeyProblem("DATA_GO_KR_KEY 없음")
     start = (datetime.now(KST) - timedelta(days=183)).strftime("%Y%m%d")
     end = datetime.now(KST).strftime("%Y%m%d")
     out, page = [], 1
     while True:
         q = {"serviceKey": key, "PG_SZ": 500, "PAGE": page, "CNP_CD": 41, "PAN_ST_DT": start, "PAN_ED_DT": end}
-        data = json.loads(get("https://apis.data.go.kr/B552555/lhLeaseNoticeInfo1/lhLeaseNoticeInfo1?" + urllib.parse.urlencode(q)))
+        try:
+            raw = get("https://apis.data.go.kr/B552555/lhLeaseNoticeInfo1/lhLeaseNoticeInfo1?" + urllib.parse.urlencode(q))
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403):
+                raise KeyProblem(f"키 오류: HTTP {e.code}") from e
+            raise
+        try:
+            data = json.loads(raw)
+        except ValueError:
+            m = KEY_ERR.search(raw)  # 키가 틀리면 JSON 대신 오류 XML이 온다
+            if m:
+                raise KeyProblem(f"키 오류: {m.group(0)}") from None
+            raise
         lst = next((d["dsList"] for d in data if "dsList" in d), [])
         for x in lst:
             name = x.get("PAN_NM", "")
@@ -752,12 +777,28 @@ def bodies(items):
     return fail
 
 
+def fail_start(prev_failing, name, now):
+    """이 출처가 지난 실행부터 계속 실패 중이면 처음 실패한 때, 아니면 지금. 값이 이상하면 지금부터 다시 센다."""
+    try:
+        t = datetime.fromisoformat(prev_failing[name])
+        t = t if t.tzinfo else t.replace(tzinfo=KST)
+        if t <= now:
+            return t
+    except (KeyError, TypeError, ValueError):
+        pass
+    return now
+
+
 def main():
     # 한 곳이 막히면 그곳은 지난번 결과를 그대로 둔다(자동 실행에서 잠깐 실패할 때마다 소식이 사라지지 않게, 2026-10-14)
     try:
-        prev = json.loads(OUT.read_text(encoding="utf-8"))["items"]
+        old = json.loads(OUT.read_text(encoding="utf-8"))
+        prev = old["items"]
     except Exception:
-        prev = []
+        old, prev = {}, []
+    prev_failing = old.get("failing") if isinstance(old.get("failing"), dict) else {}
+    now = datetime.now(KST)
+    failing, hard = {}, []  # 출처 → 실패 시작 시각 / 키 문제로 실패한 출처
     items, errors = [], []
     for name, fn, srcs in (("토지이음", eum, {"토지이음 고시"}), ("처인구 게시판", boards, {"이동읍 소식", "남사읍 소식"}),
                            ("LH", lh, {s for s, *_ in LH_BOARDS}), ("LH 청약플러스", lh_apply, {"LH 청약·임대"}),
@@ -774,7 +815,10 @@ def main():
             kept = [x for x in prev if (srcs(x) if callable(srcs) else x.get("src") in srcs)]
             items += kept
             errors.append(f"{name}: {e}")
-            print(f"{name}: 실패 {e} → 지난 결과 {len(kept)}건 유지", file=sys.stderr)
+            failing[name] = fail_start(prev_failing, name, now).isoformat(timespec="minutes")
+            if isinstance(e, KeyProblem):
+                hard.append(name)
+            print(f"{name}: 실패 {e} → 지난 결과 {len(kept)}건 유지(실패 시작 {failing[name]})", file=sys.stderr)
     # 시보에서 온 공고가 새올에도 있으면(공고번호가 모두 같으면) 새올 쪽만 남긴다 — 새올에 마감일·전체 제목·첨부가 있다
     eminwon_nos = {n for x in items if x.get("via") == "새올" for n in x.get("nos", [])}
     # 10-28에 받은 지난 시보 글은 nos가 없다 → no 칸의 첫 공고번호로 견준다
@@ -792,17 +836,28 @@ def main():
              or not any(near(x["date"], y["date"]) and same_title(x["title"], y["title"]) for y in board)]
     items.sort(key=lambda x: x["date"], reverse=True)
     fail = bodies(items)
-    if len(fail) > 5:  # 한두 건은 다음 실행에 다시 받는다. 많이 실패하면 사이트 구조가 바뀐 것 → 실패로 알린다
+    if len(fail) > 5:  # 한두 건은 다음 실행에 다시 받는다. 많이 실패하면 사이트 구조가 바뀐 것 → 24시간 넘게 이어지면 실패로 알린다
         errors.append(f"본문 {len(fail)}건 실패: " + " / ".join(fail[:3]))
+        failing["본문"] = fail_start(prev_failing, "본문", now).isoformat(timespec="minutes")
     payload = {"updated_at": datetime.now(KST).isoformat(timespec="minutes"), "errors": errors, "items": items,
                "eminwon_skip": sorted(EMINWON_SKIP), "kakao_at": KAKAO_AT.get("at")}
+    if failing:  # 다음 실행이 이어서 센다. 성공한 출처는 빠진다(= 기록 지움)
+        payload["failing"] = failing
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     # 화면용 notices.js에는 다음 실행용 기록(eminwon_skip·kakao_at·parts)을 빼서 가볍게
     web = {**{k: v for k, v in payload.items() if k not in ("eminwon_skip", "kakao_at")}, "items": [{k: v for k, v in x.items() if k != "parts"} for x in items]}
     OUT.with_suffix(".js").write_text("window.NOTICES = " + json.dumps(web, ensure_ascii=False) + ";\n", encoding="utf-8")
     print(f"→ {OUT} ({len(items)}건)")
-    # 한 곳이라도 실패하면 파일은 쓰되(지난 결과 유지) 실패로 끝낸다 → Actions 실패 메일. 하루 한두 번만 도니 메일이 많지 않다
-    return 1 if errors else 0
+    # 실패한 곳은 파일에 지난 결과를 유지한다. 작업 실패(→ Actions 메일)는 같은 곳이 FAIL_GRACE_HOURS 넘게 계속 실패하거나
+    # 키 문제일 때만. 그 전엔 Actions 실행 화면에 노란 경고만 남긴다(2026-12-16, 그전엔 한 곳만 한 번 실패해도 메일)
+    long_fail = [n for n, t in failing.items() if now - datetime.fromisoformat(t) >= timedelta(hours=FAIL_GRACE_HOURS)]
+    for n, t in failing.items():
+        print(f"::warning::{n} 실패 — 지난 결과 유지(실패 시작 {t})")
+    if hard:
+        print(f"{', '.join(hard)}: 키 문제 — DATA_GO_KR_KEY 시크릿 확인", file=sys.stderr)
+    if long_fail:
+        print(f"{', '.join(long_fail)}: {FAIL_GRACE_HOURS}시간 넘게 계속 실패 — 주소·사이트 구조 확인", file=sys.stderr)
+    return 1 if hard or long_fail else 0
 
 
 if __name__ == "__main__":

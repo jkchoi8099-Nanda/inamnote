@@ -14,11 +14,14 @@
 본문(2026-10-23 사용자 "혜택 글이 바로 본문이 안 보이고 링크로 연결"): 같은 원본의 serviceDetail(지원대상·선정기준·지원내용·신청방법·구비서류·문의처 등
 전문)을 받아 목록에 남은 혜택 것만 data/benefit_bodies.json으로 쓴다. 혜택 화면이 누를 때 한 번 받아 읽기 창에 보여 준다.
 본문 받기만 실패하면 지난 본문 파일을 그대로 둔다(목록은 새로 쓴다).
+목록 받기가 실패하면 지난 목록을 그대로 두고, 실패가 처음 난 때를 benefits.json·js의 failing에 남긴다. 작업 실패(→ Actions 메일)는
+FAIL_GRACE_HOURS 넘게 계속 실패하거나 키 문제일 때만(2026-12-16, collect_programs.py와 같은 방식. 그전엔 한 번만 실패해도 메일).
 """
 import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone, timedelta
@@ -34,12 +37,18 @@ KEEP_GG = {"경기도", "경기신용보증재단", "재단법인경기도시장
            "경기주택도시공사", "재단법인경기도사회서비스원", "경기도평생교육진흥원"}
 NATION_TOP = 150
 MIN_TOTAL = 5000  # 이보다 적게 받히면 API가 잘못된 것 → 지난 결과를 그대로 둔다
+FAIL_GRACE_HOURS = 24  # 목록 받기가 이보다 오래 계속 실패하면 작업 실패(메일). 그 전엔 지난 목록 + 경고만
+SOURCE = "공공서비스 API"  # failing 칸 이름
+
+
+class KeyProblem(RuntimeError):
+    """키 없음·키 오류 — 기다려도 안 낫는다 → 유예 없이 바로 실패(메일)"""
 
 
 def key():
     env = ROOT.parent / ".env"
-    return os.environ.get("DATA_GO_KR_KEY") or next((l.split("=", 1)[1].strip() for l in env.read_text(encoding="utf-8").splitlines()
-                                                     if l.startswith("DATA_GO_KR_KEY=")), "")
+    return os.environ.get("DATA_GO_KR_KEY") or (next((l.split("=", 1)[1].strip() for l in env.read_text(encoding="utf-8").splitlines()
+                                                      if l.startswith("DATA_GO_KR_KEY=")), "") if env.exists() else "")
 
 
 def fetch(api=API):
@@ -47,7 +56,12 @@ def fetch(api=API):
     while True:
         q = {"page": page, "perPage": 1000, "serviceKey": k}
         req = urllib.request.Request(api + "?" + urllib.parse.urlencode(q), headers={"User-Agent": "Mozilla/5.0 (inamnote benefits)"})
-        d = json.loads(urllib.request.urlopen(req, timeout=60).read().decode("utf-8"))
+        try:
+            d = json.loads(urllib.request.urlopen(req, timeout=60).read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403):  # 등록 안 된·만료된 키
+                raise KeyProblem(f"키 오류: HTTP {e.code}") from e
+            raise
         items += d["data"]
         if page * 1000 >= d["totalCount"] or not d["data"]:
             return items
@@ -150,14 +164,48 @@ def write_recent(payload):
         encoding="utf-8")
 
 
+def on_fail(e, now):
+    """받기 실패 → 지난 목록은 그대로 두고(화면은 지난 목록을 보여 준다) 실패 시작 시각만 benefits.json·js에 남긴다.
+    종료 코드: 키 문제·지난 파일 없음·FAIL_GRACE_HOURS 넘게 계속 실패면 1(메일), 아니면 0(Actions 화면에 경고만)."""
+    print(f"{SOURCE} 실패: {e} → 지난 결과 유지", file=sys.stderr)
+    if isinstance(e, KeyProblem):
+        print("키 문제 — DATA_GO_KR_KEY 시크릿 확인", file=sys.stderr)
+        return 1
+    try:
+        old = json.loads(OUT.read_text(encoding="utf-8"))
+    except Exception:
+        old = None
+    if not isinstance(old, dict) or not old.get("items"):
+        print("지난 benefits.json이 없거나 깨져 실패 시각을 남길 수 없다 → 바로 실패", file=sys.stderr)
+        return 1
+    failing = old.get("failing") if isinstance(old.get("failing"), dict) else {}
+    try:
+        start = datetime.fromisoformat(failing[SOURCE])
+        start = start if start.tzinfo else start.replace(tzinfo=KST)
+        if start > now:
+            raise ValueError
+    except (KeyError, TypeError, ValueError):  # 처음 실패(또는 이상한 값) → 지금부터 센다
+        start = now
+        old["failing"] = {SOURCE: start.isoformat(timespec="minutes")}
+        # 목록은 그대로, failing 칸만 더해 두 벌을 같이 쓴다(verify_site [2]가 .json = .js를 본다)
+        OUT.write_text(json.dumps(old, ensure_ascii=False, indent=1), encoding="utf-8")
+        OUT.with_suffix(".js").write_text("window.BENEFITS = " + json.dumps(old, ensure_ascii=False) + ";\n", encoding="utf-8")
+    print(f"::warning::{SOURCE} 실패 — 지난 목록 유지(실패 시작 {start.isoformat(timespec='minutes')})")
+    if now - start >= timedelta(hours=FAIL_GRACE_HOURS):
+        print(f"{SOURCE}: {FAIL_GRACE_HOURS}시간 넘게 계속 실패 — 키·API 주소 확인", file=sys.stderr)
+        return 1
+    return 0
+
+
 def main():
     try:
+        if not key():
+            raise KeyProblem("DATA_GO_KR_KEY 없음")
         raw = fetch()
         if len(raw) < MIN_TOTAL:
             raise RuntimeError(f"{len(raw)}건만 받힘")
-    except Exception as e:  # 받기 실패 → 지난 파일을 그대로 두고 실패로 끝낸다(화면은 지난 목록을 보여 준다)
-        print(f"공공서비스 API 실패: {e} → 지난 결과 유지", file=sys.stderr)
-        return 1
+    except Exception as e:
+        return on_fail(e, datetime.now(KST))
     org = lambda x: (x["소관기관명"] or "").strip()
     raw_all = raw
     raw = [x for x in raw if re.search("개인|가구|소상공인", x["사용자구분"] or "")]  # 기업·시설·단체만 대상인 사업은 뺀다
