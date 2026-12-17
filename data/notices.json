@@ -1,7 +1,25 @@
 {
- "updated_at": "2026-12-17T06:49+09:00",
+ "updated_at": "2026-12-17T10:48+09:00",
  "errors": [],
  "items": [
+  {
+   "src": "용인시 보도자료",
+   "date": "2026-12-17",
+   "org": "용인특례시",
+   "no": "",
+   "title": "용인특례시, 겨울방학 맞아 공공도서관 20곳서 독서교실·방학특강 운영",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261217075911358"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-17",
+   "org": "용인특례시 농촌테마과",
+   "no": "",
+   "title": "[농업기술] 2027년 도시농업 분야 교육 운영 용역 및 강사 모집",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1018&q_clCode=2&q_bbscttSn=20261217103643081"
+  },
   {
    "src": "용인시 고시·공고",
    "via": "새올",
@@ -1459,15 +1477,6 @@
    "title": "용인특례시, ‘2026년 공동주택관리 안내서’ 제작·배포",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261124075127760"
-  },
-  {
-   "src": "용인시 공지",
-   "date": "2026-11-24",
-   "org": "용인특례시 보건정책과",
-   "no": "",
-   "title": "[보건소] 매년 “12월 1일은 세계 에이즈의 날”, 예방과 실천은 제대로, 감염과 전파는 제로로",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1019&q_clCode=1&q_bbscttSn=20261124142445793&q_category=main"
   },
   {
    "src": "용인시 보도자료",
