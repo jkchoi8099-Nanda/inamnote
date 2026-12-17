@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-17T12:00+09:00",
+ "generated_at": "2026-12-17T12:45+09:00",
  "example": false,
  "sources": {
   "weather": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-17T12:00+09:00",
    "data": {
     "temp": "5",
@@ -1005,10 +1005,11 @@
       }
      }
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "mid": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-17T12:01+09:00",
    "data": {
     "tmfc": "202612161800",
@@ -1092,14 +1093,16 @@
       }
      }
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "alerts": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-17T12:01+09:00",
    "data": {
     "items": []
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "air": {
    "ok": false,
@@ -1116,10 +1119,10 @@
     "khai": "34",
     "khai_grade": "좋음"
    },
-   "error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+   "error": "<urlopen error timed out>"
   },
   "holiday": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-17T12:01+09:00",
    "data": {
     "today": false,
@@ -1127,10 +1130,11 @@
     "days": [
      "20261225"
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "pharmacies": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-17T12:01+09:00",
    "data": {
     "items": [
@@ -1379,7 +1383,8 @@
       }
      }
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   }
  }
 }
