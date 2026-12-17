@@ -1,30 +1,29 @@
 {
- "generated_at": "2026-12-18T00:50+09:00",
+ "generated_at": "2026-12-18T01:30+09:00",
  "example": false,
  "sources": {
   "weather": {
-   "ok": false,
-   "at": "2026-12-18T00:00+09:00",
+   "ok": true,
+   "at": "2026-12-18T01:30+09:00",
    "data": {
-    "temp": "4.7",
+    "temp": "4.9",
     "sky": "흐림",
     "rain_1h": "0",
     "pop_max": 30,
-    "pop_at": "00시",
+    "pop_at": "01시",
     "tmx": "4.0",
     "tmn": "-1.0",
-    "base": "23:00",
+    "base": "00:00",
     "now": {
-     "t1h": "4.7",
-     "reh": "70",
-     "wsd": "2.1",
-     "vec": "239",
+     "t1h": "4.9",
+     "reh": "69",
+     "wsd": "1.9",
+     "vec": "242",
      "rn1": "0",
      "pty": "0"
     },
-    "yday_temp": "5.8",
+    "yday_temp": "5.7",
     "hist": {
-     "2026121621": "5.9",
      "2026121623": "5.8",
      "2026121700": "5.7",
      "2026121701": "5.8",
@@ -47,23 +46,11 @@
      "2026121720": "4.9",
      "2026121721": "4.4",
      "2026121722": "4.1",
-     "2026121723": "4.7"
+     "2026121723": "4.7",
+     "2026121800": "4.9"
     },
     "fcst_base": "202612172300",
     "hourly": [
-     {
-      "d": "20261218",
-      "h": "0000",
-      "tmp": "3",
-      "sky": "4",
-      "pty": "0",
-      "pop": "30",
-      "pcp": "강수없음",
-      "sno": "적설없음",
-      "reh": "80",
-      "wsd": "0.8",
-      "vec": "284"
-     },
      {
       "d": "20261218",
       "h": "0100",
@@ -1167,12 +1154,11 @@
       }
      }
     ]
-   },
-   "error": "<urlopen error timed out>"
+   }
   },
   "mid": {
-   "ok": false,
-   "at": "2026-12-17T23:16+09:00",
+   "ok": true,
+   "at": "2026-12-18T01:30+09:00",
    "data": {
     "tmfc": "202612171800",
     "days": [
@@ -1255,8 +1241,7 @@
       }
      }
     ]
-   },
-   "error": "<urlopen error timed out>"
+   }
   },
   "alerts": {
    "ok": false,
@@ -1264,7 +1249,7 @@
    "data": {
     "items": []
    },
-   "error": "<urlopen error timed out>"
+   "error": "Remote end closed connection without response"
   },
   "air": {
    "ok": false,
@@ -1281,23 +1266,22 @@
     "khai": "51",
     "khai_grade": "보통"
    },
-   "error": "<urlopen error timed out>"
+   "error": "Remote end closed connection without response"
   },
   "holiday": {
-   "ok": false,
-   "at": "2026-12-18T00:02+09:00",
+   "ok": true,
+   "at": "2026-12-18T01:31+09:00",
    "data": {
     "today": false,
     "tomorrow": false,
     "days": [
      "20261225"
     ]
-   },
-   "error": "<urlopen error timed out>"
+   }
   },
   "pharmacies": {
-   "ok": false,
-   "at": "2026-12-18T00:02+09:00",
+   "ok": true,
+   "at": "2026-12-18T01:31+09:00",
    "data": {
     "items": [
      {
@@ -1545,8 +1529,7 @@
       }
      }
     ]
-   },
-   "error": "<urlopen error timed out>"
+   }
   }
  }
 }
