@@ -1,28 +1,28 @@
 {
- "generated_at": "2026-12-17T18:15+09:00",
+ "generated_at": "2026-12-17T19:00+09:00",
  "example": false,
  "sources": {
   "weather": {
    "ok": true,
-   "at": "2026-12-17T18:15+09:00",
+   "at": "2026-12-17T19:00+09:00",
    "data": {
-    "temp": "5.1",
+    "temp": "5.3",
     "sky": "흐림",
     "rain_1h": "0",
     "pop_max": 30,
-    "pop_at": "18시",
+    "pop_at": "19시",
     "tmx": "5.0",
     "tmn": "3.0",
-    "base": "17:00",
+    "base": "18:00",
     "now": {
-     "t1h": "5.1",
-     "reh": "67",
-     "wsd": "2.2",
-     "vec": "260",
+     "t1h": "5.3",
+     "reh": "57",
+     "wsd": "3.1",
+     "vec": "268",
      "rn1": "0",
      "pty": "0"
     },
-    "yday_temp": "6.6",
+    "yday_temp": "6.1",
     "hist": {
      "2026121616": "6.6",
      "2026121617": "6.6",
@@ -46,23 +46,11 @@
      "2026121714": "4.3",
      "2026121715": "5.7",
      "2026121716": "5.5",
-     "2026121717": "5.1"
+     "2026121717": "5.1",
+     "2026121718": "5.3"
     },
     "fcst_base": "202612171700",
     "hourly": [
-     {
-      "d": "20261217",
-      "h": "1800",
-      "tmp": "4",
-      "sky": "4",
-      "pty": "0",
-      "pop": "30",
-      "pcp": "강수없음",
-      "sno": "적설없음",
-      "reh": "80",
-      "wsd": "3.1",
-      "vec": "281"
-     },
      {
       "d": "20261217",
       "h": "1900",
@@ -1345,11 +1333,12 @@
    "error": "'body'"
   },
   "alerts": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-17T18:16+09:00",
    "data": {
     "items": []
-   }
+   },
+   "error": "Remote end closed connection without response"
   },
   "air": {
    "ok": false,
@@ -1366,11 +1355,11 @@
     "khai": "38",
     "khai_grade": "좋음"
    },
-   "error": "The read operation timed out"
+   "error": "Remote end closed connection without response"
   },
   "holiday": {
    "ok": true,
-   "at": "2026-12-17T18:16+09:00",
+   "at": "2026-12-17T19:01+09:00",
    "data": {
     "today": false,
     "tomorrow": false,
@@ -1381,7 +1370,7 @@
   },
   "pharmacies": {
    "ok": true,
-   "at": "2026-12-17T18:16+09:00",
+   "at": "2026-12-17T19:01+09:00",
    "data": {
     "items": [
      {
