@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T10:48+09:00",
+ "updated_at": "2026-12-17T18:49+09:00",
  "errors": [],
  "items": [
   {
@@ -14,11 +14,54 @@
   {
    "src": "용인시 공지",
    "date": "2026-12-17",
+   "org": "용인특례시 자원육성과",
+   "no": "",
+   "title": "[농업기술] 2027년 새해농업인 실용교육",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1018&q_clCode=2&q_bbscttSn=20261217181716284"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-17",
+   "org": "용인특례시 수도행정과",
+   "no": "",
+   "title": "[상하수도] 전자고지 신청 수용가 상하수도 요금 할인 안내",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1015&q_clCode=1&q_bbscttSn=20261217163702588"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-17",
    "org": "용인특례시 농촌테마과",
    "no": "",
    "title": "[농업기술] 2027년 도시농업 분야 교육 운영 용역 및 강사 모집",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1018&q_clCode=2&q_bbscttSn=20261217103643081"
+  },
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-12-17",
+   "org": "용인특례시 도시건축2과",
+   "no": "용인시 처인구 공고 제2026-1425호",
+   "title": "도로지정 공고[천리 584-5 외 2]",
+   "scope": "town",
+   "cat": "gosi",
+   "until": "",
+   "nos": [
+    "용인시처인구공고제2026-1425호"
+   ],
+   "parts": [
+    {
+     "mgt": "150639",
+     "title": "도로지정 공고[천리 584-5 외 2]",
+     "no": "용인시 처인구 공고 제2026-1425호",
+     "dept": "도시건축2과",
+     "date": "2026-12-17",
+     "until": ""
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150639"
   },
   {
    "src": "용인시 고시·공고",
@@ -1391,33 +1434,6 @@
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1019&q_clCode=3&q_bbscttSn=20261125160333943&q_category=main"
   },
   {
-   "src": "용인시 공지",
-   "date": "2026-11-25",
-   "org": "용인특례시 보건정책과",
-   "no": "",
-   "title": "[보건소] (12월 7일부터 재개)65세 이상 용인시민 대상포진 예방접종 무료 지원 안내",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1019&q_clCode=1&q_bbscttSn=20261125152910058&q_category=main"
-  },
-  {
-   "src": "용인시 공지",
-   "date": "2026-11-25",
-   "org": "용인특례시 보건행정과",
-   "no": "",
-   "title": "[보건소] (재개) 65세 이상 용인시민 대상포진 예방접종 무료 지원",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1019&q_clCode=2&q_bbscttSn=20261125103644218&q_category=main"
-  },
-  {
-   "src": "용인시 공지",
-   "date": "2026-11-25",
-   "org": "용인특례시 건강증진과",
-   "no": "",
-   "title": "[보건소] 마음건강상담실 이용 안내",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1019&q_clCode=3&q_bbscttSn=20261125102905255&q_category=main"
-  },
-  {
    "src": "용인시 고시·공고",
    "via": "새올",
    "date": "2026-11-25",
@@ -1957,10 +1973,10 @@
   {
    "src": "토지이음 고시",
    "date": "2026-11-06",
-   "org": "용인시",
+   "org": "경기도 용인시",
    "no": "경기도 용인시 고시 제2026-632호",
    "title": "[변경] 이동2구역 주거환경개선사업 정비계획(경미한 사항) 변경 및 사업시행계획(경미한 사항) 변경 고시",
-   "url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=646814"
+   "url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=647333"
   },
   {
    "src": "용인시 고시·공고",
