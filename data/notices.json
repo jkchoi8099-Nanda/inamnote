@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T18:49+09:00",
+ "updated_at": "2026-12-18T00:48+09:00",
  "errors": [],
  "items": [
   {
@@ -132,6 +132,15 @@
    "title": "[농촌테마파크] -농촌테마파크 12월 3째주 주말상시체험진행 : 12/19(토)~12/20(일)",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1259&q_clCode=-1&q_bbscttSn=20261216093245123"
+  },
+  {
+   "src": "용인시 카카오채널",
+   "date": "2026-12-16",
+   "org": "용인특례시 카카오톡 채널",
+   "no": "",
+   "title": "용인시민의 건강한 겨울을 위해 시작되는",
+   "scope": "city",
+   "url": "https://pf.kakao.com/_SxkxoYxl/115614869"
   },
   {
    "src": "용인시 보도자료",
@@ -332,6 +341,15 @@
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1018&q_clCode=2&q_bbscttSn=20261214091810078"
   },
   {
+   "src": "용인시 카카오채널",
+   "date": "2026-12-14",
+   "org": "용인특례시 카카오톡 채널",
+   "no": "",
+   "title": "12월 3주차 위클리 뉴스용",
+   "scope": "city",
+   "url": "https://pf.kakao.com/_SxkxoYxl/115568089"
+  },
+  {
    "src": "용인시 고시·공고",
    "via": "새올",
    "date": "2026-12-14",
@@ -391,15 +409,6 @@
    "title": "국가유공자 등 마을버스 무료이용 안내",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261211153745895"
-  },
-  {
-   "src": "용인시 카카오채널",
-   "date": "2026-12-11",
-   "org": "용인특례시 카카오톡 채널",
-   "no": "",
-   "title": "2027년부터 용인시 마을버스 보훈대상자 무료 이용!",
-   "scope": "city",
-   "url": "https://pf.kakao.com/_SxkxoYxl/115568253"
   },
   {
    "src": "용인시 보도자료",
@@ -1522,15 +1531,6 @@
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261123081531285"
   },
   {
-   "src": "용인시 카카오채널",
-   "date": "2026-11-23",
-   "org": "용인특례시 카카오톡 채널",
-   "no": "",
-   "title": "11월 4주차 위클리 뉴스용",
-   "scope": "city",
-   "url": "https://pf.kakao.com/_SxkxoYxl/115310144"
-  },
-  {
    "src": "용인시 보도자료",
    "date": "2026-11-20",
    "org": "용인특례시",
@@ -1681,42 +1681,6 @@
     }
    ],
    "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=149378"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-17",
-   "org": "용인특례시",
-   "no": "",
-   "title": "용인특례시, 하반기 드림스타트 가족 '별빛소통캠프' 운영",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261117074849380"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-17",
-   "org": "용인특례시",
-   "no": "",
-   "title": "용인특례시, 처인구 함박초등학교 주변 보행로 정비",
-   "scope": "town",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261117074827842"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-17",
-   "org": "용인특례시",
-   "no": "",
-   "title": "용인특례시, ‘기후변화체험교육센터’ 전국 청소년 찾는 기후·환경교육 명소로 주목",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261117074811492"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-17",
-   "org": "용인특례시",
-   "no": "",
-   "title": "용인특례시, 2027학년도 수능 대비 종합대책 시행",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261117074752015"
   },
   {
    "src": "용인시 고시·공고",
@@ -3309,5 +3273,5 @@
   "97280",
   "97759"
  ],
- "kakao_at": "2026-12-11T18:47+09:00"
+ "kakao_at": "2026-12-18T00:45+09:00"
 }
