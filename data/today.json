@@ -1,31 +1,29 @@
 {
- "generated_at": "2026-12-17T09:01+09:00",
+ "generated_at": "2026-12-17T09:45+09:00",
  "example": false,
  "sources": {
   "weather": {
-   "ok": false,
-   "at": "2026-12-17T08:15+09:00",
+   "ok": true,
+   "at": "2026-12-17T09:45+09:00",
    "data": {
-    "temp": "4.5",
+    "temp": "4",
     "sky": "흐림",
     "rain_1h": "0",
     "pop_max": 30,
     "pop_at": "09시",
     "tmx": "5.0",
     "tmn": "3.0",
-    "base": "07:00",
+    "base": "09:00",
     "now": {
-     "t1h": "4.5",
-     "reh": "84",
-     "wsd": "2.5",
-     "vec": "293",
+     "t1h": "4",
+     "reh": "89",
+     "wsd": "1.6",
+     "vec": "266",
      "rn1": "0",
      "pty": "0"
     },
-    "yday_temp": "5.1",
+    "yday_temp": "5.2",
     "hist": {
-     "2026121605": "6.1",
-     "2026121606": "6.3",
      "2026121607": "5.1",
      "2026121608": "4.9",
      "2026121609": "5.2",
@@ -47,7 +45,8 @@
      "2026121704": "5.3",
      "2026121705": "5.2",
      "2026121706": "5.4",
-     "2026121707": "4.5"
+     "2026121707": "4.5",
+     "2026121709": "4"
     },
     "fcst_base": "202612170800",
     "hourly": [
@@ -1050,12 +1049,11 @@
       }
      }
     ]
-   },
-   "error": "<urlopen error timed out>"
+   }
   },
   "mid": {
-   "ok": false,
-   "at": "2026-12-17T08:16+09:00",
+   "ok": true,
+   "at": "2026-12-17T09:46+09:00",
    "data": {
     "tmfc": "202612161800",
     "days": [
@@ -1138,16 +1136,14 @@
       }
      }
     ]
-   },
-   "error": "<urlopen error timed out>"
+   }
   },
   "alerts": {
-   "ok": false,
-   "at": "2026-12-17T08:16+09:00",
+   "ok": true,
+   "at": "2026-12-17T09:46+09:00",
    "data": {
     "items": []
-   },
-   "error": "<urlopen error timed out>"
+   }
   },
   "air": {
    "ok": false,
@@ -1164,23 +1160,22 @@
     "khai": "47",
     "khai_grade": "좋음"
    },
-   "error": "<urlopen error timed out>"
+   "error": "The read operation timed out"
   },
   "holiday": {
-   "ok": false,
-   "at": "2026-12-17T08:16+09:00",
+   "ok": true,
+   "at": "2026-12-17T09:46+09:00",
    "data": {
     "today": false,
     "tomorrow": false,
     "days": [
      "20261225"
     ]
-   },
-   "error": "<urlopen error timed out>"
+   }
   },
   "pharmacies": {
-   "ok": false,
-   "at": "2026-12-17T08:16+09:00",
+   "ok": true,
+   "at": "2026-12-17T09:46+09:00",
    "data": {
     "items": [
      {
@@ -1428,8 +1423,7 @@
       }
      }
     ]
-   },
-   "error": "<urlopen error timed out>"
+   }
   }
  }
 }
