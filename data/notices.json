@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T09:27+09:00",
+ "updated_at": "2026-12-18T18:49+09:00",
  "errors": [],
  "items": [
   {
@@ -10,6 +10,15 @@
    "title": "용인특례시, ‘올해의 뉴스’ 22일까지 시민 투표",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261218075630173"
+  },
+  {
+   "src": "용인시 카카오채널",
+   "date": "2026-12-18",
+   "org": "용인특례시 카카오톡 채널",
+   "no": "",
+   "title": "2024년에도, 2025년에도, 2026년에도…",
+   "scope": "city",
+   "url": "https://pf.kakao.com/_SxkxoYxl/115565062"
   },
   {
    "src": "용인시 보도자료",
@@ -1432,15 +1441,6 @@
    "title": "용인특례시, QR코드로 간편하게! 반려동물등록 AI 플랫폼 서비스 안내",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261126110835735"
-  },
-  {
-   "src": "용인시 카카오채널",
-   "date": "2026-11-26",
-   "org": "용인특례시 카카오톡 채널",
-   "no": "",
-   "title": "아이들의 행복한 내일을 위한 특별한 도시, 용인특례시!",
-   "scope": "city",
-   "url": "https://pf.kakao.com/_SxkxoYxl/115371897"
   },
   {
    "src": "용인시 공지",
@@ -3282,5 +3282,5 @@
   "97280",
   "97759"
  ],
- "kakao_at": "2026-12-18T06:47+09:00"
+ "kakao_at": "2026-12-18T18:47+09:00"
 }
