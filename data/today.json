@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-19T23:30+09:00",
+ "generated_at": "2026-12-19T23:34+09:00",
  "example": false,
  "sources": {
   "weather": {
    "ok": true,
-   "at": "2026-12-19T23:30+09:00",
+   "at": "2026-12-19T23:34+09:00",
    "data": {
     "temp": "-0.9",
     "sky": "",
@@ -1182,7 +1182,7 @@
   },
   "mid": {
    "ok": true,
-   "at": "2026-12-19T23:31+09:00",
+   "at": "2026-12-19T23:34+09:00",
    "data": {
     "tmfc": "202612191800",
     "days": [
@@ -1277,7 +1277,7 @@
   },
   "air": {
    "ok": true,
-   "at": "2026-12-19T23:31+09:00",
+   "at": "2026-12-19T23:34+09:00",
    "data": {
     "station": "이동읍",
     "time": "2026-12-19 23:00",
@@ -1292,16 +1292,15 @@
    }
   },
   "holiday": {
-   "ok": false,
-   "at": "2026-12-19T22:46+09:00",
+   "ok": true,
+   "at": "2026-12-19T23:34+09:00",
    "data": {
     "today": false,
     "tomorrow": false,
     "days": [
      "20261225"
     ]
-   },
-   "error": "Remote end closed connection without response"
+   }
   },
   "pharmacies": {
    "ok": false,
