@@ -6445,5 +6445,8 @@
    "views": 33647,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=106347&bnefType=all&svcId=PTR000051390"
   }
- ]
+ ],
+ "failing": {
+  "공공서비스 API": "2026-12-20T06:49+09:00"
+ }
 }
