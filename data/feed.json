@@ -1,5 +1,5 @@
 {
-  "_설명": "운영자가 확인해 올리는 소식. 공식 출처(관공서·LH 등) 초안은 scripts/news_drafts.py가 원문 대조를 통과하면 승인 없이 올린다(2026-12-22~, 이때는 last_reviewed를 바꾸지 않는다). 최신이 위. type: gov(공식 발표) news(보도) site(현장) shop(새 가게) road(길). badge: ok(1차 출처 확인) news(보도 기준) warn(원문 재확인 전). 수정하면 site.json의 last_reviewed도 오늘 날짜로 바꾼다.",
+  "_설명": "운영자가 확인해 올리는 소식. 공식 출처(관공서·LH 등) 초안은 운영자 PC의 예약 작업(이 저장소 밖, 작업 폴더의 scripts/news_drafts.py)이 원문 대조를 통과하면 승인 없이 올린다(2026-12-22~, 이때는 last_reviewed를 바꾸지 않는다). 최신이 위. type: gov(공식 발표) news(보도) site(현장) shop(새 가게) road(길). badge: ok(1차 출처 확인) news(보도 기준) warn(원문 재확인 전). 수정하면 site.json의 last_reviewed도 오늘 날짜로 바꾼다.",
   "items": [
     {
       "type": "news", "date": "2026-12-16",
