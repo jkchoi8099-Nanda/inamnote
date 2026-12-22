@@ -53,7 +53,10 @@ jobs:
           git config user.name "inamnote-bot"
           git config user.email "inamnote-bot@users.noreply.github.com"
           git add data/notices.json data/notices.js data/notice_bodies.json data/benefits.json data/benefits.js data/benefits_recent.js data/benefit_bodies.json data/programs.js
-          git add -A -- data/notice_img   # 소식 본문 그림(새로 생긴 것·지워진 것). 빠지면 아래 pull이 "unstaged changes"로 막힌다(2026-11-10~15 실패 원인)
+          # 소식 본문 그림(새로 생긴 것·지워진 것). 빠지면 아래 pull이 "unstaged changes"로 막힌다(2026-11-10~15 실패 원인).
+          # 폴더가 디스크에도 git에도 없으면 git add가 "pathspec did not match"로 작업 전체를 멈춘다 → 있을 때만 담는다
+          # (2026-12-22: 마지막 그림이 지워진 뒤 11:37 실행부터 올리기 실패)
+          if [ -e data/notice_img ] || git ls-files --error-unmatch data/notice_img >/dev/null 2>&1; then git add -A -- data/notice_img; fi
           git commit -m "notices: $(date -u +%Y-%m-%dT%H:%MZ)"
           git status --short   # 커밋 뒤에도 남은 변경이 있으면 로그에 보이게
           git pull --rebase --autostash --quiet
