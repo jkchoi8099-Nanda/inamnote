@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T14:26+09:00",
+ "updated_at": "2026-12-22T18:50+09:00",
  "errors": [],
  "items": [
   {
@@ -10,6 +10,24 @@
    "title": "용인특례시, 처인구 마평동 방치 빈집 철거해 무료 주차장 조성",
    "scope": "town",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261222080126330"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-22",
+   "org": "용인특례시 기술지원과",
+   "no": "",
+   "title": "",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261222160018281"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-22",
+   "org": "용인특례시 농촌테마과",
+   "no": "",
+   "title": "[농촌테마파크] -농촌테마파크 12월 4째주 주말상시체험진행 : 12/26(토)~12/27(일)",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1259&q_clCode=-1&q_bbscttSn=20261222145925133"
   },
   {
    "src": "용인시 보도자료",
@@ -252,15 +270,6 @@
    "title": "[보건소] 2027년 1월 미취학 어린이 식단표",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1019&q_clCode=1&q_bbscttSn=20261216155400976&q_category=main"
-  },
-  {
-   "src": "용인시 공지",
-   "date": "2026-12-16",
-   "org": "용인특례시 농촌테마과",
-   "no": "",
-   "title": "[농촌테마파크] -농촌테마파크 12월 3째주 주말상시체험진행 : 12/19(토)~12/20(일)",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1259&q_clCode=-1&q_bbscttSn=20261216093245123"
   },
   {
    "src": "용인시 카카오채널",
@@ -1407,15 +1416,6 @@
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261130142123014"
   },
   {
-   "src": "용인시 공지",
-   "date": "2026-11-30",
-   "org": "용인특례시 미래성장전략과",
-   "no": "",
-   "title": "2026년 동절기 에너지복지 및 도시가스 캐시백 제도 홍보",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261130093621781"
-  },
-  {
    "src": "용인시 카카오채널",
    "date": "2026-11-30",
    "org": "용인특례시 카카오톡 채널",
@@ -1509,15 +1509,6 @@
    "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=149813"
   },
   {
-   "src": "용인시 공지",
-   "date": "2026-11-27",
-   "org": "용인특례시 정책기획과",
-   "no": "",
-   "title": "적극행정 시민추천제 운영 안내",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261127175919256"
-  },
-  {
    "src": "용인시 카카오채널",
    "date": "2026-11-27",
    "org": "용인특례시 카카오톡 채널",
@@ -1534,15 +1525,6 @@
    "title": "용인특례시, 청년도전지원사업 98% 수료…자신감 충전",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261126074515542"
-  },
-  {
-   "src": "용인시 공지",
-   "date": "2026-11-26",
-   "org": "용인특례시 4차산업융합과",
-   "no": "",
-   "title": "용인특례시, QR코드로 간편하게! 반려동물등록 AI 플랫폼 서비스 안내",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261126110835735"
   },
   {
    "src": "용인시 고시·공고",
