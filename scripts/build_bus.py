@@ -223,6 +223,8 @@ def main():
     OUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     OUT.with_suffix(".js").write_text("window.BUS = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     print(f"노선 {len(out)}개 · 동네 정류소 {len(stations)}곳 · 정류소 표 {len(table)}곳 · API 호출 {calls or 0}건(나머지는 캐시) → {OUT} {OUT.stat().st_size // 1024}KB")
+    import build_last  # 막차 그림 자료(data/last.js)도 같은 원본으로 다시 만든다(2026-12-23)
+    build_last.main()
     bad = check(out, {str(k): v for k, v in table.items()})
     for line in bad:
         print("  확인 필요:", line)

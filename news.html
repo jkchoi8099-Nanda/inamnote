@@ -18,12 +18,13 @@
 <script src="pwa.js?v=ad621a16" defer></script>
 <link rel="canonical" href="https://xn--q20bn4dp0plyg.com/news.html">
 <meta property="og:url" content="https://xn--q20bn4dp0plyg.com/news.html">
-<meta property="og:image" content="https://xn--q20bn4dp0plyg.com/og.png">
+<meta property="og:image" content="https://xn--q20bn4dp0plyg.com/og-news.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css?v=ff01a675">
+<link rel="stylesheet" href="gfx.css?v=57aef51a">
 <script src="count.js?v=d1732801" async></script>
 <style>
   /* 기사 읽기 창(2026-12-16 사용자 "글 누르면 새 창으로 열지 말고 이남노트 안에서"): notices.html 읽기 창과 같은 모양. 주소 끝 #a=키, 뒤로가기 = 닫기 */
@@ -66,7 +67,10 @@
 
 <section class="sec" id="clock" style="padding-top:40px">
   <div class="wrap narrow">
-    <div class="sec-head"><span class="eyebrow">Construction clock</span><h2>확정된 것과 아직 계획인 것</h2><p>단계: 건의·검토 → 확정·준비(승인됨, 공사 전) → 공사 중 → 완료</p></div>
+    <div class="sec-head"><span class="eyebrow">Construction clock</span><h2>확정된 것과 아직 계획인 것</h2></div>
+    <div data-g="plan"><p>사업마다 정해진 날짜는 아래 ‘사업마다 자세히’에 있습니다.</p></div>
+    <details class="fold"><summary>사업마다 자세히 · 출처</summary>
+    <p class="step">단계: 건의·검토 → 확정·준비(승인됨, 공사 전) → 공사 중 → 완료</p>
     <ol class="board">
       <li>
         <div class="bh"><h3>반도체 국가산단</h3><span class="stage" data-step="3"><span class="bar"><i></i><i></i><i></i><i></i></span>공사 중</span></div>
@@ -99,6 +103,7 @@
         <p class="meta"><span class="badge b-ok">1차 출처 확인</span><span class="src">출처: <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148977224" rel="noopener" target="_blank">국토교통부 공청회안(정책브리핑)</a> · <a href="http://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&amp;q_bbscttSn=20261218075736073" rel="noopener" target="_blank">용인시 보도자료</a> · 기준일 2026-12-22</span></p>
       </li>
     </ol>
+    </details>
   </div>
 </section>
 
@@ -120,6 +125,7 @@
 <section class="sec" id="timeline">
   <div class="wrap narrow">
     <div class="sec-head"><span class="eyebrow">Timeline</span><h2>전체 일정</h2><p>지난 일은 실선, 앞으로의 일은 점선입니다. 앞으로의 일정은 모두 목표나 예정이고 바뀔 수 있습니다.</p></div>
+    <details class="fold"><summary>날짜순 전체 일정 · 출처</summary>
     <ul class="tl-legend" aria-hidden="true"><li><i></i>지난 일</li><li><i class="cur"></i>지금</li><li><i class="future"></i>목표·예정</li></ul>
     <ol class="timeline">
       <li><span class="d">2023.03</span><span class="x">이동·남사 일대가 국가산단 후보지로 발표됨</span><span class="s">출처: <a href="https://www.metroseoul.co.kr/article/20230413500553" rel="noopener" target="_blank">메트로서울</a></span></li>
@@ -142,6 +148,7 @@
       <li class="f"><span class="d">2033 하반기</span><span class="x">이동 신도시 첫 입주 <span class="tag">목표</span></span><span class="s">출처: <a href="https://news.skbroadband.com/news/articleView.html?idxno=230468" rel="noopener" target="_blank">B tv 뉴스</a> 2026-06-25 · 지구계획 승인 전</span></li>
       <li class="f"><span class="d">2040</span><span class="x">국가산단 전체 완공 <span class="tag">목표</span></span></li>
     </ol>
+    </details>
   </div>
 </section>
 
@@ -149,6 +156,7 @@
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">News</span><h2>최근 소식</h2><p>최신이 위에 옵니다.</p></div>
     <ul class="cards" id="news-cards"><li class="card"><p>불러오는 중…</p></li></ul>
+    <button class="btn btn-light feed-more" id="cards-more" type="button" hidden>더 보기</button>
   </div>
 </section>
 
@@ -198,6 +206,12 @@
       <details id="faq-comp">
         <summary>산단 보상이 99% 끝났다는데 맞나요?</summary>
         <div class="body">
+          <!-- 보상 43·56 그림(2026-12-23). 숫자는 바로 아래 글과 같아야 한다 — scripts/verify_site.py가 센다 -->
+          <div class="gc in" id="comp" role="group" aria-label="산단 사유지 보상: 협의로 사들임 43%, 수용재결 신청 56%">
+            <p class="sub">국가산단에서 보상할 사유지 넓이를 100으로 봤을 때</p>
+            <div class="g2"><div class="br"><span>기사에 나온 ‘99%’</span></div><div class="b"><div class="a" style="flex:43">43%</div><div class="p" style="flex:56">56%</div><div class="z" style="flex:1"></div></div>
+            <div class="l"><div><b>끝난 곳</b>주인과 합의해 사들임</div><div><b>아직 절차 중</b>합의가 안 돼 토지수용위원회에 결정을 신청함(수용재결)</div></div></div>
+          </div>
           <p>아닙니다. 2026년 9월 기준으로 보상 대상 사유지 면적 가운데 협의로 취득을 마친 곳은 <b>43%</b>이고, <b>56%</b>는 수용재결을 신청한 상태입니다. ‘99%’는 두 숫자를 더한 것으로, 절차에 들어갔다는 뜻입니다. LH는 연말까지 보상을 마무리할 계획입니다.</p>
           <p>수용재결은 차수별로 이어지고 있습니다. 2026년 10월 16일 용인시가 16~21차 신청서 열람 공고를 냈고(이동읍 시미리·화산리·송전리, 남사읍 창리), 땅 주인과 관계인은 <b>11월 2일</b>까지 의견을 낼 수 있습니다.</p>
           <p class="callout">개인별 보상 일정과 금액은 LH 용인반도체국가산단사업단이나 전문가에게 확인하세요. 이남노트는 개인 보상 기한을 계산해 드리지 않습니다.</p>
@@ -228,6 +242,8 @@
     <span>내용 최종 확인 <span data-last-reviewed class="num">2026.10.08</span></span>
   </div>
 </div></footer>
-<script src="app.js?v=e77736dd"></script>
+<script src="data/plan.js"></script>
+<script src="gfx.js?v=a0b122f2"></script>
+<script src="app.js?v=47f8dfbf"></script>
 </body>
 </html>

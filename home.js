@@ -66,6 +66,7 @@
         { ...go("내 주변 정류소", "#near", "타려는 버스가 몇 분 뒤 오는지"), emoji: "pin" },
         { ...go("동네 버스", "bus.html?g=town", "동네 정류소를 많이 지나는 버스·마을버스"), emoji: "stop" },
         { ...go("서울·광역", "bus.html?g=far", "직행좌석·광역 — 빈자리도 보여요"), emoji: "oncoming" },
+        { ...go("집에 오는 막차", "bus.html#last", "서울·오산·용인에서 마지막 버스 몇 시"), emoji: "w-moon" },
         { ...go("가장자리 노선", "bus.html?g=edge", "동네를 조금 지나가는 노선"), emoji: "road" },
         { ...go("똑버스", "bus.html?g=ttak", "부르면 오는 버스(똑타 앱)"), emoji: "phone" },
       ] },

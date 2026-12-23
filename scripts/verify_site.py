@@ -13,6 +13,9 @@
       경로 선이 한 줄이고 양 끝·회차·정류소가 선에서 떨어지지 않았는지(build_bus.py check()와 같은 60m 기준)
   [5] 화면 글에 undefined·NaN·null·None·[object Object] — html 본문 글·alt 등, 자료 파일의 글 값. JSON 숫자 자리 NaN(JSON.parse가 깨진다)
 
+  [6] 그림과 글 — 공사 연표(data/plan.js)의 날짜마다 적어 둔 문구(say)가 소식 화면 글에 그대로 있는지, 보상 그림 숫자가 바로 아래 글과
+      같은지, 막차 자료(data/last.js)가 bus.json과 같은 날 것이고 있는 노선인지, 공유 그림(og-news.png)이 지금 연표로 찍은 것인지
+
 브라우저에서 JS가 그린 글(템플릿에 빈 값이 끼는 것)·핀 벌리기·휴대폰 터치는 여기서 못 본다 — 미리보기·휴대폰으로 본다.
 작업 폴더 파일을 읽는다(커밋할 내용과 다르면 작업 폴더 기준).
 
@@ -295,6 +298,41 @@ def check_bus(bus):
 
 
 # ── [5] 화면 글에 undefined·NaN·null ──
+def check_graphics(bus):
+    """그림만 고치고 글을 안 고치면(또는 반대) 한 화면에 다른 날짜가 뜬다(2026-12-23)."""
+    plan, html = load_js(DATA / "plan.js"), (SITE / "news.html").read_text(encoding="utf-8")
+    flat = lambda h: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h))
+    text = flat(html)
+    for r in plan["rows"]:
+        for s in r["say"]:
+            if s not in text:
+                fail(6, f"공사 연표 '{r['name']}': 소식 화면 글에 '{s}'가 없다 — 글이 바뀌었으면 data/plan.js도 고치고 python scripts/build_og.py")
+        for m in r.get("marks", []):  # 적힌 날짜와 점의 자리가 같은 해·달인지('2028 말'은 그 해 안)
+            y, _, mo = m["when"].split(" ")[0].partition(".")
+            want = int(y) + ((int(mo) - .5) / 12 if mo else .5)
+            if abs(m["at"] - want) > (.1 if mo else .5) or not any(y in s for s in r["say"]):
+                fail(6, f"공사 연표 '{r['name']}': '{m['when']}'와 점 자리 {m['at']}·근거 문구의 해가 다르다")
+    m = re.search(r'id="comp".*?</div></div></div>\s*</div>(.*?)<p class="src">(.*?)</p>', html, re.S)
+    nums = re.findall(r'style="flex:(\d+)">(\d+)%', m.group(0)) if m else []
+    if len(nums) != 2 or any(a != b or f"{b}%" not in flat(m.group(1)) for a, b in nums):
+        fail(6, f"보상 그림 숫자 {nums}가 바로 아래 글과 다르다(news.html #comp)")
+    last, nos = load_js(DATA / "last.js"), {r["no"].split("(")[0] for r in bus["routes"]}
+    if last["updated_at"] != bus["updated_at"][:10]:
+        fail(6, f"막차 자료 {last['updated_at']} ≠ 노선 자료 {bus['updated_at'][:10]} — python scripts/build_last.py")
+    odd = {x[1] for d in ("wd", "we") for rows in last[d].values() for x in rows} - nos
+    if odd or not all(last["wd"].values()):
+        fail(6, f"막차 자료에 없는 노선 {sorted(odd)} 또는 빈 동네")
+    key = SITE / "scripts" / "og_news.key"
+    if not key.exists() or key.read_text(encoding="utf-8").strip() != og_key(plan):
+        fail(6, "공유 그림 og-news.png가 지금 연표와 다르다 — python scripts/build_og.py")
+    ok(6, f"공사 연표 {len(plan['rows'])}줄 · 막차 {sum(len(v) for v in last['wd'].values())}곳 · 보상 {nums}")
+
+
+def og_key(plan):
+    """공유 그림에 나오는 값만 모은 지문(build_og.py가 찍을 때 scripts/og_news.key에 적는다)"""
+    return json.dumps([[r["name"], r.get("from"), r.get("none")] + [[m["at"], m["what"], m["when"]] for m in r.get("marks", [])] for r in plan["rows"]], ensure_ascii=False)
+
+
 def strings(v, path=""):
     if isinstance(v, str):
         yield path, v
@@ -341,7 +379,7 @@ def main():
     places = load_js(DATA / "places.js")["places"]  # 화면(map.html·첫 화면)이 읽는 쪽
     bus = load_js(DATA / "bus.js")
     for fn, args in ((check_places, (places,)), (check_twins, ()), (check_counts, (bus,)), (check_extra, (places,)),
-                     (check_pins, (places,)), (check_readers, ()), (check_bus, (bus,)), (check_words, ())):
+                     (check_pins, (places,)), (check_readers, ()), (check_bus, (bus,)), (check_graphics, (bus,)), (check_words, ())):
         try:
             fn(*args)
         except Exception as e:  # 자료 모양이 바뀌어 검사 자체가 깨지면 그것도 실패로 — 조용히 넘어가지 않는다

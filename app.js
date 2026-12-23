@@ -295,6 +295,14 @@
           return '<li class="card"><span class="date">' + esc(i.date_label || dotDate(i.date)) + '</span><h3><a href="#a=' + akey(i) + '" data-akey="' + akey(i) + '">' + esc(i.title) + '</a></h3><p>' + esc(i.body) + '</p>' +
             '<div class="meta"><span class="badge ' + b[0] + '">' + b[1] + '</span><span class="src">출처: <a href="' + esc(i.url) + '" rel="noopener">' + esc(i.source) + '</a></span></div></li>';
         }).join('');
+        // 46개를 다 펼치면 휴대폰 16화면이었다 → 8개만, 나머지는 단추로(2026-12-23). 읽기 창은 목록이 아니라 items에서 찾으니 숨긴 소식도 열린다
+        var li = cardsEl.children, cm = $('cards-more'), shown = 8;
+        var cut = function () {
+          for (var q = 0; q < li.length; q++) li[q].hidden = !!cm && q >= shown;
+          if (cm) { cm.hidden = li.length <= shown; cm.textContent = '더 보기 (' + (li.length - shown) + '건 더)'; }
+        };
+        if (cm) cm.onclick = function () { var first = li[shown]; shown += 8; cut(); var a = first && first.querySelector('a'); if (a) a.focus({ preventScroll: true }); };
+        cut();
         articleReader(items);
       }
     }).catch(function () {
