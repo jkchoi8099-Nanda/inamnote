@@ -21,6 +21,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # 기다린 실행이 옛 커밋으로 작업하지 않게(2026-12-23, today.yml과 같은 까닭)
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -35,7 +37,7 @@ jobs:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
         run: python scripts/build_benefits.py
       # 용인 사장님·창업 지원사업(2026-10-26 공개 절차 3d ①): PC 공모 레이더 대신 여기서 중소벤처24 공고·행사·K-Startup을 모은다.
-      # 셋 다 실패하면 지난 programs.js 유지, 하나라도 실패하면 작업 실패(메일)
+      # 실패한 출처는 지난 목록으로 메우고, 24시간 넘게 이어질 때만 작업 실패(메일). 셋 다 실패했고 키 문제면 바로 실패
       - name: 지원사업 받기
         if: always()
         env:

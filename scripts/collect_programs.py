@@ -12,10 +12,12 @@
 - 중소벤처24 행사 SMES_EVENT_KEY — token은 주소에, searchCnt는 JSON 본문에(레이더 10-20 실측)
 - K-Startup DATA_GO_KR_KEY — 모집 중(rcrt_prgs_yn=Y)만, 최신순 3쪽
 '용인' 판정·거르기는 레이더 classify()와 config.json(local_strong·exclude)과 같은 규칙. 남기는 건 tags=['yongin']인 것뿐이다
-(build_programs.py가 yongin만 쓴다). 셋 다 실패하면 실패로 끝나 지난 programs.js가 남는다.
+(build_programs.py가 yongin만 쓴다).
 출처 하나만 실패하면 그 출처 몫은 지난 data/programs.js에서 그대로 옮겨 온다(2026-11-04: 중소벤처24 공고 서버 HTTP 500으로
 11-01·11-03 두 번 목록이 16건→6·8건으로 줄어 다음 실행까지 반쪽으로 공개됐다). 실패가 처음 난 때를 programs.js의 failing에 남기고,
 FAIL_GRACE_HOURS 넘게 이어질 때만 작업을 실패로 끝내 메일이 오게 한다(키 만료 같은 오래가는 고장은 놓치지 않게).
+셋 다 실패해도 같다(2026-12-23: 12-16·12-19에 세 곳이 잠깐 같이 죽었는데 바로 실패로 끝나 메일이 갔다). 이때 updated_at은
+지난 값 그대로 둔다(새로 받은 척하지 않게). 단 키 없음·401·403이거나 메울 지난 목록이 없으면 바로 실패한다.
 """
 import json
 import os
@@ -160,14 +162,14 @@ def yongin(it):
 
 
 def load_prev():
-    """지난 data/programs.js → (항목들, failing). 없거나 깨졌으면 빈 값."""
+    """지난 data/programs.js → (항목들, failing, updated_at). 없거나 깨졌으면 빈 값."""
     try:
         s = PREV_JS.read_text(encoding="utf-8").strip()
         d = json.loads(s[s.index("{"):s.rindex("}") + 1])
-        return d.get("items") or [], d.get("failing") or {}
+        return d.get("items") or [], d.get("failing") or {}, d.get("updated_at")
     except Exception as e:
         print(f"지난 programs.js 못 읽음: {type(e).__name__} — 실패한 출처는 메우지 못함", file=sys.stderr)
-        return [], {}
+        return [], {}, None
 
 
 def carried(prev_items, prefix):
@@ -188,7 +190,8 @@ def main():
         sys.exit(__doc__)
     env = os.environ
     got, errors = [], []
-    prev_items, prev_failing = load_prev()
+    prev_items, prev_failing, prev_at = load_prev()
+    hard = False  # 키 문제: 기다려도 안 풀린다
     now = datetime.now(KST).replace(tzinfo=None)
     for name, need, fn in (
         ("중소벤처24 공고", "SMES_PBLANC_KEY", src_smes_pblanc),
@@ -208,7 +211,9 @@ def main():
                     msg = msg.replace(env[k], "***").replace(urllib.parse.quote(env[k], safe=""), "***")
             print(msg, file=sys.stderr)
             errors.append(name)
-    if len(errors) == 3:
+            hard = hard or not env.get(need) or getattr(e, "code", None) in (401, 403)
+    all_failed = len(errors) == 3
+    if all_failed and (hard or not prev_items or not prev_at):
         return 1
     uniq = {it["uid"]: it for it in got}
     items = [it for it in uniq.values() if yongin(it)]
@@ -220,7 +225,7 @@ def main():
         filled.append(f"{name} 지난 목록 {len(old)}건으로 메움(실패 시작 {failing[name]})")
     items.sort(key=lambda x: x.get("end") or "9999")
     keep = ["uid", "kind", "title", "org", "area", "start", "end", "url", "summary"]
-    out = {"updated_at": now.isoformat(timespec="minutes"),
+    out = {"updated_at": prev_at if all_failed else now.isoformat(timespec="minutes"),
            "items": [dict({k: x[k] for k in keep}, tags=["yongin"]) for x in items]}
     if failing:
         out["failing"] = failing

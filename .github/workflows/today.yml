@@ -20,6 +20,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # 기본값은 '깨워진 순간의 커밋'이라, 앞 실행을 기다린 실행이 옛 파일로 작업하다 push에서 부딪혔다
+                      # (2026-12-18~23 today 실패 6번이 모두 이것). main이면 차례가 온 순간의 최신을 받는다
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -35,5 +38,6 @@ jobs:
           git config user.email "inamnote-bot@users.noreply.github.com"
           git add data/today.json
           git commit -m "today: $(date -u +%Y-%m-%dT%H:%MZ)"
-          git pull --rebase --quiet
+          # today.json은 매번 통째로 새로 쓰는 파일이다. 그래도 부딪히면 방금 받은 새 값을 쓴다(rebase에서 theirs = 이 실행의 커밋)
+          git pull --rebase -X theirs --quiet
           git push
