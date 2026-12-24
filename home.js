@@ -96,7 +96,7 @@
         { label: "혜택·생활 제도", emoji: "gift", desc: "용인·경기 지원금, 사장님 지원사업, 생활 제도", kids: [
           go("용인시 혜택", "benefits.html?area=yongin"), go("경기도 혜택", "benefits.html?area=gg"),
           go("전국 · 많이 찾는", "benefits.html?area=nation"), go("사장님·창업 지원사업", "benefits.html#biz-sec"),
-          go("다자녀 혜택", "benefits.html#kids-sec"), go("생활 제도", "benefits.html#tips-sec")] },
+          go("모르고 지나치는 혜택", "benefits.html#miss-sec"), go("다자녀 혜택", "benefits.html#kids-sec"), go("생활 제도", "benefits.html#tips-sec")] },
         { label: "공사 어디까지", emoji: "crane", desc: "확정된 것과 아직 계획인 것", kids: [go("공사 시계", "news.html#clock"), go("바뀐 일정 기록", "news.html#changes"), go("전체 일정", "news.html#timeline"), go("10년 뒤 예상도", "future.html")] },
         { ...go("최근 소식", "news.html#news", "원문을 확인한 기사·발표"), emoji: "sparkles" },
       ] },

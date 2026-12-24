@@ -5,7 +5,7 @@
 주소에 파일 내용 지문을 붙이면 내용이 바뀐 파일만 주소가 바뀌어 새로 받는다.
 
 - 지문 = git blob id 앞 8자리(줄바꿈 CRLF/LF와 상관없이 같은 값).
-- data/는 뺀다(Actions가 30분마다 바꾸는 자료라 커밋마다 html이 바뀌게 된다). 외부 주소도 뺀다.
+- data/는 뺀다(Actions가 30분마다 바꾸는 자료라 커밋마다 html이 바뀌게 된다). 외부 주소도 뺀다. 사람이 손으로 쓰는 data/tips.js만 넣는다(2026-12-24, 새 화면 + 옛 자료가 섞이면 칸이 숨는다).
 - JS 안에서 불러오는 파일(home.js의 loadScript("arrive.js") 등)은 건드리지 않는다.
 
 쓰는 법(site/에서):
@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
-REF = re.compile(r'((?:href|src)=")((?!data/)[A-Za-z0-9_\-./]+\.(?:css|js))(?:\?v=[0-9A-Za-z]+)?(")')
+REF = re.compile(r'((?:href|src)=")((?!data/(?!tips\.js"|tips\.js\?))[A-Za-z0-9_\-./]+\.(?:css|js))(?:\?v=[0-9A-Za-z]+)?(")')
 
 
 def git(*args, data=None):

@@ -45,7 +45,7 @@
   .tip .meta a { color: var(--clay-ink); }
   .tip .stale { color: var(--warn); font-weight: 700; }
 
-  /* 다자녀 혜택(2026-12-24): 한 줄 = 혜택 하나. 오른쪽에 받는 것, 누르면 조건·신청·출처 */
+  /* 모르고 지나치는 혜택·다자녀 혜택(2026-12-24): 한 줄 = 혜택 하나. 오른쪽에 받는 것, 누르면 조건·신청·출처 */
   .kd-list h3 { font-size: 14px; color: var(--ink-3); margin: 16px 0 6px; }
   .kd-list ul.kd { list-style: none; margin: 0; padding: 0; background: var(--surface); border-radius: var(--r-md); overflow: hidden; }
   .kd > li + li { border-top: 1px solid var(--line); }
@@ -59,6 +59,10 @@
   .kd details[open] summary svg { transform: rotate(90deg); }
   .kd .tip { background: none; border: 0; border-radius: 0; padding: 0 16px 16px; }
   .kd .tip ul { margin-top: 0; font-size: 14.5px; list-style: disc; }
+  .kd .calls h4 { font-size: 13px; color: var(--ink-3); margin: 14px 0 2px; }
+  .kd .calls a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; border-bottom: 1px solid var(--line);
+                 color: var(--ink); text-decoration: none; font-size: 15px; }
+  .kd .calls a b { color: var(--moss-dark); white-space: nowrap; font-variant-numeric: tabular-nums; }
   @media (prefers-reduced-motion: reduce) { .kd summary svg { transition: none; } }
 
   .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 6px 0; scrollbar-width: none; }
@@ -134,6 +138,14 @@
     <p>몰라서 못 받는 게 없게. 우리 동네 사람이 받을 수 있는 용인시·경기도·정부 지원과, 잘 모르는 생활 제도를 모았어요.</p>
   </header>
 
+  <section id="miss-sec">
+    <h2>모르고 지나치는 혜택</h2>
+    <p class="sub">신청해야 받거나, 있는 줄 몰라서 놓치기 쉬운 것만 골랐어요. 누르면 조건과 신청하는 곳이 나와요.</p>
+    <nav class="tabs" id="miss-n" aria-label="어떤 혜택"></nav>
+    <div class="kd-list" id="miss"></div>
+    <p class="note" id="miss-note"></p>
+  </section>
+
   <section id="tips-sec">
     <h2>알아 두면 좋은 생활 제도</h2>
     <p class="sub">이남노트가 공식 안내를 직접 읽고 정리했어요.</p>
@@ -180,7 +192,7 @@
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>목록</button></div></div>
   <article class="rd-in" id="rd-in"></article>
 </section>
-<script src="data/tips.js"></script>
+<script src="data/tips.js?v=170f7b07"></script>
 <script src="data/benefits.js"></script>
 <script src="data/programs.js"></script>
 <script>
@@ -234,33 +246,56 @@
   }).join("");
   if (!T.length) document.getElementById("tips-sec").hidden = true;
 
-  // ── 다자녀 혜택(data/tips.js KIDS) ── 아이 2명이면 two가 있는 줄만, 3명 이상이면 모두
+  // ── 모르고 지나치는 혜택(data/tips.js MISS)·다자녀 혜택(KIDS) ── 줄 모양과 확인일 문구는 같이 쓴다
+  const links = (a, sep) => a.map(([l, u]) => `<a href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(l)}</a>`).join(sep);
+  const kdRows = (rows, val, open) => `<ul class="kd">` + rows.map(x => `
+        <li><details data-name="${esc(x.name)}"${open.has(x.name) ? " open" : ""}><summary><span class="nm">${esc(x.name)}</span>
+          <span class="val">${esc(val(x)[0])}<small>${esc(val(x)[1])}</small></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary>
+          <div class="tip"><ul>${x.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+          ${(x.calls || []).map(([town, list]) => `<div class="calls"><h4>${esc(town)}</h4>${list.map(([n, t]) => `<a href="tel:${esc(t)}">${esc(n)}<b>${esc(t)}</b></a>`).join("")}</div>`).join("")}
+          <div class="how">${links(x.how, "")}</div>
+          <p class="meta">출처: ${links(x.src, ", ")}</p></div></details></li>`).join("") + "</ul>";
+  const opened = box => new Set([...box.querySelectorAll("details[open]")].map(d => d.dataset.name));  // 단추를 바꿔도 펼친 줄은 그대로
+  const chips = (nav, list, now) => nav.innerHTML = list.map(([id, label, n]) =>
+    `<button class="chip" type="button" data-k="${esc(id)}" aria-pressed="${now === id}">${esc(label)}<span class="n">${n}가지</span></button>`).join("");
+  const onChip = (nav, pick) => nav.addEventListener("click", e => {
+    const k = e.target.closest("[data-k]")?.dataset.k;
+    if (k) { pick(k); [...nav.children].find(b => b.dataset.k === k).focus({ preventScroll: true }); }
+  });
+  const checkedNote = d => `공식 안내를 직접 읽고 정리했어요 · ${esc(d.replaceAll("-", "."))} 확인. 금액과 조건은 바뀔 수 있으니 신청 전에 한 번 더 확인하세요.` +
+    (days(d, today) > 120 ? ' <b>확인한 지 오래됐어요. 원문을 먼저 보세요.</b>' : "");
+
+  const M = window.MISS;
+  if (!M) document.getElementById("miss-sec").hidden = true;
+  else {
+    const nav = document.getElementById("miss-n"), box = document.getElementById("miss");
+    const items = M.items.filter(x => !x.until || x.until >= today);  // 접수가 끝난 줄은 저절로 빠진다
+    const groups = [...new Set(items.map(x => x.group))];
+    let now = groups[0];
+    const draw = () => {
+      chips(nav, groups.map(g => [g, g, items.filter(x => x.group === g).length]), now);
+      box.innerHTML = kdRows(items.filter(x => x.group === now), x => x.val, opened(box));
+    };
+    onChip(nav, g => { now = g; draw(); });
+    draw();
+    document.getElementById("miss-note").innerHTML = checkedNote(M.checked);
+  }
+
+  // 아이 2명이면 two가 있는 줄만, 3명 이상이면 모두
   const K = window.KIDS, kidsSec = document.getElementById("kids-sec");
   if (!K) kidsSec.hidden = true;
   else {
     let kn = "two";
     const nav = document.getElementById("kids-n"), box = document.getElementById("kids");
-    const links = (a, blank) => a.map(([l, u]) => `<a href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(l)}</a>`).join(blank);
     const draw = () => {
-      const open = new Set([...box.querySelectorAll("details[open]")].map(d => d.dataset.name));  // 단추를 바꿔도 펼친 줄은 그대로
-      nav.innerHTML = [["two", "아이 2명"], ["three", "3명 이상"]].map(([id, label]) =>
-        `<button class="chip" type="button" data-kn="${id}" aria-pressed="${kn === id}">${label}<span class="n">${K.items.filter(x => x[id]).length}가지</span></button>`).join("");
-      const rows = K.items.filter(x => x[kn]);
-      box.innerHTML = [...new Set(rows.map(x => x.group))].map(g => `<h3>${esc(g)}</h3><ul class="kd">` + rows.filter(x => x.group === g).map(x => `
-        <li><details data-name="${esc(x.name)}"${open.has(x.name) ? " open" : ""}><summary><span class="nm">${esc(x.name)}</span>
-          <span class="val">${esc(x[kn][0])}<small>${esc(x[kn][1])}</small></span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary>
-          <div class="tip"><ul>${x.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
-          <div class="how">${links(x.how, "")}</div>
-          <p class="meta">출처: ${links(x.src, ", ")}</p></div></details></li>`).join("") + "</ul>").join("");
+      const open = opened(box), rows = K.items.filter(x => x[kn]);
+      chips(nav, [["two", "아이 2명"], ["three", "3명 이상"]].map(([id, label]) => [id, label, K.items.filter(x => x[id]).length]), kn);
+      box.innerHTML = [...new Set(rows.map(x => x.group))].map(g => `<h3>${esc(g)}</h3>` + kdRows(rows.filter(x => x.group === g), x => x[kn], open)).join("");
     };
-    nav.addEventListener("click", e => {
-      const b = e.target.closest("[data-kn]");
-      if (b) { kn = b.dataset.kn; draw(); nav.querySelector(`[data-kn="${kn}"]`).focus({ preventScroll: true }); }
-    });
+    onChip(nav, k => { kn = k; draw(); });
     draw();
-    document.getElementById("kids-note").innerHTML = `공식 안내를 직접 읽고 정리했어요 · ${esc(K.checked.replaceAll("-", "."))} 확인. 금액과 조건은 바뀔 수 있으니 신청 전에 한 번 더 확인하세요.` +
-      (days(K.checked, today) > 120 ? ' <b>확인한 지 오래됐어요. 원문을 먼저 보세요.</b>' : "");
+    document.getElementById("kids-note").innerHTML = checkedNote(K.checked);
   }
 
   if (!D) { document.getElementById("list").innerHTML = '<li class="empty">혜택 목록을 불러오지 못했어요. 아래 보조금24에서 찾아 주세요.</li>'; return; }
@@ -400,6 +435,16 @@
   addEventListener("hashchange", route);
   render();
   route();  // #b=ID로 바로 들어온 경우(첫 화면·공유 주소)
+
+  // #…-sec로 들어오면 브라우저가 목록을 그리기 전 자리에 멈춰 엉뚱한 데가 보인다 → 다 그린 뒤 다시 맞춘다(사람이 먼저 움직였으면 그대로)
+  const jump = /^#[a-z]+-sec$/.test(location.hash) && document.querySelector(location.hash);
+  if (jump) {
+    let moved = false;
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach(t => addEventListener(t, () => { moved = true; }, { once: true, passive: true }));
+    const go = () => { if (!moved) jump.scrollIntoView({ behavior: "instant" }); };
+    go();
+    addEventListener("load", () => { go(); document.fonts?.ready.then(go); });
+  }
 })();
 </script>
 </body>
