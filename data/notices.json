@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T18:49+09:00",
+ "updated_at": "2026-12-25T01:25+09:00",
  "errors": [],
  "items": [
   {
@@ -19,6 +19,15 @@
    "title": "2027년 1단계 희망드림일자리 참여자 선발 결과 공고",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261224090447166"
+  },
+  {
+   "src": "용인시 카카오채널",
+   "date": "2026-12-24",
+   "org": "용인특례시 카카오톡 채널",
+   "no": "",
+   "title": "2027년 첫 일출, 용인에서 함께해용!",
+   "scope": "city",
+   "url": "https://pf.kakao.com/_SxkxoYxl/115706752"
   },
   {
    "src": "용인시 고시·공고",
@@ -82,6 +91,15 @@
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261223091211118"
   },
   {
+   "src": "용인시 카카오채널",
+   "date": "2026-12-23",
+   "org": "용인특례시 카카오톡 채널",
+   "no": "",
+   "title": "2026년 올해도 잘해냈상!",
+   "scope": "city",
+   "url": "https://pf.kakao.com/_SxkxoYxl/115606964"
+  },
+  {
    "src": "용인시 보도자료",
    "date": "2026-12-22",
    "org": "용인특례시",
@@ -95,7 +113,7 @@
    "date": "2026-12-22",
    "org": "용인특례시 기술지원과",
    "no": "",
-   "title": "",
+   "title": "제목 없는 글(원문 확인)",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261222160018281"
   },
@@ -107,6 +125,15 @@
    "title": "[농촌테마파크] -농촌테마파크 12월 4째주 주말상시체험진행 : 12/26(토)~12/27(일)",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1259&q_clCode=-1&q_bbscttSn=20261222145925133"
+  },
+  {
+   "src": "용인시 카카오채널",
+   "date": "2026-12-22",
+   "org": "용인특례시 카카오톡 채널",
+   "no": "",
+   "title": "2027년부터 달라지는 청소년(만 13~18세) 교통비 지원 개편 안내",
+   "scope": "city",
+   "url": "https://pf.kakao.com/_SxkxoYxl/115698662"
   },
   {
    "src": "용인시 보도자료",
@@ -134,6 +161,15 @@
    "title": "2026년 「우리집 새단장 지원사업」결과",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261221150143968"
+  },
+  {
+   "src": "용인시 카카오채널",
+   "date": "2026-12-21",
+   "org": "용인특례시 카카오톡 채널",
+   "no": "",
+   "title": "12월 4주차 위클리 뉴스용",
+   "scope": "city",
+   "url": "https://pf.kakao.com/_SxkxoYxl/115650608"
   },
   {
    "src": "용인시 고시·공고",
@@ -1552,15 +1588,6 @@
    "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=149813"
   },
   {
-   "src": "용인시 카카오채널",
-   "date": "2026-11-27",
-   "org": "용인특례시 카카오톡 채널",
-   "no": "",
-   "title": "「(가칭) 동부지역 여성복지회관」 명칭 시민 선호도 조사",
-   "scope": "city",
-   "url": "https://pf.kakao.com/_SxkxoYxl/115386220"
-  },
-  {
    "src": "용인시 보도자료",
    "date": "2026-11-26",
    "org": "용인특례시",
@@ -1593,42 +1620,6 @@
     }
    ],
    "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=149665"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-24",
-   "org": "용인특례시",
-   "no": "",
-   "title": "용인특례시, 2026년 민 · 관 사례관리담당자 힐링 공동연수 개최",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261124075215411"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-24",
-   "org": "용인특례시",
-   "no": "",
-   "title": "용인특례시, 11월 30일부터 12월 4일까지 '2027년 노인일자리' 5984명 모집",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261124075200522"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-24",
-   "org": "용인특례시",
-   "no": "",
-   "title": "용인특례시 처인구, 소나무재선충병 확산 방지 위해 예방 약제 주사",
-   "scope": "town",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261124075143558"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-24",
-   "org": "용인특례시",
-   "no": "",
-   "title": "용인특례시, ‘2026년 공동주택관리 안내서’ 제작·배포",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261124075127760"
   },
   {
    "src": "용인시 고시·공고",
@@ -3078,31 +3069,6 @@
    "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=139197"
   },
   {
-   "src": "용인시 고시·공고",
-   "via": "새올",
-   "date": "2025-12-24",
-   "org": "용인특례시 도시정비과",
-   "no": "용인시 고시 제2025-732호",
-   "title": "[고시] 용인도시관리계획(이동 소로 2-1호, 소로 2-26호, 소로 2-3호) 결정(변경) 및 실시계획 작성(변경)",
-   "scope": "town",
-   "cat": "gosi",
-   "until": "",
-   "nos": [
-    "용인시고시제2025-732호"
-   ],
-   "parts": [
-    {
-     "mgt": "139166",
-     "title": "[고시] 용인도시관리계획(이동 소로 2-1호, 소로 2-26호, 소로 2-3호) 결정(변경) 및 실시계획 작성(변경)",
-     "no": "용인시 고시 제2025-732호",
-     "dept": "도시정비과",
-     "date": "2025-12-24",
-     "until": ""
-    }
-   ],
-   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=139166"
-  },
-  {
    "src": "LH 보상공고",
    "date": "2025-12-03",
    "org": "LH",
@@ -3319,6 +3285,7 @@
   "135343",
   "135676",
   "137958",
+  "139166",
   "14267",
   "146408",
   "148492",
@@ -3346,5 +3313,5 @@
   "97280",
   "97759"
  ],
- "kakao_at": "2026-12-18T18:47+09:00"
+ "kakao_at": "2026-12-25T01:22+09:00"
 }
