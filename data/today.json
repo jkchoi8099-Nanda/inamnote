@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-24T09:45+09:00",
+ "generated_at": "2026-12-24T10:30+09:00",
  "example": false,
  "sources": {
   "weather": {
    "ok": true,
-   "at": "2026-12-24T09:45+09:00",
+   "at": "2026-12-24T10:30+09:00",
    "data": {
     "temp": "-0.2",
     "sky": "흐림",
     "rain_1h": "0",
     "pop_max": 30,
-    "pop_at": "09시",
+    "pop_at": "10시",
     "tmx": "7.0",
     "tmn": "0.0",
     "base": "09:00",
@@ -52,19 +52,6 @@
     },
     "fcst_base": "202612240800",
     "hourly": [
-     {
-      "d": "20261224",
-      "h": "0900",
-      "tmp": "1",
-      "sky": "4",
-      "pty": "0",
-      "pop": "30",
-      "pcp": "강수없음",
-      "sno": "적설없음",
-      "reh": "90",
-      "wsd": "0.4",
-      "vec": "45"
-     },
      {
       "d": "20261224",
       "h": "1000",
@@ -1055,7 +1042,7 @@
   },
   "mid": {
    "ok": true,
-   "at": "2026-12-24T09:45+09:00",
+   "at": "2026-12-24T10:31+09:00",
    "data": {
     "tmfc": "202612231800",
     "days": [
@@ -1142,13 +1129,13 @@
   },
   "alerts": {
    "ok": true,
-   "at": "2026-12-24T09:45+09:00",
+   "at": "2026-12-24T10:31+09:00",
    "data": {
     "items": []
    }
   },
   "air": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-24T09:45+09:00",
    "data": {
     "station": "이동읍",
@@ -1161,23 +1148,23 @@
     "o3_grade": "좋음",
     "khai": "92",
     "khai_grade": "보통"
-   }
+   },
+   "error": "The read operation timed out"
   },
   "holiday": {
-   "ok": false,
-   "at": "2026-12-24T08:31+09:00",
+   "ok": true,
+   "at": "2026-12-24T10:31+09:00",
    "data": {
     "today": false,
     "tomorrow": true,
     "days": [
      "20261225"
     ]
-   },
-   "error": "Remote end closed connection without response"
+   }
   },
   "pharmacies": {
    "ok": true,
-   "at": "2026-12-24T09:45+09:00",
+   "at": "2026-12-24T10:31+09:00",
    "data": {
     "items": [
      {
