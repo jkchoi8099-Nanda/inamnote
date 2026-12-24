@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>이남노트 · 혜택·생활 제도</title>
-<meta name="description" content="이동·남사 주민이 받을 수 있는 용인시·경기도·정부 혜택과 잘 모르는 생활 제도를 모았습니다.">
+<meta name="description" content="이동·남사 주민이 받을 수 있는 용인시·경기도·정부 혜택과 잘 모르는 생활 제도, 다자녀 혜택을 모았습니다.">
 <meta name="theme-color" content="#F2F4F6">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
@@ -44,6 +44,22 @@
   .tip .meta { margin-top: 10px; font-size: 12.5px; color: var(--ink-3); line-height: 1.5; }
   .tip .meta a { color: var(--clay-ink); }
   .tip .stale { color: var(--warn); font-weight: 700; }
+
+  /* 다자녀 혜택(2026-12-24): 한 줄 = 혜택 하나. 오른쪽에 받는 것, 누르면 조건·신청·출처 */
+  .kd-list h3 { font-size: 14px; color: var(--ink-3); margin: 16px 0 6px; }
+  .kd-list ul.kd { list-style: none; margin: 0; padding: 0; background: var(--surface); border-radius: var(--r-md); overflow: hidden; }
+  .kd > li + li { border-top: 1px solid var(--line); }
+  .kd summary { display: flex; align-items: center; gap: 12px; padding: 14px 16px; min-height: 56px; cursor: pointer; list-style: none; }
+  .kd summary::-webkit-details-marker { display: none; }
+  .kd summary:focus-visible { outline: 2px solid var(--moss); outline-offset: -2px; border-radius: var(--r-sm); }
+  .kd .nm { flex: 1; min-width: 0; font-size: 16px; font-weight: 700; line-height: 1.4; }
+  .kd .val { text-align: right; font-size: 16px; font-weight: 800; color: var(--moss-dark); line-height: 1.35; }
+  .kd .val small { display: block; font-size: 12.5px; font-weight: 500; color: var(--ink-3); }
+  .kd summary svg { flex: none; color: var(--ink-3); transition: transform .18s; }
+  .kd details[open] summary svg { transform: rotate(90deg); }
+  .kd .tip { background: none; border: 0; border-radius: 0; padding: 0 16px 16px; }
+  .kd .tip ul { margin-top: 0; font-size: 14.5px; list-style: disc; }
+  @media (prefers-reduced-motion: reduce) { .kd summary svg { transition: none; } }
 
   .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 6px 0; scrollbar-width: none; }
   .tabs + .tabs { padding-top: 0; }
@@ -122,6 +138,14 @@
     <h2>알아 두면 좋은 생활 제도</h2>
     <p class="sub">이남노트가 공식 안내를 직접 읽고 정리했어요.</p>
     <div class="tips" id="tips"></div>
+  </section>
+
+  <section id="kids-sec">
+    <h2>다자녀 혜택</h2>
+    <p class="sub">아이가 둘이면 '다자녀'인 제도가 많아요. 누르면 조건과 신청하는 곳이 나와요.</p>
+    <nav class="tabs" id="kids-n" aria-label="아이가 몇 명인가요"></nav>
+    <div class="kd-list" id="kids"></div>
+    <p class="note" id="kids-note"></p>
   </section>
 
   <section id="list-sec">
@@ -209,6 +233,35 @@
         · ${esc(t.checked.replaceAll("-", "."))} 확인${stale ? ' · <span class="stale">확인한 지 오래됐어요, 원문을 먼저 보세요</span>' : ""}</p></article>`;
   }).join("");
   if (!T.length) document.getElementById("tips-sec").hidden = true;
+
+  // ── 다자녀 혜택(data/tips.js KIDS) ── 아이 2명이면 two가 있는 줄만, 3명 이상이면 모두
+  const K = window.KIDS, kidsSec = document.getElementById("kids-sec");
+  if (!K) kidsSec.hidden = true;
+  else {
+    let kn = "two";
+    const nav = document.getElementById("kids-n"), box = document.getElementById("kids");
+    const links = (a, blank) => a.map(([l, u]) => `<a href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(l)}</a>`).join(blank);
+    const draw = () => {
+      const open = new Set([...box.querySelectorAll("details[open]")].map(d => d.dataset.name));  // 단추를 바꿔도 펼친 줄은 그대로
+      nav.innerHTML = [["two", "아이 2명"], ["three", "3명 이상"]].map(([id, label]) =>
+        `<button class="chip" type="button" data-kn="${id}" aria-pressed="${kn === id}">${label}<span class="n">${K.items.filter(x => x[id]).length}가지</span></button>`).join("");
+      const rows = K.items.filter(x => x[kn]);
+      box.innerHTML = [...new Set(rows.map(x => x.group))].map(g => `<h3>${esc(g)}</h3><ul class="kd">` + rows.filter(x => x.group === g).map(x => `
+        <li><details data-name="${esc(x.name)}"${open.has(x.name) ? " open" : ""}><summary><span class="nm">${esc(x.name)}</span>
+          <span class="val">${esc(x[kn][0])}<small>${esc(x[kn][1])}</small></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary>
+          <div class="tip"><ul>${x.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+          <div class="how">${links(x.how, "")}</div>
+          <p class="meta">출처: ${links(x.src, ", ")}</p></div></details></li>`).join("") + "</ul>").join("");
+    };
+    nav.addEventListener("click", e => {
+      const b = e.target.closest("[data-kn]");
+      if (b) { kn = b.dataset.kn; draw(); nav.querySelector(`[data-kn="${kn}"]`).focus({ preventScroll: true }); }
+    });
+    draw();
+    document.getElementById("kids-note").innerHTML = `공식 안내를 직접 읽고 정리했어요 · ${esc(K.checked.replaceAll("-", "."))} 확인. 금액과 조건은 바뀔 수 있으니 신청 전에 한 번 더 확인하세요.` +
+      (days(K.checked, today) > 120 ? ' <b>확인한 지 오래됐어요. 원문을 먼저 보세요.</b>' : "");
+  }
 
   if (!D) { document.getElementById("list").innerHTML = '<li class="empty">혜택 목록을 불러오지 못했어요. 아래 보조금24에서 찾아 주세요.</li>'; return; }
 
