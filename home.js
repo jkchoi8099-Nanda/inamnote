@@ -45,6 +45,7 @@
     // 위치 권한은 그 줄을 눌렀을 때만 묻는다. 예전 주소 #near는 이 문을 열고 그 줄을 펼친다(route)
     // 높이는 한 칸(2026-10-29 사용자 "장소찾기 세로 높이를 반으로 … 그 아래 버스현황과 커뮤니티를 나란히", style.css s-low)
     { id: "place", pre: "이남", label: "장소 찾기", desc: "지금 여는 병원·약국, 식당·학교·빨래방, 내 주변 500m까지", emoji: "pin", size: "low", theme: "green", search: true, map: true,
+      link: "map.html",  // 타일은 '어느 동네 → 무엇' 화면으로 바로(2026-12-25). 아래 가지는 #place·#near 옛 주소와 내 주변 500m용
       tile: () => `<span class="fake-q">${emo("search", "fq-i")}가게 이름, 약국, 미용실…</span>` + placeChips(),
       kids: [
         { label: "내 주변 500m", emoji: "map", desc: "가까운 정류소(버스 몇 분 뒤)·가게", near: true },
@@ -61,7 +62,7 @@
         // 마트 전단 가격 비교(10-21 시범, 사용자 "적당한 곳에 일단 넣어줘 … 위치를 잡을 때 참고") — 자리는 나중에 바뀔 수 있다
         { ...go("마트 전단 가격 비교", "mart.html", "으뜸·엔마트·정동 전단, 같은 물건끼리(시범)"), emoji: "money" },
         { label: "학교·유치원", emoji: "school", desc: "유치원·초·중·고", kids: ["유치원", "초등학교", "중학교", "고등학교"].map(s => sub(s, "school", s, p => p.door === "school" && p.type === s)) },
-        { ...go("지도 전체 보기", "map.html", "내 위치 근처부터"), emoji: "map" },
+        { ...go("동네에서 찾기", "map.html", "송전·천리·한숲시티·남사, 가까운 순"), emoji: "map" },
       ] },
     { id: "bus", pre: "이남", label: "버스 현황", desc: "지금 어디쯤 오나", emoji: "bus", size: "half", theme: "warm",
       note: "위치는 정류소 단위로 25초마다 새로 받아요.",
@@ -238,7 +239,7 @@
     ? `<div class="door s-${d.size || "half"} th-${d.theme || "white"} has-rows" data-door="${d.id}" style="--i:${i}">
       <a class="door-hd" href="#${d.id}" data-door="${d.id}">${doorHead(d)}</a>
       <span class="live">${d.tile ? d.tile() : ""}</span>${doorRows(d)}${emo(d.emoji)}</div>`
-    : `<a class="door s-${d.size || "half"} th-${d.theme || "white"}" href="#${d.id}" data-door="${d.id}" style="--i:${i}">
+    : `<a class="door s-${d.size || "half"} th-${d.theme || "white"}" href="${d.link || "#" + d.id}" data-door="${d.id}"${d.link ? " data-link" : ""} style="--i:${i}">
       ${doorHead(d)}<span class="live">${d.tile ? d.tile() : ""}</span>${d.map ? tileMap() : emo(d.emoji)}</a>`).join("");
 
   // 문 ↔ 문 안 전환: 누른 타일과 문 안 머리에 같은 이름을 줘서 브라우저가 이어 붙여 움직이게 한다
@@ -256,7 +257,7 @@
     tr.finished.finally(() => document.querySelectorAll(".door, .room-head").forEach(e => { e.style.viewTransitionName = ""; }));
   }
   doorsEl.addEventListener("click", e => {
-    const a = e.target.closest("a[data-door]"); if (!a) return;  // rows 문의 바로 가는 줄은 그냥 링크
+    const a = e.target.closest("a[data-door]"); if (!a || a.hasAttribute("data-link")) return;  // rows 문의 바로 가는 줄은 그냥 링크
     e.preventDefault();
     history.pushState(null, "", "#" + a.dataset.door + (a.dataset.row ? "/" + a.dataset.row : "")); pushed = true;
     swap(route, a.closest(".door"), ".room-head");
