@@ -34,7 +34,7 @@ jobs:
         if: always()   # 날씨가 실패해도 따로 받는다
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
-        run: python scripts/update_open.py
+        run: python scripts/update_open.py ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}   # 손으로 돌리면 바로 새로 받는다
       - name: 바뀌었으면 커밋
         if: always()   # 일부만 받아도(지난 값 유지) 반영한다. 앞 단계가 실패했으면 작업 전체는 실패로 남는다
         run: |
