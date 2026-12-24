@@ -16,16 +16,14 @@
 <meta property="og:image" content="https://xn--q20bn4dp0plyg.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=ff01a675">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css?v=f3f0a5e3">
 <!-- 2026-10-21 시범(사용자 "마트 가격비교도 적당한 곳에 일단 넣어줘 … 위치를 잡을 때 참고하기 편할거 같아").
      자료는 data/marts.js(손으로 옮김, 자동 갱신 없음). 들어오는 곳: 첫 화면 '장소 찾기' 문 → '마트 전단 가격 비교' 줄.
      공개 전에 마트 허락을 받는다(결정 로그 10-16·10-21). -->
 <style>
-  .mt { padding-top: 14px; padding-bottom: 48px; max-width: 820px; }
-  .mt-head p { color: var(--ink-3); font-size: 14px; margin-top: 4px; }
-  .mt-head a { color: var(--moss); font-weight: 700; text-decoration: none; }
-  .mt-head h1 { font-size: clamp(24px, 6vw, 34px); margin-top: 6px; }
+  .mt { padding-bottom: 48px; max-width: 880px; }
   .pilot { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--warn); background: var(--warn-tint); border-radius: 999px; padding: 5px 12px; }
   .mt h2 { font-size: 19px; margin: 30px 0 4px; }
   .mt h2 + .sub { color: var(--ink-3); font-size: 14px; margin: 0 0 12px; }
@@ -44,8 +42,8 @@
   .tally { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; margin-top: 18px; font-size: 15px; color: var(--ink-2); }
   .tally strong { font-size: 24px; font-weight: 800; color: var(--ink); }
 
-  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 12px 0 10px; margin-top: 16px; }
-  .bar input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+  .bar { position: sticky; top: 62px; z-index: 5; background: var(--bg); padding: 12px 0 10px; margin-top: 16px; }
+  .bar input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 12px 16px; border-radius: 14px; border: 0; background: var(--surface); color: var(--ink); }
   .bar input:focus-visible { outline: 2px solid var(--moss); outline-offset: 1px; }
   .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 8px 0 0; scrollbar-width: none; }
   .tabs button { flex: none; font: inherit; font-size: 14px; font-weight: 700; padding: 8px 14px; border-radius: 999px; border: 0; background: var(--surface); color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; }
@@ -90,9 +88,13 @@
 <script src="count.js?v=d1732801" async></script>
 </head>
 <body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="./"><b>이남노트</b><span>이동·남사 길잡이</span></a>
+  <nav class="nav-links" aria-label="주 메뉴"><a href="./">홈</a><a href="map.html" aria-current="true">지도</a><a href="news.html">소식</a><a href="about.html">소개</a></nav>
+</div></header>
+
 <main class="mt wrap">
-  <header class="mt-head">
-    <p><a href="index.html#place">← 이남노트 · 장소 찾기</a></p>
+  <header class="page-head">
     <h1>마트 전단 가격 비교</h1>
     <p>동네 마트 행사 전단에서 같은 물건을 골라 값을 나란히 놓았어요. 초록 칸이 가장 싼 곳이에요. 전단 행사가라 평소 가격과 다를 수 있어요.</p>
     <span class="pilot">시범 · 10월 21일 전단 기준</span>
@@ -140,6 +142,7 @@
 <script src="data/marts.js"></script>
 <script>
 (() => {
+  if (!window.MARTS) { document.querySelector(".mt").insertAdjacentHTML("beforeend", '<p class="note">전단 자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'); return; }
   const D = window.MARTS, ORDER = ["e", "n", "j"];
   const SHORT = { e: "으뜸", n: "엔마트", j: "정동" };
   const CATS = [["all", "전체"], ["veg", "채소·과일"], ["meat", "정육"], ["fish", "수산·건어물"], ["rice", "쌀·잡곡"], ["sauce", "가공·양념"], ["fresh", "냉장·냉동·반찬"], ["snack", "라면·과자·음료"], ["home", "생활용품"]];

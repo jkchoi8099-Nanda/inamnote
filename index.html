@@ -23,11 +23,11 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <!-- ?v=: GitHub Pages가 파일마다 10분 캐시(max-age=600)를 붙여, 고친 뒤 새 home.js + 옛 style.css가 섞여 화면이 깨졌다(2026-10-29).
      v는 손으로 고치지 않는다 — scripts/bump_assets.py가 파일 내용 지문으로 붙인다(커밋 직전 훅 scripts/pre-commit) -->
-<link rel="stylesheet" href="style.css?v=ff01a675">
-<link rel="stylesheet" href="gfx.css?v=ee581899">
+<link rel="stylesheet" href="style.css?v=f3f0a5e3">
+<link rel="stylesheet" href="gfx.css?v=04608f78">
 <script src="count.js?v=d1732801" async></script>
 </head>
 <body>
@@ -129,10 +129,10 @@
 <script src="data/plan.js"></script>
 <script src="gfx.js?v=a0b122f2"></script>
 <script src="app.js?v=d413fc52"></script>
-<!-- 장소 데이터(약 560KB)는 화면을 먼저 그린 뒤 받는다. 받으면 문 숫자와 검색 미리보기가 채워진다 -->
+<!-- 장소 데이터(약 560KB)는 맨 뒤: home.js가 문을 먼저 그리고, 다 받으면(DOMContentLoaded) 숫자와 검색 미리보기를 채운다 -->
 <script src="places-search.js?v=0c4792cb" defer></script>
-<script src="data/places.js" defer></script>
+<script src="home.js?v=b54be66b" defer></script>
 <script src="data/intro.js" defer></script>
-<script src="home.js?v=c11e7eb4" defer></script>
+<script src="data/places.js" defer></script>
 </body>
 </html>

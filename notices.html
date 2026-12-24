@@ -16,22 +16,16 @@
 <meta property="og:image" content="https://xn--q20bn4dp0plyg.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=ff01a675">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css?v=f3f0a5e3">
 <!-- 시제품(2026-10-12, 2단계 2-1). 데이터: scripts/build_notices.py → data/notices.js. 2026-10-16부터 글을 누르면 이 화면 안 읽기 창(#r=키)에서 본문을 보여 준다(data/notice_bodies.json). 휴대폰 뒤로가기 = 창 닫기. -->
 <style>
-  .nt { padding-top: 14px; padding-bottom: 48px; max-width: 760px; }
-  .nt-head p { color: var(--ink-3); font-size: 14px; margin-top: 4px; }
-  .nt-head a { color: var(--moss); font-weight: 700; text-decoration: none; }
-  .nt-head h1 { font-size: clamp(24px, 6vw, 34px); margin-top: 6px; }
+  .nt { padding-bottom: 48px; max-width: 880px; }
   .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 14px 0 6px; scrollbar-width: none; }
-  .chip { flex: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); border-radius: 999px;
-          padding: 8px 14px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; min-height: 40px; }
-  .chip[aria-pressed="true"] { background: var(--moss-dark); border-color: var(--moss-dark); color: #fff; }
-  .chip .n { font-weight: 500; opacity: .75; margin-left: 4px; }
   .list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
-  .it a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 14px 16px; text-decoration: none; color: var(--ink); }
-  .it a:hover { border-color: var(--moss); }
+  .it a { display: block; background: var(--surface); border-radius: var(--r-md); padding: 16px 18px; text-decoration: none; color: var(--ink); }
+  .it a:hover { box-shadow: 0 0 0 1.5px var(--moss); }
   /* 좁은 화면에서 날짜·'새 글'이 눌려 두 줄로 꺾였다(2026-11-11) → 조각은 꺾지 않고, 자리가 모자라면 줄째로 내린다 */
   .it .top { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: 13px; color: var(--ink-3); }
   .it .top > span { flex: none; white-space: nowrap; }
@@ -43,7 +37,7 @@
   .it .near { font-size: 12px; font-weight: 700; color: var(--moss-dark); }
   .it .fresh { font-size: 12px; font-weight: 800; color: #fff; background: var(--clay); border-radius: 999px; padding: 1px 8px; }
   /* 열람·의견 마감(새올 게재기간 끝, 2026-10-29) */
-  .it .until { font-size: 12px; font-weight: 800; color: var(--clay); border: 1px solid currentColor; border-radius: 999px; padding: 0 7px; }
+  .it .until { font-size: 12px; font-weight: 800; color: var(--clay-ink); border: 1px solid currentColor; border-radius: 999px; padding: 0 7px; }
   .it b { display: block; font-size: 16px; line-height: 1.45; margin: 6px 0 4px; }
   .it .org { font-size: 13px; color: var(--ink-3); }
   .note { color: var(--clay-ink); font-size: 13px; margin-top: 18px; }
@@ -65,7 +59,7 @@
   .rd-in h2 { font-size: clamp(21px, 5.4vw, 27px); line-height: 1.4; margin: 10px 0 6px; letter-spacing: -0.01em; }
   .rd-in .org { font-size: 14px; color: var(--ink-3); }
   .rd-info { margin: 16px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 14px; background: var(--surface);
-             border: 1px solid var(--line); border-radius: var(--r-sm); padding: 12px 14px; }
+             border-radius: var(--r-sm); padding: 12px 14px; }
   .rd-info dt { color: var(--ink-3); } .rd-info dd { margin: 0; }
   .rd-imgs img { display: block; width: 100%; height: auto; border-radius: var(--r-sm); margin-top: 16px; background: var(--surface); }
   .rd-body { margin-top: 18px; font-size: 16px; line-height: 1.75; color: var(--ink); overflow-wrap: anywhere; }
@@ -73,12 +67,12 @@
   .rd-empty { margin-top: 18px; padding: 14px 16px; border-radius: var(--r-sm); background: var(--surface); border: 1px dashed var(--line); color: var(--ink-2); font-size: 15px; }
   .rd-files-h { font-size: 14px; color: var(--ink-3); margin: 22px 0 8px; }
   .rd-files { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-  .rd-files a, .rd-files span.f { display: flex; gap: 10px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm);
+  .rd-files a, .rd-files span.f { display: flex; gap: 10px; align-items: center; background: var(--surface); border-radius: var(--r-sm);
                                    padding: 12px 14px; color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.4; min-height: 44px; overflow-wrap: anywhere; }
   .rd-files a:hover { border-color: var(--moss); }
   .rd-files .fn { flex: 1; min-width: 0; }
   .rd-files .act { flex: none; font-size: 13px; font-weight: 700; color: var(--moss-dark); }
-  .rd-doc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); }
+  .rd-doc { background: var(--surface); border-radius: var(--r-sm); }
   .rd-doc summary { display: flex; gap: 10px; align-items: center; padding: 12px 14px; font-size: 14px; line-height: 1.4; min-height: 44px; cursor: pointer;
                     list-style: none; overflow-wrap: anywhere; }
   .rd-doc summary::-webkit-details-marker { display: none; }
@@ -98,9 +92,14 @@
 <script src="count.js?v=d1732801" async></script>
 </head>
 <body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="./"><b>이남노트</b><span>이동·남사 길잡이</span></a>
+  <nav class="nav-links" aria-label="주 메뉴"><a href="./">홈</a><a href="map.html">지도</a><a href="news.html" aria-current="true">소식</a><a href="about.html">소개</a></nav>
+</div></header>
+
 <main class="nt wrap">
-  <header class="nt-head">
-    <p><a href="index.html">← 이남노트</a> · <a href="map.html">동네 지도</a></p>
+  <header class="page-head">
+    <nav class="sibs" aria-label="소식 묶음"><a href="news.html">공사·기사</a><a href="notices.html" aria-current="page">공식 소식</a><a href="benefits.html">혜택</a></nav>
     <h1>이동·남사 공식 소식</h1>
     <p>관공서·LH에 올라온 고시와 소식 중 우리 동네에 해당하는 것만 모았어요. 용인시 전체 소식은 '용인시 소식'에 따로 있어요. 누르면 바로 읽을 수 있어요.</p>
   </header>
@@ -117,6 +116,7 @@
 <script>
 (() => {
   const D = window.NOTICES;
+  if (!D) { document.getElementById("list").innerHTML = '<li class="note">소식 자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</li>'; return; }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   // 바깥 자료의 주소는 http(s)만 링크로 만든다(javascript: 같은 것 막기). 'www.klac.or.kr'처럼 앞이 빠진 것은 붙여 준다(2026-12-24)
   const web = u => { u = String(u ?? "").trim(); if (/^[\w-]+(\.[\w-]+)+(\/|$)/.test(u)) u = "http://" + u; return /^https?:\/\//i.test(u) ? esc(u) : "#"; };

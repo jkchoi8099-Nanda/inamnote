@@ -8,9 +8,10 @@
    숫자는 data/places.js(지도와 같은 데이터)와 data/notices.js(공식 소식)에서 센다. 0인 가지는 숨긴다.
    아이콘: Microsoft Fluent Emoji 3D(MIT, img/emoji/LICENSE.txt). */
 (() => {
-  const P = window.PLACES, N = window.NOTICES, S = window.PlaceSearch, I = window.INTRO;
+  const N = window.NOTICES, S = window.PlaceSearch;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const places = P && S ? P.places.map(p => ({ ...p, door: S.doorOf(p) })) : [];
+  const places = [];  // 장소 자료(560KB)는 이 스크립트 뒤에 온다. 기다리지 않고 문부터 그린다(2026-12-24, 느린 망에서 문이 4초 넘게 비었다)
+  const placesReady = new Promise(ok => document.addEventListener("DOMContentLoaded", () => { if (window.PLACES && S) places.push(...window.PLACES.places.map(p => ({ ...p, door: S.doorOf(p) }))); ok(); }));
   const notices = (N && N.items) || [];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fmt = n => Number(n).toLocaleString("ko-KR");
@@ -27,13 +28,15 @@
     city: x => ["용인시 보도자료", "용인시 공지", "처인구 소식", "용인시 카카오채널"].includes(x.src),
   };
   const m = (label, door, desc) => ({ label, desc, href: `map.html?door=${door}`, n: cnt(p => p.door === door) });
-  const q = (label, word, desc) => ({ label, desc, href: `map.html?q=${encodeURIComponent(word)}`, n: cnt(found(word)) });
+  const q = (label, word, desc) => ({ label, desc, href: `map.html?q=${encodeURIComponent(word)}`, n: () => places.length ? places.filter(found(word)).length : null });
   const sub = (label, door, s, f) => ({ label, href: `map.html?door=${door}&sub=${encodeURIComponent(s)}`, n: f ? cnt(f) : null });
   const t = (label, tab, desc) => ({ label, desc, href: `notices.html?tab=${tab}`, n: () => N ? notices.filter(SRC[tab]).length : null, unit: "건" });
   const go = (label, href, desc) => ({ label, desc, href });
   const latest = notices.find(x => x.scope !== "city");  // 타일에는 우리 동네 글만(용인시 전체 글은 '용인시 소식'에)
   // 지난 방문 뒤 새 글 수(app.js가 이 스크립트보다 먼저 sessionStorage inam_new에 적는다, 2026-10-18)
   const newN = (() => { try { return JSON.parse(sessionStorage.getItem("inam_new") || "[]").length; } catch (e) { return 0; } })();
+
+  const placeChips = () => (places.length ? `<span class="chips"><span>가게·시설 ${fmt(places.length)}곳</span><span>식당 ${places.filter(p => p.door === "food").length}</span><span>약국 ${places.filter(found("약국")).length}</span></span>` : "");
 
   // 큰 문. size: wide(두 칸)·low(두 칸, 낮게)·tall(두 칸, 넓은 화면에서 두 줄 높이)·half(한 칸)·bar(긴 띠) / theme: green·white·warm·dark
   // tile(): 타일 안에 보일 실제 내용 / rows: 가지(kids)를 타일 안에 바로 보인다
@@ -42,8 +45,7 @@
     // 위치 권한은 그 줄을 눌렀을 때만 묻는다. 예전 주소 #near는 이 문을 열고 그 줄을 펼친다(route)
     // 높이는 한 칸(2026-10-29 사용자 "장소찾기 세로 높이를 반으로 … 그 아래 버스현황과 커뮤니티를 나란히", style.css s-low)
     { id: "place", pre: "이남", label: "장소 찾기", desc: "식당·약국·학교·빨래방, 내 주변 500m 정류소·가게까지", emoji: "pin", size: "low", theme: "green", search: true, map: true,
-      tile: () => `<span class="fake-q">${emo("search", "fq-i")}가게 이름, 약국, 미용실…</span>` +
-        (places.length ? `<span class="chips"><span>가게·시설 ${fmt(places.length)}곳</span><span>식당 ${places.filter(p => p.door === "food").length}</span><span>약국 ${places.filter(found("약국")).length}</span></span>` : ""),
+      tile: () => `<span class="fake-q">${emo("search", "fq-i")}가게 이름, 약국, 미용실…</span>` + placeChips(),
       kids: [
         { label: "내 주변 500m", emoji: "map", desc: "가까운 정류소(버스 몇 분 뒤)·가게", near: true },
         { label: "먹기", emoji: "food", desc: "식당·카페·편의점", kids: [
@@ -61,7 +63,7 @@
       ] },
     { id: "bus", pre: "이남", label: "버스 현황", desc: "지금 어디쯤 오나", emoji: "bus", size: "half", theme: "warm",
       note: "위치는 정류소 단위로 25초마다 새로 받아요.",
-      tile: () => I ? `<span class="big">${I.routes}<small>개 노선</small></span>` : "",
+      tile: () => window.INTRO ? `<span class="big">${window.INTRO.routes}<small>개 노선</small></span>` : "",
       kids: [
         { ...go("내 주변 정류소", "#near", "타려는 버스가 몇 분 뒤 오는지"), emoji: "pin" },
         { ...go("동네 버스", "bus.html?g=town", "동네 정류소를 많이 지나는 버스·마을버스"), emoji: "stop" },
@@ -94,8 +96,8 @@
         { ...t("청약·임대", "home", "LH 공고"), emoji: "house" },
         // 혜택 목록(data/benefits.js, 약 280KB)은 첫 화면에서 안 불러온다 → 숫자 없이 둔다
         { label: "혜택·생활 제도", emoji: "gift", desc: "용인·경기 지원금, 사장님 지원사업, 생활 제도", kids: [
-          go("용인시 혜택", "benefits.html?area=yongin"), go("경기도 혜택", "benefits.html?area=gg"),
-          go("전국 · 많이 찾는", "benefits.html?area=nation"), go("사장님·창업 지원사업", "benefits.html#biz-sec"),
+          go("용인시 혜택", "benefits.html?area=yongin#list-sec"), go("경기도 혜택", "benefits.html?area=gg#list-sec"),
+          go("전국 · 많이 찾는", "benefits.html?area=nation#list-sec"), go("사장님·창업 지원사업", "benefits.html#biz-sec"),
           go("모르고 지나치는 혜택", "benefits.html#miss-sec"), go("다자녀 혜택", "benefits.html#kids-sec"), go("생활 제도", "benefits.html#tips-sec")] },
         { label: "공사 어디까지", emoji: "crane", desc: "확정된 것과 아직 계획인 것", kids: [go("공사 시계", "news.html#clock"), go("바뀐 일정 기록", "news.html#changes"), go("전체 일정", "news.html#timeline"), go("10년 뒤 예상도", "future.html")] },
         { ...go("최근 소식", "news.html#news", "원문을 확인한 기사·발표"), emoji: "sparkles" },
@@ -158,7 +160,7 @@
   }
 
   async function drawNear(box, pt, label, acc) {
-    try { await needBus(); } catch (e) { box.innerHTML = `<div class="nr-card"><b>버스 자료를 불러오지 못했어요.</b></div>`; return; }
+    try { await Promise.all([needBus(), placesReady]); } catch (e) { box.innerHTML = `<div class="nr-card"><b>버스 자료를 불러오지 못했어요.</b></div>`; return; }
     if (!box.isConnected) return;
     const B = window.BUS;
     // 정류소: 이름이 같고 200m 안이면(길 건너 맞은편) 한 줄로 묶는다 — 방면은 도착 목록에 나온다
@@ -280,15 +282,15 @@
       (note ? `<p class="sp-note">${esc(note)}</p>` : "");
   }
 
+  const rowsHtml = d => d.kids.filter(alive).map(it => rowHtml(it, [DOORS.indexOf(d), d.kids.indexOf(it)])).join("");
   function openDoor(d) {
-    const di = DOORS.indexOf(d);
     room.innerHTML =
       `<div class="room-top"><button class="back" type="button" id="back" aria-label="문 목록으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span>문 목록</span></div>
        <header class="room-head th-${d.theme || "white"}"><span class="k">${esc(d.pre)}</span><h1 tabindex="-1">${esc(d.label)}</h1><p>${esc(d.desc)}</p>${emo(d.emoji)}</header>` +
       (d.search ? `<form class="find" action="map.html" method="get" role="search">
         <input id="home-q" name="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="가게 이름, 약국, 미용실…" aria-label="이동·남사에서 찾기">
         <button class="btn btn-dark" type="submit">찾기</button></form><p class="find-hint" id="find-hint" aria-live="polite"></p>` : "") +
-      `<div class="rows">${d.kids.filter(alive).map(it => rowHtml(it, [di, d.kids.indexOf(it)])).join("")}</div>` +
+      `<div class="rows">${rowsHtml(d)}</div>` +
       (d.note ? `<p class="room-note">${esc(d.note)}</p>` : "");
     hall.hidden = true; room.hidden = false;
     document.getElementById("back").addEventListener("click", () => pushed ? history.back() : (history.pushState(null, "", location.pathname + location.search), swap(route, document.querySelector(".room-head"), `.door[data-door="${d.id}"]`)));
@@ -325,17 +327,21 @@
   }
   function enter() { doorsEl.classList.remove("enter"); void doorsEl.offsetWidth; doorsEl.classList.add("enter"); }
   route(); enter();
+  placesReady.then(() => {  // 숫자 채우기. 문 안에서 이미 가지를 펼쳤으면 건드리지 않는다
+    for (const id of ["place", "bus"]) doorsEl.querySelector(`.door[data-door="${id}"] .live`).innerHTML = DOORS.find(d => d.id === id).tile();
+    const rows = room.querySelector(".rows"), d = DOORS.find(x => x.id === cur);
+    if (d && rows && !rows.querySelector('[aria-expanded="true"]')) rows.innerHTML = rowsHtml(d);
+  });
 
   // 검색 미리보기(장소 찾기 문 안): 치는 동안 몇 곳이 나오는지 알려 준다. 찾기(엔터)는 지도로 간다
   function bindSearch() {
     const input = document.getElementById("home-q"), hint = document.getElementById("find-hint");
-    if (!places.length) return;
     let timer;
     input.addEventListener("input", () => {
       clearTimeout(timer);
       timer = setTimeout(() => {
         const v = input.value.trim();
-        if (!v) { hint.textContent = ""; return; }
+        if (!v || !places.length) { hint.textContent = ""; return; }
         const r = S.split(places, v).main;
         const href = `map.html?q=${encodeURIComponent(v)}`;
         hint.innerHTML = r.length
@@ -355,7 +361,8 @@
   const params = new URLSearchParams(location.search), FREEZE = parseFloat(params.get("t"));
   let seen = false, raf = 0;
   try { seen = !!localStorage.getItem(SEEN); } catch (e) { seen = true; }
-  if (params.has("intro") || (!seen && !location.hash)) showIntro();
+  // 화면을 이미 보고 있는데 뒤늦게 덮지 않는다: 3초가 지났으면 이번에는 틀지 않고 다음에 튼다(2026-12-24)
+  if (params.has("intro") || (!seen && !location.hash && performance.now() < 3000)) showIntro();
 
   function showIntro() {
     intro.innerHTML = ""; intro.appendChild(tpl.content.cloneNode(true));
@@ -364,9 +371,9 @@
     const v = intro.querySelector("video"), bar = intro.querySelector(".intro-bar b").style;
     const snd = intro.querySelector(".intro-sound");
     let open = true;
-    const close = () => {
+    const close = why => {
       if (!open) return; open = false;
-      try { localStorage.setItem(SEEN, new Date().toISOString().slice(0, 10)); } catch (e) {}
+      if (why !== "slow") try { localStorage.setItem(SEEN, new Date().toISOString().slice(0, 10)); } catch (e) {}
       cancelAnimationFrame(raf); document.removeEventListener("keydown", onKey); v.pause();
       intro.classList.add("bye");
       setTimeout(() => { intro.hidden = true; intro.innerHTML = ""; document.documentElement.classList.remove("intro-on"); if (!cur) enter(); }, reduce ? 0 : 450);
@@ -385,6 +392,7 @@
       const loop = () => { if (v.duration) bar.transform = `scaleX(${v.currentTime / v.duration})`; if (open && !v.ended) raf = requestAnimationFrame(loop); };
       raf = requestAnimationFrame(loop);
     }
+    if (!params.has("intro") && !reduce) setTimeout(() => { if (v.readyState < 3 && !v.currentTime) close("slow"); }, 3000);  // 영상이 3초 안에 안 오면 닫고 다음에 튼다
     intro.focus({ preventScroll: true });
   }
 })();

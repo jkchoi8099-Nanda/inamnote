@@ -83,7 +83,7 @@ window.Arrive = (() => {
   }
 
   function html(res) {
-    if (res.err && !res.rows.length) return `<p class="ar-err">${esc(res.err)}${location.protocol === "file:" ? "" : " 실시간 버스 정보는 아직 PC 미리보기에서만 받아요."}</p>`;
+    if (res.err && !res.rows.length) return `<p class="ar-err">${esc(res.err)}</p>`;
     const hm = res.at.toTimeString().slice(0, 5);
     // 오는 버스가 있는 줄만 펼치고, 어느 방면으로도 안 오는 노선은 번호만 한 줄로 접는다(정류소에 노선이 많으면 '없음'이 목록을 덮었다)
     const coming = res.rows.filter(x => x.n != null);
