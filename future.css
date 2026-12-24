@@ -27,6 +27,7 @@
 .fx-lines .thin { stroke-width: 2; opacity: .75; }
 .fx-lines .flow { stroke: #fff; stroke-width: 2.4; stroke-dasharray: 2 26; animation: fx-flow 1.5s linear infinite; }
 .fx-lines .dash { stroke-width: 3; stroke-dasharray: 1 9; }
+.fx-lines .plan { stroke-width: 3.4; stroke-dasharray: 11 8; stroke-linecap: butt; }
 @keyframes fx-flow { to { stroke-dashoffset: -28; } }
 
 .fx-pins { position: absolute; inset: 0; pointer-events: none; }
@@ -88,7 +89,7 @@
 .fx-layers { margin-top: 10px; }
 .fx-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 13.5px; color: var(--ink-2); }
 .fx-key span { display: inline-flex; align-items: center; gap: 8px; }
-.fx-key i { width: 30px; height: 0; border-top: 4px solid #E0A800; border-radius: 2px; } .fx-key i.d { border-top: 4px dotted #8E6FE0; }
+.fx-key i { width: 30px; height: 0; border-top: 4px solid #E0A800; border-radius: 2px; } .fx-key i.o { border-top-color: #1C93D6; } .fx-key i.p, .fx-key i.d { border: 0; border-radius: 0; height: 4px; } .fx-key i.p { width: 32px; background: repeating-linear-gradient(90deg, #1C93D6 0 8px, transparent 8px 12px); } .fx-key i.d { background: radial-gradient(circle at 2px 2px, #8E6FE0 2px, transparent 2.4px) 0 0 / 7px 4px; }
 
 /* 크게 보기: 화면을 꽉 채운다(아이폰 사파리는 그림 전체 화면 기능이 없어 직접 만든다) */
 .fx.full { position: fixed; inset: 0; z-index: 60; max-width: none; margin: 0; padding: 0; background: #0f151d; }

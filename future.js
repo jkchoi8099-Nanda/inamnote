@@ -6,8 +6,8 @@
   if (!F || !fx) return;
   const VIEWS = [["hero", "하늘에서"], ["map", "지도처럼"], ["fab", "반도체 산단"], ["town", "이동 신도시"]];
   const YEARS = [
-    [2026, "지금", "국가산단 1공구 공사가 10월 28일 막 시작됐습니다. 그림은 땅을 파기 전 모습입니다."],
-    [2030, "", "팹 1호기가 돌고(가동 목표 2029년 10월) 2호기를 짓는 모습입니다. 국도 45호선은 공사 중이고, 국지도 84호선은 열려 있습니다(2028년 말 목표)."],
+    [2026, "지금", "국가산단 1공구 공사가 10월 28일 막 시작됐습니다. 그림은 땅을 파기 전 모습입니다. 국도 45호선은 아직 지금 자리(노란 선)로 다니고, 하늘색 점선이 옮겨 갈 자리입니다."],
+    [2030, "", "팹 1호기가 돌고(가동 목표 2029년 10월) 2호기를 짓는 모습입니다. 국도 45호선 새 길(하늘색 점선)은 공사 중이라 차는 아직 지금 길로 다닙니다. 국지도 84호선은 열려 있습니다(2028년 말 목표)."],
     [2033, "", "팹 세 기가 서고 4호기 터를 닦습니다. 국도 45호선이 새 길로 바뀌었고, 이동 신도시는 첫 입주(2033년 말 목표)를 맞습니다."],
     [2036, "10년 뒤", "팹 네 기가 돌고 5호기를 짓습니다. 이동 신도시에는 입주한 단지와 아직 짓는 단지가 섞여 있습니다."],
     [2040, "완공 목표", "팹 여섯 기가 모두 선 해입니다(정부 완공 목표). 이동 신도시도 다 들어선 모습으로 그렸습니다."]];
@@ -17,7 +17,7 @@
     city: ["용인시 안내", "https://www.yongin.go.kr/home/www/www19/www19_02_01/www19_02_01_01.jsp"], fab1: ["파이낸셜뉴스", "https://www.fnnews.com/news/202610041833530973"], fab0: ["경인일보 2023-03-15", "https://www.kyeongin.com/article/1631857"],
     six: ["연합뉴스 2024-01-15", "https://www.yna.co.kr/view/AKR20240115044900003"], town0: ["용인시 2023-11-15", "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20231115144318730"], town: ["B tv 뉴스 2026-06-25", "https://news.skbroadband.com/news/articleView.html?idxno=230468"],
     biz: ["비즈워치", "https://news.bizwatch.co.kr/article/real_estate/2025/05/29/0045"], s3: ["용인시", "https://www.yongin.go.kr/home/www/www09/www09_02/www09_02_02/www09_02_02_27.jsp"], cl: ["아이뉴스24", "http://www.inews24.com/view/1817747"],
-    r45: ["대한경제", "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202609081538352900163"], r450: ["연합뉴스 2024-03-25", "https://www.yna.co.kr/view/AKR20240325058500003"], r84: ["주간한국", "https://weekly.hankooki.com/news/articleView.html?idxno=7188795"],
+    kdi: ["KDI 적정성 검토 보고서", "https://pimac.kdi.re.kr/common/studydown.jsp?filename=U0bsTwCUeorEq3EdWTB4jQ%3D%3D&member_pub=2"], r45: ["대한경제", "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202609081538352900163"], r450: ["연합뉴스 2024-03-25", "https://www.yna.co.kr/view/AKR20240325058500003"], r84: ["주간한국", "https://weekly.hankooki.com/news/articleView.html?idxno=7188795"],
     r82: ["경기도의회", "https://www.ggc.go.kr/site/cmt/xb/lwmkr/lawmakerpressrelease/298824"], hw: ["국토교통부 공고", "https://www.hscity.go.kr/www/user/bbs/BD_selectBbs.do?q_bbsCode=1088&q_bbscttSn=20261126100806812"],
     rail: ["정책브리핑", "https://www.korea.kr/news/policyNewsView.do?newsId=148977224"], rail0: ["경인일보 2021-04-29", "https://www.kyeongin.com/article/1547894"], rail1: ["경인일보 2026-12-23", "https://www.kyeongin.com/article/1777428"], lake: ["연합뉴스", "https://www.yna.co.kr/view/AKR20260316050800061"] };
   // 그림은 그해 연말 모습이다(city.py fab가 연도 + 0.9로 셈한다). 아래도 같은 기준으로 센다
@@ -30,21 +30,24 @@
     { k: "site", at: "fab1", layer: "fab", name: "국가산단 1공구", sub: () => "땅 고르는 중", from: 2026, to: 2027, step: 3, text: "송전천 서쪽 약 345만㎡입니다. 2026년 10월 28일 부지 공사가 시작됐습니다.", was: "710만㎡, 300조 원, 팹 5기(2023-03-15)", now: "777만㎡, 360조 원, 팹 6기", src: [S.city, S.fab0] },
     { k: "town", layer: "home", name: "이동 신도시", sub: (y) => (y < 2028 ? "약 2만 세대 예정" : y < 2033 ? "땅 고르는 중" : y < 2036 ? "짓는 중" : "약 2만 세대"), from: 2026, step: 2, text: "덕성·천리·묵리·시미리 228만㎡입니다. 첫 입주 목표는 2033년 말이고, 지구계획은 2027년 상반기 승인이 목표입니다. 단지별 세대수와 층수는 아직 나오지 않아 그림 속 동 배치는 어림입니다.", was: "1만 6천 세대(2023-11-15)", now: "약 2만 세대, 4만 6천 명", src: [S.town, S.town0] },
     fab("fab1", 1), fab("fab4", 4),
-    { k: "r45", layer: "road", name: "국도 45호선", sub: (y) => (y < 2028 ? "4차로" : y < 2033 ? "공사 중" : "6~8차로"), from: 2026, step: 2, text: "산단 안에서는 송전천 서쪽으로 옮겨 3.4km 다리 길을 새로 놓습니다. 전체 12.53km, 8,911억 원. 착공 목표 2027년 12월, 공사기간 1,800일입니다.", was: "2030년 말 개통 목표, 8차로(2024-03-25)", now: "2032년 말쯤 완공(착공 목표 + 공사기간으로 셈)", src: [S.r45, S.r450] },
+    { k: "r45a", layer: "road", name: "지금 45호선", sub: () => "4차로", from: 2026, to: 2033, step: 4, text: "지금 차가 다니는 국도 45호선입니다. 산단 땅을 지나가기 때문에, 새 길이 열리면 이 구간은 없어지고 서쪽 새 길로 다닙니다.", src: [S.kdi, S.r45] },
+    { k: "r45", layer: "road", c: "#4FC3FF", name: "45호선 새 길", sub: (y) => (y < 2028 ? "옮겨 갈 자리" : y < 2033 ? "공사 중" : "6차로"), from: 2026, step: 2, text: "산단 안에서는 송전천 서쪽으로 옮겨 약 3.4km를 새로 냅니다. 대부분은 땅 위에 흙을 쌓아 내는 길이고, 송전천을 건너는 두 곳(약 580m, 600m)이 긴 다리입니다. 넓히는 구간까지 합치면 12.53km, 8,911억 원입니다. 착공 목표는 2027년 12월, 공사기간은 1,800일입니다.", was: "2030년 말 개통 목표, 8차로(2024-03-25)", now: "2032년 말쯤 완공(착공 목표 + 공사기간으로 셈)", src: [S.kdi, S.r45, S.r450] },
     { k: "hansup", layer: "home", name: "한숲시티", sub: () => "6,725세대", from: 2026, step: 4, text: "남사읍 아곡리 e편한세상 용인 한숲시티 2~6단지입니다. 2018년부터 사람이 살고 있습니다.", src: [S.biz] },
     { k: "rail", layer: "rail", name: "경강선 연장", sub: () => "확정 전", from: 2026, step: 1, text: "경기광주에서 이동 신도시와 국가산단을 지나 남사까지 약 38km를 잇자는 안입니다. 12월 4일 정부 공청회안에서 ‘추가 검토 사업’으로 분류됐습니다. 역 위치는 발표된 적이 없어 방향만 점선으로 그었습니다.", was: "안성까지 57.3km, 추가 검토(2021-04)", now: "남사까지 약 38km, 추가 검토(2026-12)", src: [S.rail, S.rail1, S.rail0] },
     { k: "songjeon3", layer: "home", name: "송전3지구", sub: () => "1,284세대", from: 2033, step: 2, text: "이동읍 송전리 801 일대입니다. 2025년 5월 실시계획이 인가됐습니다. 입주 시기는 발표되지 않아 2033년 그림부터 넣은 것은 어림입니다.", src: [S.s3] },
     { k: "lake", layer: "park", name: "이동저수지", sub: () => "호수공원 구상", from: 2026, step: 1, text: "용인시가 둘레길 21.5km를 갖춘 호수공원을 구상하고 있습니다. 경기도 승인을 요청한 단계라 그림에는 시설을 짓지 않았습니다.", src: [S.lake] },
-    { k: "mark", layer: "home", name: "힐스테이트", sub: () => "660세대", from: 2028, step: 3, text: "남사읍 아곡리 힐스테이트 용인마크밸리, 최고 27층 7개 동입니다. 2027년 12월 입주 예정입니다.", src: [S.biz] },
+    { k: "mark", layer: "home", name: "힐스테이트", sub: (y) => (y < 2027 ? "짓는 중" : "660세대"), from: 2026, step: 3, text: "남사읍 아곡리 힐스테이트 용인마크밸리, 최고 27층 7개 동입니다. 2027년 12월 입주 예정입니다.", src: [S.biz] },
     { k: "cheolli", layer: "home", name: "천리지구", sub: () => "763세대", from: 2030, step: 2, text: "이동읍 천리 지역주택조합 아파트입니다. 입주 시기는 공식 발표를 확인하지 못해, 2030년 그림부터 넣은 것은 어림입니다.", src: [S.cl] },
     fab("fab2", 2), fab("fab3", 3), fab("fab5", 5), fab("fab6", 6),
-    { k: "r84", layer: "road", name: "국지도 84호선", sub: (y) => (y < 2029 ? "공사 중" : "4차로 새 길"), from: 2026, step: 3, text: "이동읍 천리에서 동탄 쪽으로 바로 가는 4차로 새 길입니다. 용인 구간 공정률 85%, 2028년 말 개통 목표입니다.", src: [S.r84] },
+    { k: "r84", layer: "road", c: "#4FC3FF", name: "국지도 84호선", sub: (y) => (y < 2029 ? "공사 중" : "4차로 새 길"), from: 2026, step: 3, text: "이동읍 천리에서 동탄 쪽으로 바로 가는 4차로 새 길입니다. 용인 구간 공정률 85%, 2028년 말 개통 목표입니다.", src: [S.r84] },
     { k: "r82", layer: "road", name: "국지도 82호선", sub: () => "4차로 설계 중", from: 2026, step: 2, text: "남사읍 북리~이동읍 송전리 5.1km를 4차로로 넓히는 설계가 진행 중입니다. 설계는 2027년 말까지가 목표이고 공사 시기는 나오지 않았습니다.", was: "2차로 계획", now: "4차로로 변경", src: [S.r82] },
     { k: "hw", layer: "road", name: "반도체고속도로", sub: () => "확정 전", from: 2026, step: 1, text: "화성 양감에서 안성 일죽까지 45.3km 민자 고속도로입니다. 환경영향평가 초안을 공람 중이고 노선 확정 전이라 방향만 점선으로 그었습니다.", src: [S.hw] },
     { k: "rail_semi", layer: "rail", name: "반도체선", sub: () => "확정 전", from: 2026, step: 1, text: "경기남부동서횡단선이라고도 합니다. 화성 전곡항에서 동탄, 남사·이동, 원삼을 지나 이천 부발까지 동서로 잇자는 안이고, ‘추가 검토 사업’입니다.", src: [S.rail] },
     { k: "power", layer: "fab", name: "발전소", sub: () => "산단 안 3곳", from: 2033, step: 2, text: "산단에 전기를 대는 발전소 자리입니다. 건물 모양은 어림입니다.", src: [S.city] },
     { k: "partner", layer: "fab", name: "협력업체 자리", sub: () => "약 70곳", from: 2030, step: 2, text: "소재·부품·장비 회사가 들어올 땅입니다. 건물 수와 모양은 어림입니다.", src: [S.city] }];
-  const ROADS = { r45: ["road", 0], r84: ["road", 0], r82: ["road", 0], hw: ["road", 1], rail_kg: ["rail", 1], rail_semi: ["rail", 1] };
+  // r45 = 자리를 옮기지 않는 앞뒤 구간(해마다 노랑이 맞다) · r45a = 2033년에 없어지는 옛 구간 · r45new = 새 구간
+  // 선 종류: now 지금 있는 길(노랑) · open 새로 난 길(하늘색) · plan 정해졌지만 아직 못 다니는 새 길(하늘색 긴 점선) · idea 확정 전, 방향만(잔 점선)
+  const ROADS = { r45: ["road", () => "now"], r45a: ["road", (y) => (y < 2033 ? "now" : "")], r45new: ["road", (y) => (y < 2033 ? "plan" : "open")], r84: ["road", (y) => (y < 2029 ? "plan" : "open")], r82: ["road", () => (st.view === "map" ? "thin" : "")], hw: ["road", () => "idea"], rail_kg: ["rail", () => "idea"], rail_semi: ["rail", () => "idea"] };
 
   const st = { view: "hero", y: 2036, night: false, cmp: false, cut: .5, on: new Set(LAYERS.map((l) => l[0])), card: null };
   const stage = $("fx-stage"), scr = $("fx-scroll"), cv = $("fx-canvas"), A = $("fx-a"), B = $("fx-b"), bef = $("fx-before"), card = $("fx-card"), esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -79,13 +82,14 @@
     const V = F.views[st.view], box = $("fx-pins"); box.textContent = "";
     for (const p of PINS) {
       const at = V.pins[p.at || p.k]; if (!at || !lit(p) || at[1] < .04) continue;
-      const b = document.createElement("button"); b.type = "button"; b.dataset.k = p.k; b.className = "fx-pin"; b.style.cssText = `left:${at[0] * 100}%;top:${at[1] * 100}%;--c:var(--c-${p.layer})`; b.setAttribute("aria-expanded", st.card === p.k); b.setAttribute("aria-label", `${p.name}, ${p.sub(st.y)}, 설명 보기`);
+      const b = document.createElement("button"); b.type = "button"; b.dataset.k = p.k; b.className = "fx-pin"; b.style.cssText = `left:${at[0] * 100}%;top:${at[1] * 100}%;--c:${p.c || `var(--c-${p.layer})`}`; b.setAttribute("aria-expanded", st.card === p.k); b.setAttribute("aria-label", `${p.name}, ${p.sub(st.y)}, 설명 보기`);
       b.innerHTML = `<span>${esc(p.name)} <small>${esc(p.sub(st.y))}</small></span>`; b.onclick = () => open(p, b); box.append(b);
     }
-    const col = { road: "#FFD65A", rail: "#C9B2FF" }; let s = "";
-    for (const [k, [layer, dash]] of Object.entries(ROADS)) {
-      if (!st.on.has(layer) || (k === "r82" && st.view !== "map")) continue;
-      for (const g of V.lines[k] || []) { const d = "M" + g.map((q) => `${(q[0] * 1000).toFixed(1)} ${(q[1] * 1000).toFixed(1)}`).join("L"); s += dash ? `<path class="edge" d="${d}"/><path class="dash" stroke="${col[layer]}" d="${d}"/>` : k === "r82" ? `<path class="edge" d="${d}"/><path class="thin" stroke="${col[layer]}" d="${d}"/>` : `<path class="base" style="color:${col[layer]}" stroke="${col[layer]}" d="${d}"/><path class="flow" d="${d}"/>`; }
+    const col = { now: "#FFD65A", thin: "#FFD65A", open: "#4FC3FF", plan: "#4FC3FF" }; let s = "";
+    for (const [k, [layer, kind]] of Object.entries(ROADS)) {
+      const t = st.on.has(layer) ? kind(st.y) : ""; if (!t) continue;
+      const c = t === "idea" ? (layer === "rail" ? "#C9B2FF" : "#4FC3FF") : col[t];
+      for (const g of V.lines[k] || []) { const d = "M" + g.map((q) => `${(q[0] * 1000).toFixed(1)} ${(q[1] * 1000).toFixed(1)}`).join("L"), edge = `<path class="edge" d="${d}"/>`; s += t === "idea" ? `${edge}<path class="dash" stroke="${c}" d="${d}"/>` : t === "plan" ? `${edge}<path class="plan" stroke="${c}" d="${d}"/>` : t === "thin" ? `${edge}<path class="thin" stroke="${c}" d="${d}"/>` : `<path class="base" style="color:${c}" stroke="${c}" d="${d}"/><path class="flow" d="${d}"/>`; }
     }
     $("fx-lines").innerHTML = s; tidy();
   }
