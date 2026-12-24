@@ -229,7 +229,7 @@
 
   /* 기사 읽기 창(news.html, 2026-12-16 사용자 "글 누르면 새 창으로 열지 말고 이남노트 안에서 볼 수 있게").
      notices.html 읽기 창과 같은 흐름: 주소 끝 #a=키로 열고, 휴대폰 뒤로가기·'소식' 버튼·Esc로 닫는다.
-     원문 기사는 같은 탭으로 열어 뒤로가기로 돌아온다. 본문은 운영자가 원문과 대조해 쓴 feed.json 요약이다. */
+     원문 기사는 같은 탭으로 열어 뒤로가기로 돌아온다. 본문은 AI가 초안을 쓰고 원문과 대조한 feed.json 요약이다(2026-12-24 화면에도 그렇게 적는다). */
   function articleReader(items) {
     var rd = $('rd'), rdIn = $('rd-in'), main = document.querySelector('main');
     if (!rd || !rdIn) return;
@@ -240,7 +240,7 @@
         '<h2 id="rd-title">' + esc(i.title) + '</h2><p class="org">출처: ' + esc(i.source) + '</p>' +
         '<div class="rd-body"><p>' + esc(i.body) + '</p></div>' +
         '<a class="rd-go" href="' + esc(i.url) + '" rel="noopener">원문 기사 보기</a>' +
-        '<p class="rd-src">이남노트 운영자가 원문을 읽고 요약했어요. 일정·기한·신청 방법은 꼭 원문에서 확인하세요.</p>';
+        '<p class="rd-src">AI가 초안을 쓰고 원문과 대조한 요약이에요. 일정·기한·신청 방법은 꼭 원문에서 확인하세요.</p>';
     };
     var route = function () {
       var m = location.hash.match(/^#a=([a-z0-9]+)$/), k = m && m[1];
