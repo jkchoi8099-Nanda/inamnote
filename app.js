@@ -108,8 +108,9 @@
           if (w.pop_at) tk.push(esc(w.pop_at) + ' 비 ' + esc(w.pop_max) + '%');
         }
         if (a) {
-          // 미세먼지 등급이 비면(측정소 점검 등) 초미세먼지 등급을 쓴다. 에어코리아 값은 고치지 않고 그대로 보인다
-          var g = a.pm10_grade ? ['미세먼지', a.pm10_grade] : a.pm25_grade ? ['초미세먼지', a.pm25_grade] : null;
+          // 미세먼지·초미세먼지 가운데 나쁜 쪽을 보인다(2026-12-24: 초미세먼지 '나쁨'인 날 '미세먼지 보통'만 나왔다). 에어코리아 값은 그대로
+          var bad = function (x) { return ['좋음', '보통', '나쁨', '매우나쁨'].indexOf(String(x[1]).replace(/\s/g, '')); };
+          var g = [['미세먼지', a.pm10_grade], ['초미세먼지', a.pm25_grade]].filter(function (x) { return x[1]; }).sort(function (x, y) { return bad(y) - bad(x); })[0];
           if (g) tk.push('<span class="' + (/나쁨/.test(g[1]) ? 'tone-bad' : 'tone-ok') + '">' + g[0] + ' ' + esc(g[1]) + '</span>');
         }
         row.innerHTML = '<a class="wx" href="weather.html"><b class="wx-d">' + stampText + '</b><span class="wx-items">' +

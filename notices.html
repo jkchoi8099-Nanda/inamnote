@@ -118,6 +118,8 @@
 (() => {
   const D = window.NOTICES;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  // 바깥 자료의 주소는 http(s)만 링크로 만든다(javascript: 같은 것 막기). 'www.klac.or.kr'처럼 앞이 빠진 것은 붙여 준다(2026-12-24)
+  const web = u => { u = String(u ?? "").trim(); if (/^[\w-]+(\.[\w-]+)+(\/|$)/.test(u)) u = "http://" + u; return /^https?:\/\//i.test(u) ? esc(u) : "#"; };
   // 용인시·처인구 소식(2026-10-16): scope "city"는 시 전체 글이라 '전체'에 섞지 않고 '용인시 소식' 탭에만 둔다
   const CITY = new Set(["용인시 보도자료", "용인시 공지", "처인구 소식", "용인시 카카오채널"]);
   // 용인시보 고시·공고(2026-10-28): 수용재결·공시송달 등 보상 절차는 cat "comp"로 '보상' 탭, 나머지는 '공식 고시' 탭
@@ -152,7 +154,7 @@
     document.getElementById("tabs").innerHTML = TABS.map(([id, label, f]) =>
       `<button class="chip" data-tab="${id}" aria-pressed="${tab === id}">${label}<span class="n">${D.items.filter(f).length}</span></button>`).join("");
     const f = TABS.find(t => t[0] === tab)[2];
-    document.getElementById("list").innerHTML = D.items.filter(f).map(x => `<li class="it"><a href="${esc(x.url)}" data-key="${key(x)}">
+    document.getElementById("list").innerHTML = D.items.filter(f).map(x => `<li class="it"><a href="${web(x.url)}" data-key="${key(x)}">
       <span class="top"><span class="badge${badge(x)}">${esc(x.src)}</span><span class="num">${esc(x.date)}</span>${until(x)}${NEW.has(x.url) ? '<span class="fresh">새 글</span>' : ""}${tab === "city" && x.scope === "town" ? '<span class="near">우리 동네</span>' : ""}</span>
       <b>${esc(x.title.replace(/^\[(신규|변경|폐지)\]\s*/, ""))}</b>
       <span class="org">${esc(x.org)}${x.no ? " · " + esc(x.no) : ""}</span></a></li>`).join("");
@@ -183,7 +185,7 @@
       <h2 id="rd-title">${esc(x.title.replace(/^\[(신규|변경|폐지)\]\s*/, ""))}</h2><p class="org">${esc(x.org)}${x.no ? " · " + esc(x.no) : ""}</p>`;
     if (b === undefined) { rdIn.innerHTML = h + '<p class="rd-empty">본문을 불러오는 중이에요…</p>'; return; }
     if (b === false) {
-      rdIn.innerHTML = h + `<p class="rd-empty">본문을 받지 못했어요. 잠시 뒤 다시 열거나 원문에서 봐 주세요.</p><a class="rd-go" href="${esc(x.url)}">원문 사이트에서 보기</a>`;
+      rdIn.innerHTML = h + `<p class="rd-empty">본문을 받지 못했어요. 잠시 뒤 다시 열거나 원문에서 봐 주세요.</p><a class="rd-go" href="${web(x.url)}">원문 사이트에서 보기</a>`;
       return;
     }
     const files = (b && b.files) || [];
@@ -196,19 +198,19 @@
     const links = (b && b.links) || [];
     if (links.length)
       h += `<h3 class="rd-files-h">관련 링크 ${links.length}개</h3><ul class="rd-files">${links.map(u =>
-        `<li><a href="${esc(u)}"><span class="ext">링크</span><span class="fn">${esc(u.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</span></a></li>`).join("")}</ul>`;
+        `<li><a href="${web(u)}"><span class="ext">링크</span><span class="fn">${esc(u.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</span></a></li>`).join("")}</ul>`;
     if (files.length)
       // 첨부(10-16 사용자 "hwp는 안 열리는데"): 휴대폰엔 한글 뷰어가 없다 → ① 관공서 바로보기(view, 용인시·LH)로 열고
       // ② 바로보기가 없는 hwpx(처인구청)는 뽑아 둔 글자(text)를 이 창에서 펼친다 ③ 둘 다 없으면 내려받기·원문
       h += `<h3 class="rd-files-h">첨부 문서 ${files.length}개</h3><ul class="rd-files">${files.map(f => {
         const tag = `<span class="ext">${esc(ext(f.name))}</span>`;
-        if (f.view) return `<li><a href="${esc(f.view)}">${tag}<span class="fn">${esc(f.name)}</span><span class="act">바로보기</span></a></li>`;
+        if (f.view) return `<li><a href="${web(f.view)}">${tag}<span class="fn">${esc(f.name)}</span><span class="act">바로보기</span></a></li>`;
         if (f.text) return `<li><details class="rd-doc"><summary>${tag}<span class="fn">${esc(f.name)}</span><span class="act">펼쳐 보기</span></summary>
-          <div class="rd-body">${paras(f.text.replace(/\n/g, "\n\n"))}</div>${f.url ? `<a class="rd-dl" href="${esc(f.url)}">파일 내려받기</a>` : ""}</details></li>`;
-        if (f.url) return `<li><a href="${esc(f.url)}">${tag}<span class="fn">${esc(f.name)}</span></a></li>`;
+          <div class="rd-body">${paras(f.text.replace(/\n/g, "\n\n"))}</div>${f.url ? `<a class="rd-dl" href="${web(f.url)}">파일 내려받기</a>` : ""}</details></li>`;
+        if (f.url) return `<li><a href="${web(f.url)}">${tag}<span class="fn">${esc(f.name)}</span></a></li>`;
         return `<li><span class="f">${tag}<span class="fn">${esc(f.name)} · 원문에서 받기</span></span></li>`;
       }).join("")}</ul>`;
-    h += `<a class="rd-go" href="${esc(x.url)}">원문 사이트에서 보기</a>`;
+    h += `<a class="rd-go" href="${web(x.url)}">원문 사이트에서 보기</a>`;
     h += `<p class="rd-src">출처: ${esc((b && b.license) || x.org)}. 이남노트는 내용을 고치지 않고 옮겼어요${b && b.at ? ` (${esc(b.at)} 받음)` : ""}. 신청·기한은 꼭 원문에서 확인하세요.</p>`;
     rdIn.innerHTML = h;
   }

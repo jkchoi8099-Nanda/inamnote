@@ -266,7 +266,7 @@ def yongin_notice():
         scope = city_scope(title, press=False)
         if scope:
             out.append({"src": "용인시 공지", "date": tds[5].replace(".", "-"), "org": f"용인특례시 {tds[4]}".strip(), "no": "",
-                        "title": title, "scope": scope, "url": urllib.parse.urljoin(YONGIN, html.unescape(a.group(1)))})
+                        "title": title or "제목 없는 글(원문 확인)", "scope": scope, "url": urllib.parse.urljoin(YONGIN, html.unescape(a.group(1)))})
     # 농촌테마파크 '이번 주 주말 체험'처럼 숫자만 바뀌어 매주 오는 글은 가장 새것 하나만
     seen, uniq = set(), []
     for x in out:

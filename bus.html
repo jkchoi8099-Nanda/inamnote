@@ -35,20 +35,24 @@
   .row.drag { cursor: grabbing; user-select: none; }
   .chip { flex: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); border-radius: 999px;
           padding: 6px 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; white-space: nowrap; min-height: 36px; }
-  .chip[aria-pressed="true"] { background: var(--moss-dark); border-color: var(--moss-dark); color: #fff; }
+  .chip[aria-pressed="true"] { background: var(--bc, var(--moss-dark)); border-color: var(--bc, var(--moss-dark)); color: var(--bt, #fff); }  /* 고른 번호 = 지도의 노선 색 */
   /* 똑버스 칩도 다른 칩과 같은 모양(10-15 사용자: 주황 테두리 때문에 똑버스를 누른 줄 착각) */
   .body { display: grid; grid-template-rows: var(--map-h, 45%) auto minmax(0, 1fr); min-height: 0; }  /* 휴대폰 지도 높이는 손잡이(sheet.js) */
   .mapbox { position: relative; min-height: 0; }
-  #map { width: 100%; height: 100%; border-radius: var(--r-md); border: 1px solid var(--line); overflow: hidden; }
-  .tick { position: absolute; top: 10px; right: 10px; z-index: 5; background: var(--surface); border-radius: 999px; box-shadow: var(--shadow);
-          font-size: 12px; font-weight: 700; color: var(--ink-3); padding: 6px 10px; }
-  .tick b { color: var(--moss-dark); }
+  #map { width: 100%; height: 100%; border-radius: var(--r-md); overflow: hidden; background: #F7F8F9; }
+  .tick { position: absolute; top: 12px; right: 12px; z-index: 5; display: flex; align-items: center; gap: 6px; background: var(--surface); border-radius: 999px; box-shadow: var(--shadow);
+          font-size: 12px; font-weight: 700; color: var(--ink-3); padding: 7px 11px 7px 8px; }
+  .tick:empty { display: none; }
+  .tick::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(var(--moss) var(--p, 100%), var(--line) 0);
+                  -webkit-mask: radial-gradient(circle, transparent 4px, #000 4.6px); mask: radial-gradient(circle, transparent 4px, #000 4.6px); }
+  .tick b { color: var(--moss-dark); font-variant-numeric: tabular-nums; }
   .locmsg { position: absolute; left: 10px; right: 150px; bottom: 28px; z-index: 5; margin: 0; background: var(--surface); border-radius: var(--r-sm);
             box-shadow: var(--shadow); font-size: 13px; color: var(--warn); padding: 8px 10px; }
   .side { overflow-y: auto; padding: 0 2px 24px; overscroll-behavior: contain; min-height: 0; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 12px 14px; margin-bottom: 8px; }
-  .card h2 { font-size: 18px; margin: 0 0 2px; }
-  .card .meta { color: var(--ink-3); font-size: 13px; }
+  .card { gap: 4px; }
+  .card h2 { font-size: 17px; line-height: 1.5; margin: 0; }
+  .card .meta { color: var(--ink-3); font-size: 13px; margin-top: 0; }
   .card dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 8px 0 0; font-size: 14px; }
   .card dt { color: var(--ink-3); font-weight: 700; }
   .card dd { margin: 0; }
@@ -56,6 +60,8 @@
   .buses { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .buses li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 12px; cursor: pointer; font-size: 14px; }
   .buses li b { font-size: 15px; }
+  .buses li:not(.out) { border-left: 4px solid var(--dir-go); }
+  .buses li.ret { border-left-color: var(--dir-back); }
   .buses li span { color: var(--ink-3); font-size: 13px; display: block; }
   .buses li.out { cursor: default; color: var(--ink-3); background: var(--bg-2); }
   .lastbox .gc { border: 1px solid var(--line); border-radius: var(--r-sm); padding: 18px 16px 14px; margin-top: 14px; }
@@ -64,38 +70,65 @@
   .warn { color: var(--warn); font-size: 13px; }
   .note { color: var(--clay-ink); font-size: 12px; margin-top: 10px; line-height: 1.5; }
   .ttak-box { border-color: #F3C4A9; background: #FFF6F0; }
-  /* 지도 위 표시 */
+  /* 지도 위 표시(2026-12-24 새 단장: 바탕은 옅게, 노선은 차체 색 + 흰 테, 버스는 가는 쪽 화살표가 든 알약) */
   /* 정류소: 방향마다 색(10-15 사용자 "정류소 색깔을 상하행 구분"). 가는 쪽 = 회차 정류소 방면, 오는 쪽 = 기점 방면 */
-  :root { --dir-go: #1C7ED6; --dir-back: #F76707; --dir-end: #191F28; }  /* 노선 선이 초록이라 정류소는 초록을 피한다(선에 묻혔다) */
-  .stop { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #fff; border: 2px solid var(--dir-go); box-sizing: border-box; }
+  :root { --dir-go: #1C7ED6; --dir-back: #F76707; --dir-end: #191F28; --go-ink: #1562B0; --back-ink: #B93F06; }
+  .stop { position: relative; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2.5px solid var(--dir-go); box-sizing: border-box; box-shadow: 0 0 0 1.5px #fff; }
   .stop.back { border-color: var(--dir-back); }
   .stop.both { border-color: var(--ink-3); }
-  .stop.end { width: 10px; height: 10px; border-width: 3px; border-color: var(--dir-end); }
+  .stop.end, .stop.start { width: 14px; height: 14px; margin: -2px 0 0 -2px; border-width: 4px; border-color: var(--dir-end); }
   .stop.via { display: none; }
+  #map[data-z="far"] .stop:not(.end, .start) { width: 5px; height: 5px; margin: 2.5px 0 0 2.5px; border: 0; box-shadow: none; }  /* 넓게 볼 때는 선 안의 흰 점만(테를 두르면 선이 끊겨 보인다). 방향 색은 확대 13부터 */
+  #map[data-z="wide"] .stop:not(.end, .start) { display: none; }
+  #map[data-z="near"] .stop:not(.end, .start) { width: 13px; height: 13px; margin: -1.5px 0 0 -1.5px; border-width: 3px; }
   /* 정류소 이름: 길 양쪽 같은 이름은 하나만, 확대 13부터 화면에서 겹치지 않는 것만(.on은 syncNames, 사용자 10-15).
-     자리는 오른쪽 → 왼쪽 → 위 → 아래 중 빈 곳(data-pos, 10-20 사용자 "5000번 정류장 표시가 일부 없어" — 오른쪽만 보고 숨겼다) */
-  .stop span { display: none; position: absolute; left: 10px; top: -6px; white-space: nowrap; font: 700 12px var(--font); color: var(--ink-2);
+     자리는 오른쪽 → 왼쪽 → 위 → 아래 중 빈 곳(data-pos, 10-20 사용자 "5000번 정류장 표시가 일부 없어" — 오른쪽만 보고 숨겼다).
+     기점·회차 정류소는 흰 이름표로 어느 확대에서나 보인다 */
+  .stop span { display: none; position: absolute; left: calc(100% + 5px); top: 50%; transform: translateY(-50%); white-space: nowrap; font: 700 12px/1.2 var(--font); color: var(--ink);
                text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff; pointer-events: none; }
   .stop span.on { display: block; }
-  .stop span[data-pos="l"] { left: auto; right: 10px; }
-  .stop span[data-pos="t"] { left: 50%; top: -21px; transform: translateX(-50%); }
-  .stop span[data-pos="b"] { left: 50%; top: 9px; transform: translateX(-50%); }
-  /* 버스: 실제 차체 색(경기도 G버스 — 직행좌석 빨강·좌석 파랑·일반 초록·마을 노랑, 10-15) + 번호 옆에 가는 방향 종점 */
-  .bus { --bc: #1F9D4C; --bt: #fff; display: inline-flex; align-items: center; gap: 4px; background: var(--bc); color: var(--bt); font: 800 12px var(--font);
-         padding: 3px 8px; border-radius: 10px; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); white-space: nowrap; transform: translate(-50%, -50%); }
-  .bus.k11, .bus.k14 { --bc: #D3262B; }
-  .bus.k12 { --bc: #1E64C8; }
-  .bus.k30 { --bc: #F5B800; --bt: #191F28; }
-  .bus.k50 { --bc: #D9480F; }
-  .bus.k40, .bus.k41, .bus.k42, .bus.k43 { --bc: #5B6670; }
-  .bus b { font-size: 13px; }
-  .bus small { font-size: 11px; font-weight: 700; opacity: .92; }
-  .bus i { font-style: normal; font-size: 10px; font-weight: 800; border-radius: 6px; padding: 0 4px; background: rgba(255,255,255,.25); }
-  .bus i.crowd { background: #fff; color: #C92A2A; }
+  .stop span[data-pos="l"] { left: auto; right: calc(100% + 5px); }
+  .stop span[data-pos="t"] { left: 50%; top: auto; bottom: calc(100% + 4px); transform: translateX(-50%); }
+  .stop span[data-pos="b"] { left: 50%; top: calc(100% + 4px); transform: translateX(-50%); }
+  .stop span.term { background: var(--dir-end); color: #fff; text-shadow: none; padding: 4px 9px; border-radius: 999px; box-shadow: 0 2px 8px rgba(25,31,40,.22); }
+  .stop span.term small { font: inherit; font-weight: 600; opacity: .72; margin-left: 5px; }
+  /* 버스: 실제 차체 색(경기도 G버스 — 직행좌석 빨강·좌석 파랑·일반 초록·마을 노랑, 10-15). 화살표 = 지금 달리는 쪽, 흰 꼬리표 = 가는 방면(정류소 색과 같은 색 글자) */
+  .k0 { --bc: #16803C; --bt: #fff; }
+  .k11, .k14 { --bc: #D3262B; --bt: #fff; }
+  .k12 { --bc: #1E64C8; --bt: #fff; }
+  .k30 { --bc: #F5B800; --bt: #191F28; }
+  .k50 { --bc: #C9400B; --bt: #fff; }
+  .k40, .k41, .k42, .k43 { --bc: #5B6670; --bt: #fff; }
+  .bus { position: relative; display: inline-flex; align-items: center; gap: 3px; height: 28px; padding: 0 10px 0 5px; box-sizing: border-box; background: var(--bc); color: var(--bt);
+         border: 2px solid #fff; border-radius: 999px; box-shadow: 0 2px 10px rgba(25,31,40,.32); white-space: nowrap; transform: translate(-50%, -50%); cursor: pointer; }
+  .bus::before { content: ""; position: absolute; inset: -9px -5px; }  /* 손가락으로 누르기 쉽게 */
+  .bus b { font: 800 13.5px/1 var(--font); letter-spacing: -.01em; }
+  .bus svg { width: 16px; height: 16px; flex: none; transform: rotate(var(--turn, 0deg)); }
+  .bus .to { display: none; position: absolute; left: calc(100% + 5px); top: 50%; transform: translateY(-50%); background: #fff; color: var(--go-ink); font: 700 12px/1 var(--font);
+             padding: 6px 8px; border-radius: 9px; box-shadow: 0 1px 6px rgba(25,31,40,.2); }
+  .bus .to.on { display: block; }
+  .bus .to.ret { color: var(--back-ink); }
+  .bus .to[data-pos="l"] { left: auto; right: calc(100% + 5px); }
+  .bus .to[data-pos="t"] { left: 50%; top: auto; bottom: calc(100% + 5px); transform: translateX(-50%); }
+  .bus .to[data-pos="b"] { left: 50%; top: calc(100% + 5px); transform: translateX(-50%); }
+  .bus .to i { font-style: normal; color: #C92A2A; margin-left: 5px; }
+  #map:is([data-z="far"], [data-z="wide"]) .bus { height: 24px; padding: 0 8px 0 4px; }
+  #map:is([data-z="far"], [data-z="wide"]) .bus b { font-size: 12px; }
+  #map:is([data-z="far"], [data-z="wide"]) .bus svg { width: 14px; height: 14px; }
+  /* 확대·전체 보기 단추 */
+  .mapctl { position: absolute; left: 12px; top: 12px; z-index: 5; display: grid; background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+  .mapctl button { width: 44px; height: 44px; border: 0; background: none; color: var(--ink-2); display: grid; place-items: center; cursor: pointer; }
+  .mapctl button + button { border-top: 1px solid var(--line); }
+  .nomap .mapctl, .nomap .locate, .nomap .tick { display: none; }
+  .nomap #map { display: grid; place-items: center; text-align: center; color: var(--ink-3); font-size: 15px; line-height: 1.6; }
+  .mapctl button:hover { background: var(--bg); }
+  .mapctl button:focus-visible { outline: 2px solid var(--moss); outline-offset: -3px; }
   .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 13px; color: var(--ink-2); }
   .legend span { display: inline-flex; align-items: center; gap: 5px; }
-  .legend .stop { display: inline-block; flex: none; }
-  .pop { background: var(--surface); border-radius: var(--r-sm); box-shadow: var(--shadow); padding: 12px 14px; max-width: 260px; font-family: var(--font); font-size: 14px; position: relative; }
+  .legend .stop { display: inline-block; flex: none; margin: 0; }
+  .legend svg { width: 15px; height: 15px; flex: none; padding: 2px; border-radius: 50%; background: var(--bc); color: var(--bt); transform: rotate(45deg); }
+  .rno { display: inline-block; background: var(--bc); color: var(--bt); border-radius: 10px; padding: 3px 11px; margin-right: 8px; font-weight: 800; }
+  .pop { background: var(--surface); border-radius: 16px; box-shadow: 0 8px 28px rgba(25,31,40,.18); padding: 12px 14px; max-width: 260px; font-family: var(--font); font-size: 14px; position: relative; }
   .pop b { display: block; font-size: 15px; margin-bottom: 2px; padding-right: 18px; }
   .pop .x { position: absolute; top: 4px; right: 6px; border: 0; background: none; font-size: 18px; color: var(--ink-3); cursor: pointer; }
   .pop span { color: var(--ink-3); font-size: 13px; }
@@ -106,6 +139,7 @@
   .stopall .x { position: absolute; top: 6px; right: 8px; border: 0; background: none; font-size: 20px; color: var(--ink-3); cursor: pointer; }
   .stopall .re { border: 0; background: none; padding: 0; font: inherit; color: var(--moss); font-weight: 700; cursor: pointer; }
   .stopall .arv { margin-top: 8px; }
+  @media (max-width: 899px) { .bp-head p, .mapbox:has(.pop) .tick { display: none; } }  /* 휴대폰은 그만큼 지도를 크게 */
   @media (min-width: 900px) {
     .body { grid-template-columns: 1fr 360px; grid-template-rows: none; gap: 18px; }
     .side { padding: 0; }
@@ -124,6 +158,11 @@
   <div class="groups" id="groups" aria-label="노선"></div>
   <div class="body">
     <div class="mapbox"><div id="map" role="region" aria-label="버스 지도"></div><div class="tick" id="tick"></div>
+      <div class="mapctl" id="mapctl">
+        <button type="button" data-z="1" aria-label="지도 확대"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button type="button" data-z="-1" aria-label="지도 축소"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button type="button" data-z="fit" aria-label="노선 전체 보기" title="노선 전체 보기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+      </div>
       <button class="locate" id="locate" type="button" aria-pressed="false">◎ 내 위치</button>
       <p class="locmsg" id="locmsg" role="status" hidden></p></div>
     <button class="grip" id="grip" type="button" aria-label="목록 크게 보기"></button>
@@ -131,7 +170,7 @@
   </div>
 </div>
 
-<script>window.navermap_authFailure = () => { document.getElementById("map").innerHTML = '<p style="padding:20px;color:#636C66">지도를 불러오지 못했어요(네이버 지도 인증 실패).</p>'; };</script>
+<script>window.navermap_authFailure = () => { const m = document.getElementById("map"); m.parentElement.classList.add("nomap"); m.innerHTML = '<p>지도를 불러오지 못했어요.<br>번호와 아래 버스 위치는 그대로 볼 수 있어요.</p>'; };</script>
 <script src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=vhdkduuv0z"></script>
 <script src="data/bus.js"></script>
 <script src="data/last.js"></script>
@@ -145,7 +184,10 @@
   const BUS_API = Arrive.POS;
   const EVERY = 25;  // 초. 중계도 25초 동안 같은 답을 준다
   const B = window.BUS, ST = B.stations;
-  const N = naver.maps, LL = (a, b) => new N.LatLng(a, b);
+  // 네이버 지도가 안 오면(차단·장애) 지도 자리에 안내만 띄우고 번호·목록은 그대로 쓴다. 빈 대역은 무엇을 불러도 자기 자신을 돌려준다
+  const hollow = new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => 0 : hollow, set: () => true, apply: () => hollow, construct: () => hollow });
+  const N = window.naver?.maps || hollow, LL = (a, b) => new N.LatLng(a, b);
+  if (N === hollow) window.navermap_authFailure();
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const routes = B.routes;
   const isTtak = r => r.no.includes("똑버스");
@@ -167,40 +209,10 @@
   let cur = routes.find(r => r.no === qs.get("route")) || routes.filter(r => group(r) === g0).sort((a, b) => score(b) - score(a))[0]
     || routes.filter(r => group(r) === "town").sort((a, b) => score(b) - score(a))[0];
 
-  const map = new N.Map("map", { center: LL(37.14, 127.18), zoom: 12, zoomControl: true,
-    zoomControlOptions: { position: N.Position.TOP_LEFT, style: N.ZoomControlStyle.SMALL }, mapDataControl: false, scaleControl: false });
-  const info = new N.InfoWindow({ content: "", borderWidth: 0, backgroundColor: "transparent", disableAnchor: true, pixelOffset: new N.Point(0, -16) });
-  N.Event.addListener(map, "click", () => info.close());
-  // 정류소 이름은 확대 13부터(회차 정류소 먼저, 그다음 순번 순으로 자리를 잡는다) — 가게와 달리 정류소는 띄엄띄엄 있어서 멀리서도 보이게(사용자 10-15).
-  // 자리: 오른쪽·왼쪽·위·아래 중 다른 이름표·정류소 점과 안 겹치는 곳 → 없으면 이름표끼리만 안 겹치는 곳 → 그래도 없으면 숨김.
-  // 확대 FULL_ZOOM부터는 겹쳐도 다 보인다(10-20: 서울 도심에서 세종문화회관·숭례문·명동이 끝까지 안 보였다)
-  const NAME_ZOOM = 13, FULL_ZOOM = 16, mapEl = document.getElementById("map");
-  const ruler = document.createElement("canvas").getContext("2d");
-  let labels = [], dots = [];  // labels { k, nm, ll, w, end }, dots 보이는 정류소 점 LatLng — drawRoute가 채운다
-  const hit = (b, c) => b[0] < c[2] && c[0] < b[2] && b[1] < c[3] && c[1] < b[3];
-  const POS = { r: (x, y, w) => [x - 6, y - 10, x + 14 + w, y + 12], l: (x, y, w) => [x - 14 - w, y - 10, x + 6, y + 12],
-                t: (x, y, w) => [x - w / 2 - 4, y - 24, x + w / 2 + 4, y + 6], b: (x, y, w) => [x - w / 2 - 4, y - 6, x + w / 2 + 4, y + 26] };
-  const syncNames = () => {
-    const spans = new Map([...mapEl.querySelectorAll(".stop span[data-k]")].map(el => [+el.dataset.k, el]));
-    const show = new Map();  // k → 자리
-    if (map.getZoom() >= NAME_ZOOM) {
-      const pr = map.getProjection(), boxes = [], all = map.getZoom() >= FULL_ZOOM;
-      const dotBox = dots.map(ll => { const p = pr.fromCoordToOffset(ll); return [p.x - 5, p.y - 5, p.x + 5, p.y + 5]; });
-      for (const o of labels) {
-        const p = pr.fromCoordToOffset(o.ll);
-        const others = dotBox.filter(d => Math.abs(d[0] + 5 - p.x) > 1 || Math.abs(d[1] + 5 - p.y) > 1);  // 자기 점은 빼고
-        const free = Object.keys(POS).map(k => [k, POS[k](p.x, p.y, o.w)]).filter(([, b]) => !boxes.some(c => hit(b, c)));
-        const pick = free.find(([, b]) => !others.some(c => hit(b, c))) || free[0] || (all ? ["r", POS.r(p.x, p.y, o.w)] : null);
-        if (!pick) continue;
-        boxes.push(pick[1]); show.set(o.k, pick[0]);
-      }
-    }
-    spans.forEach((el, k) => { el.classList.toggle("on", show.has(k)); el.dataset.pos = show.get(k) || "r"; });
-  };
-  N.Event.addListener(map, "idle", syncNames);
-  N.Event.addListener(map, "zoom_changed", () => { if (map.getZoom() < NAME_ZOOM) syncNames(); });
-
-  let lines = [], stopMarks = [], busMarks = new Map(), timer = null, left = 0, last = null, openBusId = null;
+  // 차체 색 묶음(.k11 …). 표에 없는 종류(일반 13 등)는 초록 k0. 선은 노랑만 조금 진하게(옅은 바탕에서 보이게)
+  const kOf = r => [11, 12, 14, 30, 40, 41, 42, 43, 50].includes(+r.type_cd) ? "k" + r.type_cd : "k0";
+  const LINE = { k0: "#16803C", k11: "#D3262B", k14: "#D3262B", k12: "#1E64C8", k30: "#E3A008", k50: "#C9400B" };
+  const ARROW = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2 19 20l-7-3.6L5 20z"/></svg>';  // 위(북쪽)를 보는 화살표
 
   function renderChips() {
     const ttak = routes.filter(isTtak), box = document.getElementById("groups");
@@ -210,7 +222,7 @@
         const rs = routes.filter(r => group(r) === g);
         if (!rs.length) return "";
         return `<div class="row"><small>${name}</small>${(g === "town" ? ttak : []).concat(rs).map(r =>
-          `<button class="chip" data-id="${r.id}" aria-pressed="${r === cur}" title="${esc(r.from)} → ${esc(r.to)}">${esc(r.no.replace("용인", ""))}</button>`).join("")}</div>`;
+          `<button class="chip ${kOf(r)}" data-id="${r.id}" aria-pressed="${r === cur}" title="${esc(r.from)} → ${esc(r.to)}">${esc(r.no.replace("용인", ""))}</button>`).join("")}</div>`;
       }).join("");
     box.querySelectorAll(".row").forEach((el, i) => {
       el.scrollLeft = was[i] || 0;
@@ -220,6 +232,86 @@
         el.scrollLeft = on.offsetLeft - el.clientWidth / 2 + on.offsetWidth / 2;
     });
   }
+  renderChips();  // 지도보다 먼저: 번호 줄이 나중에 끼어들면 지도 칸이 줄면서 이미 그린 노선이 길에서 60px 밀렸다(2026-12-24)
+
+  // 바탕 지도: 도로·지명만 남기고(overlayType, 네이버가 주는 선택지) 그 위에 흰 막을 얇게 깔아 노선이 도드라지게 한다. 가까이 볼수록 막을 걷는다
+  const map = new N.Map("map", { center: LL(37.14, 127.18), zoom: 12, zoomControl: false, mapDataControl: false, scaleControl: false,
+    mapTypes: new N.MapTypeRegistry({ normal: N.NaverStyleMapTypeOptions.getNormalMap({ overlayType: "bg.ol.lko" }) }) });
+  const veil = new N.Rectangle({ map, bounds: new N.LatLngBounds(LL(33, 124), LL(39, 132)), strokeWeight: 0, strokeOpacity: 0, fillColor: "#FFFFFF", fillOpacity: .4, clickable: false, zIndex: -1 });
+  const info = new N.InfoWindow({ content: "", borderWidth: 0, backgroundColor: "transparent", disableAnchor: true, pixelOffset: new N.Point(0, -16) });
+  N.Event.addListener(map, "click", () => info.close());
+  // 정류소 이름은 확대 13부터(회차 정류소 먼저, 그다음 순번 순으로 자리를 잡는다) — 가게와 달리 정류소는 띄엄띄엄 있어서 멀리서도 보이게(사용자 10-15).
+  // 자리: 오른쪽·왼쪽·위·아래 중 다른 이름표·정류소 점과 안 겹치는 곳 → 없으면 이름표끼리만 안 겹치는 곳 → 그래도 없으면 숨김.
+  // 확대 FULL_ZOOM부터는 겹쳐도 다 보인다(10-20: 서울 도심에서 세종문화회관·숭례문·명동이 끝까지 안 보였다)
+  const NAME_ZOOM = 13, FULL_ZOOM = 16, mapEl = document.getElementById("map");
+  const ruler = document.createElement("canvas").getContext("2d"), bodyFont = getComputedStyle(document.body).fontFamily;
+  let labels = [], dots = [];  // labels { k, nm, ll, w, term }, dots 보이는 정류소 점 LatLng — drawRoute가 채운다
+  const zoomLook = () => {
+    const z = map.getZoom(), k = z >= 15 ? "near" : z >= 13 ? "mid" : z >= 12 ? "far" : "wide";
+    if (mapEl.dataset.z === k) return;
+    mapEl.dataset.z = k; veil.setOptions("fillOpacity", { wide: .4, far: .4, mid: .3, near: .12 }[k]);
+  };
+  const hit = (b, c) => b[0] < c[2] && c[0] < b[2] && b[1] < c[3] && c[1] < b[3];
+  const POS = { r: (x, y, w) => [x - 6, y - 10, x + 14 + w, y + 12], l: (x, y, w) => [x - 14 - w, y - 10, x + 6, y + 12],
+                t: (x, y, w) => [x - w / 2 - 4, y - 24, x + w / 2 + 4, y + 6], b: (x, y, w) => [x - w / 2 - 4, y - 6, x + w / 2 + 4, y + 26] };
+  // 자리 잡는 순서: 버스 알약(늘 보임) → 기점·회차 이름(늘 보임) → 버스가 가는 방면 → 정류소 이름(확대 13부터)
+  const syncNames = () => {
+    zoomLook();
+    const spans = new Map([...mapEl.querySelectorAll(".stop span[data-k]")].map(el => [+el.dataset.k, el]));
+    const tags = new Map([...mapEl.querySelectorAll(".bus .to")].map(el => [el.dataset.v, el]));
+    const show = new Map(), showTag = new Map();  // k → 자리
+    const pr = map.getProjection(), boxes = [], z = map.getZoom(), all = z >= FULL_ZOOM, far = z < NAME_ZOOM;
+    const px = ll => pr.fromCoordToOffset(ll);
+    const dotBox = dots.map(ll => { const p = px(ll); return [p.x - 5, p.y - 5, p.x + 5, p.y + 5]; });
+    const over = b => boxes.reduce((n, c) => n + Math.max(0, Math.min(b[2], c[2]) - Math.max(b[0], c[0])) * Math.max(0, Math.min(b[3], c[3]) - Math.max(b[1], c[1])), 0);
+    const cost = b => over(b) + (inside(b) ? 0 : 1500);
+    const box0 = mapEl.getBoundingClientRect(), mid = px(map.getCenter()), ox = mid.x - box0.width / 2, oy = mid.y - box0.height / 2;  // 화면 자리 → 지도 자리
+    const ctl = ["mapctl", "tick", "locate"].map(id => document.getElementById(id).getBoundingClientRect()).map(r => [r.left - box0.left + ox, r.top - box0.top + oy, r.right - box0.left + ox, r.bottom - box0.top + oy]);
+    const inside = b => b[0] >= ox && b[2] <= ox + box0.width && b[1] >= oy && b[3] <= oy + box0.height && !ctl.some(c => hit(b, c));
+    const place = (cands, others, force) => {
+      const open = cands.filter(([, b]) => !boxes.some(c => hit(b, c))), seen = open.filter(([, b]) => inside(b));
+      const free = seen;
+      const pick = free.find(([, b]) => !others.some(c => hit(b, c))) || free[0] || (force ? cands.reduce((a, c) => cost(c[1]) < cost(a[1]) ? c : a) : null);
+      if (pick) boxes.push(pick[1]);
+      return pick && pick[0];
+    };
+    const bus = [...busMarks].map(([v, o]) => { const p = px(LL(o.at.p[0], o.at.p[1])), w = (o.w + (far ? 26 : 33)) / 2; return { v, o, x: p.x, y: p.y, w }; });
+    bus.forEach(b => boxes.push([b.x - b.w, b.y - 14, b.x + b.w, b.y + 14]));
+    const name = o => {
+      const p = px(o.ll);
+      const at = place(Object.keys(POS).map(k => [k, POS[k](p.x, p.y, o.w)]), dotBox.filter(d => Math.abs(d[0] + 5 - p.x) > 1 || Math.abs(d[1] + 5 - p.y) > 1), all || o.term);
+      if (at) show.set(o.k, at);
+    };
+    labels.filter(o => o.term).forEach(name);
+    bus.forEach(({ v, o, x, y, w }) => {
+      const t = o.tw + 16, at = place([["r", [x + w + 5, y - 12, x + w + 5 + t, y + 12]], ["l", [x - w - 5 - t, y - 12, x - w - 5, y + 12]],
+        ["t", [x - t / 2, y - 43, x + t / 2, y - 18]], ["b", [x - t / 2, y + 18, x + t / 2, y + 43]]], [], false);
+      if (at) showTag.set(v, at);
+    });
+    if (!far) labels.filter(o => !o.term).forEach(name);
+    spans.forEach((el, k) => { el.classList.toggle("on", show.has(k)); el.dataset.pos = show.get(k) || "r"; });
+    tags.forEach((el, v) => { el.classList.toggle("on", showTag.has(v)); el.dataset.pos = showTag.get(v) || "r"; });
+  };
+  N.Event.addListener(map, "idle", syncNames);
+  N.Event.addListener(map, "zoom_changed", () => { zoomLook(); if (map.getZoom() < NAME_ZOOM) syncNames(); });
+  // 노선 전체가 보이게 맞추기. 처음엔 지도 칸 높이가 몇 번 바뀐다(번호 줄·손잡이) → 사람이 지도를 만지기 전까지는 칸이 바뀔 때마다 다시 맞춘다
+  // (2026-12-24: 휴대폰에서 노선 위아래가 잘린 채 열렸다)
+  let fitted = false;
+  function fitRoute() {
+    const pts = cur.line.flat(); if (!pts.length) return;
+    const b = new N.LatLngBounds(LL(pts[0][0], pts[0][1]), LL(pts[0][0], pts[0][1]));
+    pts.forEach(p => b.extend(LL(p[0], p[1])));
+    map.fitBounds(b, { top: 40, right: 28, bottom: 40, left: 28 }); fitted = true;
+  }
+  const free = () => { fitted = false; };
+  ["pointerdown", "touchstart", "wheel"].forEach(t => mapEl.addEventListener(t, free, { capture: true, passive: true }));
+  document.getElementById("mapctl").addEventListener("click", e => {
+    const z = e.target.closest("[data-z]")?.dataset.z; if (!z) return;
+    if (z === "fit") { info.close(); fitRoute(); } else { free(); map.setZoom(map.getZoom() + +z, true); }
+  });
+
+  let lines = [], stopMarks = [], busMarks = new Map(), timer = null, left = 0, last = null, openBusId = null;
+
   // PC 마우스로 번호 줄 넘기기(10-20 사용자 "마우스로 스크롤이 안돼"): 휠을 굴리면 옆으로, 꾹 눌러 끌어도 옆으로.
   // 휴대폰은 손가락으로 미는 원래 방식 그대로. 줄 끝에 닿으면 휠을 놓아준다
   const groupsEl = document.getElementById("groups");
@@ -258,8 +350,10 @@
     info.close(); openBusId = null; stopOpen = null; last = null;
     lines.forEach(l => l.setMap(null)); stopMarks.forEach(m => m.setMap(null)); busMarks.forEach(o => o.m.setMap(null));
     lines = []; stopMarks = []; busMarks = new Map();
-    const color = isTtak(cur) ? "#D9480F" : "#0E8A5A";
-    lines = cur.line.map(seg => new N.Polyline({ map, path: seg.map(p => LL(p[0], p[1])), strokeColor: color, strokeWeight: 5, strokeOpacity: .75 }));
+    const color = LINE[kOf(cur)] || "#5B6670";
+    const stroke = (weight, strokeColor, zIndex) => cur.line.map(seg => new N.Polyline({ map, path: seg.map(p => LL(p[0], p[1])), strokeColor, strokeWeight: weight, strokeOpacity: 1,
+      strokeLineCap: "round", strokeLineJoin: "round", zIndex, clickable: false }));
+    lines = [...stroke(11, "#FFFFFF", 1), ...stroke(6, color, 2)];  // 흰 테 위에 노선 색
     buildTrack();
     // 정류소마다 방향: 한 정류소를 갈 때·올 때 다 서면 both
     const dirs = new Map();
@@ -267,32 +361,26 @@
     // 이름표는 같은 이름이 300m 안에 이미 붙었으면 생략한다(길 건너 맞은편 정류소)
     const named = [];
     const seen = new Set();
-    labels = []; dots = []; ruler.font = "700 12px " + getComputedStyle(document.body).fontFamily;
+    labels = []; dots = []; ruler.font = "700 12px " + bodyFont;
     cur.stops.forEach((sid, i) => {
       const s = ST[sid]; if (!s || seen.has(sid)) return; seen.add(sid);
-      const ds = dirs.get(sid), dir = ds.has("end") ? "end" : ds.size > 1 ? "both" : [...ds][0];
-      const nm = s[2].replace(/\((중|경유)\)$/, "");
+      const ds = dirs.get(sid), dir = ds.has("end") || (oneWay(cur) && i === cur.stops.length - 1) ? "end" : i === 0 ? "start" : ds.size > 1 ? "both" : [...ds][0];
+      let nm = s[2].replace(/\((중|경유)\)$/, "");
       const dup = named.some(o => o.nm === nm && Math.hypot((o.s[0] - s[0]) * KY, (o.s[1] - s[1]) * KX) < 300);
       const via = s[2].includes("(경유)"), k = labels.length;
+      const term = !via && (dir === "end" ? (oneWay(cur) ? "종점" : "회차") : dir === "start" ? "기점" : "");
       if (!dup) named.push({ nm, s });
+      if (term) nm = nm.replace(/\(.*?\)/g, "");
       if (!via) dots.push(LL(s[0], s[1]));
-      if (!dup && !via) labels.push({ k, nm, ll: LL(s[0], s[1]), w: ruler.measureText(nm).width, end: dir === "end" });
-      const m = new N.Marker({ map, position: LL(s[0], s[1]), zIndex: dir === "end" ? 60 : 50, title: s[2],
-        icon: { content: `<div class="stop ${dir}${via ? " via" : ""}">${dup || via ? "" : `<span data-k="${k}">${esc(nm)}</span>`}</div>`, anchor: new N.Point(4, 4) } });
+      if (!dup && !via) labels.push({ k, nm, ll: LL(s[0], s[1]), w: ruler.measureText(nm + (term ? " " + term : "")).width + (term ? 20 : 0), term });
+      const m = new N.Marker({ map, position: LL(s[0], s[1]), zIndex: term ? 60 : 50, title: s[2],
+        icon: { content: `<div class="stop ${dir}${via ? " via" : ""}">${dup || via ? "" : `<span data-k="${k}"${term ? ' class="term"' : ""}>${esc(nm)}${term ? `<small>${term}</small>` : ""}</span>`}</div>`, anchor: new N.Point(5, 5) } });
       const way = dir === "end" ? "회차 정류소(종점)" : dir === "both" ? "양쪽 방향" : `${short(dest(i + 1))} 방면`;
       N.Event.addListener(m, "click", () => openStop(sid, m, way));
       stopMarks.push(m);
     });
-    labels.sort((a, b) => b.end - a.end);  // 회차 정류소 이름이 먼저 자리 잡는다(나머지는 순번 순 그대로)
+    if (fit) fitRoute();
     syncNames();
-    if (fit) {
-      const pts = cur.line.flat();
-      if (pts.length) {
-        const b = new N.LatLngBounds(LL(pts[0][0], pts[0][1]), LL(pts[0][0], pts[0][1]));
-        pts.forEach(p => b.extend(LL(p[0], p[1])));
-        map.fitBounds(b, { top: 30, right: 30, bottom: 30, left: 30 });
-      }
-    }
     renderSide();
   }
   const popHtml = inner => `<div class="pop"><button class="x" type="button" aria-label="닫기">×</button>${inner}</div>`;
@@ -380,6 +468,11 @@
     if (A) return { p: pointAt(A.k, A.d), k: A.k, d: A.d };
     return { p: [here[0], here[1]] };  // 선 위 자리를 못 찾은 정류소: 정류소 좌표 그대로
   }
+  function heading(s) {
+    if (s.k == null) return null;
+    const end = track[s.k].at(-1), d = Math.min(s.d, end - 40), a = pointAt(s.k, Math.max(0, d)), b = pointAt(s.k, Math.max(0, d) + 40);
+    return Math.round(Math.atan2((b[1] - a[1]) * KX, (b[0] - a[0]) * KY) * 180 / Math.PI);
+  }
   const STATE = { 1: "도착", 2: "출발", 0: "지나 다음 정류소로" };
   const CROWD = { 1: "여유", 2: "보통", 3: "혼잡", 4: "매우 혼잡" };
   function busText(b) {
@@ -407,22 +500,26 @@
       const s = spot(b); if (!s) continue;
       const p = s.p;
       keep.add(b.v);
-      const html = `<div class="bus k${cur.type_cd}"><b>${esc(cur.no.replace("용인", ""))}</b><small>→ ${esc(short(dest(b.seq)))}</small>`
-        + `${b.crowd >= 3 ? `<i class="crowd">${CROWD[b.crowd]}</i>` : ""}${b.low === 1 ? "<i>저상</i>" : ""}</div>`;
+      const turn = heading(s), way = dirOf(b.seq) === "back" || (dirOf(b.seq) === "end" && !oneWay(cur)) ? " ret" : "", no = cur.no.replace("용인", ""), to = short(dest(b.seq)) + " 방면", crowd = b.crowd >= 3 ? CROWD[b.crowd] : "";
+      const html = `<div class="bus ${kOf(cur)}"${turn == null ? "" : ` style="--turn:${turn}deg"`}>${turn == null ? "" : ARROW}<b>${esc(no)}</b>`
+        + `<span class="to${way}" data-v="${esc(b.v)}">${esc(to)}${crowd ? `<i>${crowd}</i>` : ""}</span></div>`;
+      ruler.font = "800 13.5px " + bodyFont; const w = ruler.measureText(no).width;
+      ruler.font = "700 12px " + bodyFont; const tw = ruler.measureText(to + crowd).width + (crowd ? 5 : 0);
       let o = busMarks.get(b.v);
       if (!o) {
         const m = new N.Marker({ map, position: LL(p[0], p[1]), zIndex: 200, icon: { content: html, anchor: new N.Point(0, 0) } });
-        o = { m, b, at: s }; busMarks.set(b.v, o);
+        o = { m, b, at: s, w, tw }; busMarks.set(b.v, o);
         N.Event.addListener(m, "click", () => openBus(o));
       } else {
         o.m.setIcon({ content: html, anchor: new N.Point(0, 0) });
         const now = o.m.getPosition();
         if (Math.abs(now.lat() - p[0]) > 1e-6 || Math.abs(now.lng() - p[1]) > 1e-6) animate(o, s);
-        o.b = b;
+        o.b = b; o.w = w; o.tw = tw; o.at = s;
       }
       if (openBusId === b.v) openBus(o);
     }
     for (const [v, o] of busMarks) if (!keep.has(v)) { o.m.setMap(null); busMarks.delete(v); }
+    syncNames();
   }
   function openBus(o) {
     const t = busText(o.b);
@@ -435,19 +532,19 @@
     const inTown = bs.filter(b => ST[r.stops[b.seq - 1]]).sort((a, b) => a.seq - b.seq);
     const out = bs.length - inTown.length;
     const time = (a, b) => a && b ? `${a} ~ ${b}` : "정보 없음";
-    let html = stopCard() + `<div class="card${isTtak(r) ? " ttak-box" : ""}"><h2>${esc(r.no)}${r.no.includes("번") ? "" : "번"}</h2>
-      <div class="meta">${esc(r.type)} · ${esc(r.from)} ↔ ${esc(r.to)}</div>
+    let html = stopCard() + `<div class="card${isTtak(r) ? " ttak-box" : ""}"><h2><span class="rno ${kOf(r)}">${esc(r.no.replace("용인", ""))}</span>${esc(r.from)} ↔ ${esc(r.to)}</h2>
+      <div class="meta">${esc(r.type)}</div>
       <div class="legend" aria-label="정류소 색"><span><i class="stop go"></i>${esc(short(dest(1)))} 방면</span>${oneWay(r) ? "" :
-        `<span><i class="stop back"></i>${esc(short(r.from))} 방면</span><span><i class="stop end"></i>회차</span>`}</div>
+        `<span><i class="stop back"></i>${esc(short(r.from))} 방면</span><span><i class="stop end"></i>회차</span>`}${isTtak(r) ? "" : `<span class="${kOf(r)}">${ARROW}버스가 가는 쪽</span>`}</div>
       <dl><dt>첫차·막차</dt><dd>${esc(time(r.first, r.last))}${r.first_back ? ` (반대쪽 ${esc(time(r.first_back, r.last_back))})` : ""}</dd>
       <dt>배차</dt><dd>${r.gap ? `출퇴근 약 ${r.gap}분${r.gap_off ? ` · 평소 약 ${r.gap_off}분` : ""}` : "정보 없음"}</dd>
       <dt>버스 회사</dt><dd>${esc(r.company)}${r.company_tel ? ` · <a class="tel" href="tel:${esc(r.company_tel)}">${esc(r.company_tel)}</a>` : ""}</dd></dl>
-      ${isTtak(r) ? `<p class="note" style="color:#9A3412">똑버스는 정해진 시간표 없이 <b>부르면 오는 버스</b>예요. 경기도 '똑타' 앱에서 부르고 결제해요(1,450원, 환승 할인).</p>` : ""}</div>`;
+      ${isTtak(r) ? `<p class="note" style="color:#9A3412">똑버스는 정해진 시간표 없이 <b>부르면 오는 버스</b>예요. 경기도 '똑타' 앱이나 전화 <a class="tel" href="tel:1688-0181">1688-0181</a>로 불러요(어른 1,650원, 환승 할인).</p>` : ""}</div>`;
     if (last && last.error) html += `<p class="warn">${esc(last.error)}</p>`;
     else if (last) {
       html += `<p class="meta" style="margin:6px 2px">지금 운행 중 ${inTown.length}대${out ? ` · 더 먼 곳 ${out}대` : ""}${last.stale ? ' · <span class="warn">조금 전 정보</span>' : ""}</p>`;
       html += `<ul class="buses">${inTown.map(b => { const t = busText(b);
-        return `<li data-v="${esc(b.v)}"><b>${esc(t.where)}</b><span>${esc(short(dest(b.seq)))} 방면${t.extra ? " · " + esc(t.extra) : ""}</span></li>`; }).join("")}
+        return `<li data-v="${esc(b.v)}"${dirOf(b.seq) === "go" ? "" : ' class="ret"'}><b>${esc(t.where)}</b><span>${esc(short(dest(b.seq)))} 방면${t.extra ? " · " + esc(t.extra) : ""}</span></li>`; }).join("")}
         ${!bs.length && isTtak(r) ? `<li class="out">똑버스는 실시간 위치가 공개 데이터에 나오지 않아요(10-14 확인: 노선은 있으나 위치 0대). 똑타 앱에서 부르면 앱에 위치가 나와요.</li>`
           : !inTown.length ? `<li class="out">지금 지도 안을 달리는 ${esc(r.no)}번이 없어요.${out ? " 더 먼 곳에서 오는 중이에요." : ""}</li>` : ""}</ul>`;
     } else html += `<p class="meta">버스 위치를 불러오는 중…</p>`;
@@ -461,7 +558,7 @@
     const li = e.target.closest("[data-v]"); if (!li) return;
     const o = busMarks.get(li.dataset.v); if (!o) return;
     if (sheet.mode() === "list") sheet.snap("half");
-    map.setCenter(o.m.getPosition()); if (map.getZoom() < 14) map.setZoom(14); openBus(o);
+    free(); map.setCenter(o.m.getPosition()); if (map.getZoom() < 14) map.setZoom(14); openBus(o);
   });
 
   async function refresh() {
@@ -481,23 +578,30 @@
     left = EVERY; tickLoop();
   }
   function tickLoop() {
-    document.getElementById("tick").innerHTML = `<b>${left}</b>초 뒤 새로`;
+    const tick = document.getElementById("tick");
+    tick.innerHTML = `<span><b>${left}</b>초 뒤 새로</span>`; tick.style.setProperty("--p", left / EVERY * 100 + "%");
     if (left-- <= 0) { if (!document.hidden) refresh(); else timer = setTimeout(tickLoop, 1000); return; }
     timer = setTimeout(tickLoop, 1000);
   }
   document.addEventListener("visibilitychange", () => { if (!document.hidden && left <= 0) refresh(); });  // 화면을 끄면 묻지 않는다(한도 아끼기)
 
-  renderChips();
   const sheet = addSheet(document.querySelector(".body"), document.getElementById("grip"));
   // 집에 오는 막차 그림(12-23): 위 단추나 첫 화면 '버스 현황' 문(bus.html#last)에서 바로 간다. 휴대폰은 목록 칸을 크게
   const goLast = () => { sheet.snap("list"); requestAnimationFrame(() => { const s = document.getElementById("side"); s.scrollTop += document.getElementById("last").getBoundingClientRect().top - s.getBoundingClientRect().top - 8; }); };
   document.getElementById("golast").addEventListener("click", goLast);
   // 노선 버튼 줄이 그려지면 지도 칸 높이가 바뀐다 — 네이버 지도는 처음 크기를 기억해서 중심이 34px 아래로 어긋났다(10-15)
-  new ResizeObserver(() => map.autoResize()).observe(document.getElementById("map"));
+  // 칸이 바뀐 뒤 선·정류소·버스를 다시 얹는다: 네이버 지도는 크기가 바뀌어도 이미 그린 것을 옮겨 주지 않는다(확대해야 제자리로 온다)
+  let settle = 0;
+  new ResizeObserver(() => {
+    map.autoResize(); if (fitted) fitRoute();
+    clearTimeout(settle);
+    settle = setTimeout(() => { [...lines, ...stopMarks, ...[...busMarks.values()].map(o => o.m)].forEach(o => { o.setMap(null); o.setMap(map); }); syncNames(); }, 120);
+  }).observe(mapEl);
   drawRoute(true);
   refresh().then(() => { if (location.hash === "#last") goLast(); });
   const locMsg = document.getElementById("locmsg");
-  addLocate(map, document.getElementById("locate"), { onMsg: m => { locMsg.textContent = m; locMsg.hidden = !m; } });
+  document.getElementById("locate").addEventListener("click", free);
+  if (N !== hollow) addLocate(map, document.getElementById("locate"), { onMsg: m => { locMsg.textContent = m; locMsg.hidden = !m; } });
 })();
 </script>
 </body>

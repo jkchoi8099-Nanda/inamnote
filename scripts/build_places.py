@@ -549,6 +549,12 @@ def main():
         places.append({"id": f"manual-{i}", "tel": "", "since": "", "type": p.get("kind", ""), **p})
     sources["직접 확인"] = len(manual)
 
+    # 공공데이터에 옛 번호로 남은 곳(시청 보건소 안내와 다름, 2026-12-24 확인:
+    # www.yongin.go.kr/home/health/pbhlthIntrcn/htLocation/htLocationCi/htLocationCi02.jsp)
+    tel_fix = {"031-324-5683": "031-6193-0100", "031-324-5636": "031-6193-0097"}  # 이동보건지소, 남사보건지소
+    for p in places:
+        p["tel"] = tel_fix.get(p.get("tel"), p.get("tel"))
+
     places, ldups = drop_license_dups(places)
     print(f"같은 가게라 합친 인허가 줄: {len(ldups)}")
     places, dups = drop_store_dups(places)

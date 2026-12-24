@@ -192,7 +192,7 @@
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>목록</button></div></div>
   <article class="rd-in" id="rd-in"></article>
 </section>
-<script src="data/tips.js?v=170f7b07"></script>
+<script src="data/tips.js?v=cce432a4"></script>
 <script src="data/benefits.js"></script>
 <script src="data/programs.js"></script>
 <script>
@@ -201,12 +201,14 @@
 (() => {
   const P = window.PROGRAMS, box = document.getElementById("biz");
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  // 바깥 자료의 주소는 http(s)만 링크로 만든다(javascript: 같은 것 막기). 'www.klac.or.kr'처럼 앞이 빠진 것은 붙여 준다(2026-12-24)
+  const web = u => { u = String(u ?? "").trim(); if (/^[\w-]+(\.[\w-]+)+(\/|$)/.test(u)) u = "http://" + u; return /^https?:\/\//i.test(u) ? esc(u) : "#"; };
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   const days = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
   const md = s => s.slice(5).replace("-", ".").replace(/^0/, "").replace(/\.0/, ".");
   if (!P) { box.innerHTML = '<li class="empty">지원사업 목록을 불러오지 못했어요. 아래 기업마당에서 찾아 주세요.</li>'; return; }
   const state = x => {
-    if (!x.end) return ["", "상시 접수"];
+    if (!x.end) return ["", "마감일 없음 · 먼저 확인"];
     if (x.kind === "지원사업" && x.start && x.start > today) return ["", `${md(x.start)}부터 접수`];
     const left = days(today, x.end);
     return left <= 7 ? ["soon", left ? `신청 마감 ${md(x.end)} · ${left}일 남음` : "오늘 신청 마감"] : ["open", `신청 ${md(x.end)}까지`];
@@ -215,7 +217,7 @@
   box.innerHTML = rows.map(x => {
     const s = state(x);
     const on = x.kind !== "지원사업" && x.start && x.start >= today && x.start !== x.end ? `<span class="badge kind">${md(x.start)} 진행</span>` : "";
-    return `<li class="it"><a href="${esc(x.url)}" target="_blank" rel="noopener">
+    return `<li class="it"><a href="${web(x.url)}" target="_blank" rel="noopener">
       <span class="top"><span class="badge ${s[0]}">${esc(s[1])}</span><span class="badge kind">${esc(x.kind)}</span>${on}</span>
       <b>${esc(x.name)}</b>
       ${x.sum ? `<span class="sum">${esc(x.sum)}</span>` : ""}
@@ -229,6 +231,8 @@
 (() => {
   const D = window.BENEFITS, T = window.TIPS || [];
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  // 바깥 자료의 주소는 http(s)만 링크로 만든다(javascript: 같은 것 막기). 'www.klac.or.kr'처럼 앞이 빠진 것은 붙여 준다(2026-12-24)
+  const web = u => { u = String(u ?? "").trim(); if (/^[\w-]+(\.[\w-]+)+(\/|$)/.test(u)) u = "http://" + u; return /^https?:\/\//i.test(u) ? esc(u) : "#"; };
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);  // 한국 날짜
   const days = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
   const md = s => s.slice(5).replace("-", ".").replace(/^0/, "").replace(/\.0/, ".");
@@ -305,7 +309,7 @@
   const WHO = [["all", "모두"], ...D.who];
   const state = (x) => {
     if (!x.end) return null;
-    if (x.end < today) return ["done", "올해 접수 끝"];
+    if (x.end < today) return ["done", `${x.end.slice(0, 4)}년 접수 끝`];
     if (x.start > today) return ["", `${md(x.start)}부터 접수`];
     const left = days(today, x.end);
     return [left <= 14 ? "soon" : "open", left <= 14 ? `마감 ${md(x.end)} · ${left}일 남음` : `접수 중 · ${md(x.end)}까지`];
@@ -344,7 +348,7 @@
     document.getElementById("count").textContent = `${rows.length}건` + (area === "nation" ? " · 전국 사업 중 정부24에서 많이 찾는 것만 추렸어요" : "");
     document.getElementById("list").innerHTML = rows.slice(0, shown).map(x => {
       const s = state(x);
-      return `<li class="it"><a href="${esc(x.url)}" data-id="${esc(x.id)}" target="_blank" rel="noopener">
+      return `<li class="it"><a href="${web(x.url)}" data-id="${esc(x.id)}" target="_blank" rel="noopener">
         <span class="top">${s ?`<span class="badge ${s[0]}">${esc(s[1])}</span>` : x.when ? `<span class="badge">${esc(x.when.length > 22 ? "신청: 원문 확인" : x.when)}</span>` : ""}${x.kind ? `<span class="badge kind">${esc(x.kind)}</span>` : ""}</span>
         <b>${esc(x.name)}</b>
         ${x.sum ? `<span class="sum">${esc(x.sum)}</span>` : ""}
@@ -388,8 +392,8 @@
         .map(([t, v]) => `<section class="rd-sec"><h3>${t}</h3><p>${esc(v)}</p></section>`).join("");
       h += `<p class="rd-empty">${b === false ? "자세한 내용을 받지 못했어요. 잠시 뒤 다시 열거나 정부24 원문에서 봐 주세요." : "이 혜택은 요약만 있어요. 자세한 건 정부24 원문에서 봐 주세요."}</p>`;
     }
-    if (b && b.apply) h += `<a class="rd-go" href="${esc(b.apply)}" target="_blank" rel="noopener">온라인으로 신청하러 가기</a>`;
-    h += `<a class="rd-go" href="${esc(x.url)}" target="_blank" rel="noopener">정부24 원문에서 보기</a>`;
+    if (b && b.apply) h += `<a class="rd-go" href="${web(b.apply)}" target="_blank" rel="noopener">온라인으로 신청하러 가기</a>`;
+    h += `<a class="rd-go" href="${web(x.url)}" target="_blank" rel="noopener">정부24 원문에서 보기</a>`;
     h += `<p class="rd-src">${b && b.law ? `근거: ${esc(b.law)}<br>` : ""}출처: 행정안전부 「대한민국 공공서비스(혜택) 정보」(정부24 원본)${b && b.mod ? ` · 원문 고친 날 ${esc(b.mod)}` : ""} · ${esc(D.updated_at.slice(0, 10))} 받음.
       이남노트는 내용을 고치지 않고 옮겼어요. 금액·자격·기한은 신청 전에 원문이나 문의처에서 확인하세요.</p>`;
     rdIn.innerHTML = h;

@@ -27,6 +27,9 @@ STALE_DAYS = 3  # 레이더 결과가 이보다 오래되면 레이더가 멈춘
 PRIVATE = re.compile(r"\(주\)|㈜|주식회사|행정사|사무소|컨설팅")
 ELSEWHERE = re.compile(r"서울|부산|대구|인천|광주광역|대전|울산|세종|강원|충북|충남|충청|전북|전남|전라|경북|경남|경상|제주")
 
+# 제목이 경기도 다른 시·군 사업이면 뺀다(2026-12-24: 광명시 투자유치 보조금이 '용인' 칸에 섞였다)
+OTHER_CITY = re.compile(r"(수원|성남|고양|화성|부천|남양주|안산|평택|안양|시흥|파주|김포|의정부|광주|하남|광명|군포|양주|오산|이천|안성|구리|의왕|포천|여주|동두천|과천)시|(양평|가평|연천)군")
+
 
 def short(s: str, n: int) -> str:
     s = re.split(r"[☞※■▶◎●○□-]\s", s or "")[0]  # 첫 문장(취지)만. 뒤의 ☞ 대상·- 내용 줄은 원문에서 본다
@@ -47,6 +50,8 @@ def main() -> int:
     for x in d["items"]:
         org, area = x.get("org") or "", x.get("area") or ""
         if "yongin" not in x["tags"] or PRIVATE.search(org) or ELSEWHERE.search(area):
+            continue
+        if OTHER_CITY.search(x["title"]) and "용인" not in x["title"]:
             continue
         items.append({
             "id": x["uid"],
