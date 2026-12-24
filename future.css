@@ -1,6 +1,6 @@
-/* 10년 뒤 예상도(future.html, 2026-12-24). 색·모서리는 style.css 토큰. 그림 위 색 다섯 개만 여기서 정한다(어두운 그림 위에서 갈라 보여야 해서) */
+/* 10년 뒤 예상도(future.html, 2026-12-24). 색·모서리는 style.css 토큰. 그림 위 색 여섯 개만 여기서 정한다(어두운 그림 위에서 갈라 보여야 해서) */
 .page-head.fxh { padding: 26px 0 0; } .fxh h1 { margin-top: 0; } .fxh p { max-width: none; margin-top: 8px; }
-.fx { --c-fab: #FF8A5C; --c-home: #5BE3A0; --c-road: #FFD65A; --c-rail: #C9B2FF; --c-park: #7FD4F7; max-width: 1280px; margin: 18px auto 0; padding: 0 20px; }
+.fx { --c-fab: #FF8A5C; --c-home: #5BE3A0; --c-road: #FFD65A; --c-rail: #C9B2FF; --c-park: #7FD4F7; --c-spot: #FF9ECF; max-width: 1280px; margin: 18px auto 0; padding: 0 20px; }
 .fx-tabs, .fx-layers { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .fx-tabs::-webkit-scrollbar, .fx-layers::-webkit-scrollbar { display: none; }
 .fx-tabs { justify-content: center; margin-bottom: 14px; }
@@ -30,7 +30,7 @@
 .fx-lines .plan { stroke-width: 3.4; stroke-dasharray: 11 8; stroke-linecap: butt; }
 @keyframes fx-flow { to { stroke-dashoffset: -28; } }
 
-.fx-pins { position: absolute; inset: 0; pointer-events: none; }
+.fx-pins { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .fx-pin { position: absolute; pointer-events: auto; transform: translate(-50%, -100%); border: 0; background: none; padding: 0 0 6px; font: inherit; cursor: pointer; display: grid; justify-items: center; color: #fff; z-index: 1; }
 .fx-pin span { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 11px 0 9px; border-radius: 999px; background: rgba(15, 21, 29, .78); font-size: 13px; font-weight: 700; white-space: nowrap; letter-spacing: -.01em; }
 .fx-pin span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
@@ -45,7 +45,7 @@
 .fx-year { position: absolute; left: 24px; top: 18px; color: #fff; text-shadow: 0 2px 18px rgba(0, 0, 0, .45); pointer-events: none; display: grid; }
 .fx-year b { font-size: clamp(38px, 5.4vw, 68px); line-height: 1; font-weight: 800; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
 .fx-year span { font-size: 15px; font-weight: 700; margin-top: 4px; }
-.fx-tools { position: absolute; right: 16px; top: 16px; display: flex; gap: 6px; }
+.fx-tools { position: absolute; right: 16px; top: 16px; display: flex; gap: 6px; z-index: 2; }
 .fx-tools button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(15, 21, 29, .62); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .fx-tools button:hover { background: rgba(15, 21, 29, .85); }
 .fx-tools button[aria-pressed="true"] { background: #fff; color: var(--ink); }
@@ -91,6 +91,20 @@
 .fx-key span { display: inline-flex; align-items: center; gap: 8px; }
 .fx-key i { width: 30px; height: 0; border-top: 4px solid #E0A800; border-radius: 2px; } .fx-key i.o { border-top-color: #1C93D6; } .fx-key i.p, .fx-key i.d { border: 0; border-radius: 0; height: 4px; } .fx-key i.p { width: 32px; background: repeating-linear-gradient(90deg, #1C93D6 0 8px, transparent 8px 12px); } .fx-key i.d { background: radial-gradient(circle at 2px 2px, #8E6FE0 2px, transparent 2.4px) 0 0 / 7px 4px; }
 
+/* 드론 영상(보기 'fly'): 그림 도구를 치우고 영상과 바로 가기 단추만 둔다. 연도·이름표·밝힘 글은 영상 안에 있다 */
+.fx[data-view="fly"] :is(.fx-scroll, .fx-year, .fx-tools, .fx-mark, .fx-hint, .fx-time, .fx-layers, .fx-key) { display: none; }
+.fx[data-view="fly"] .fx-stage { aspect-ratio: 16 / 9; width: min(100%, calc((100vh - 230px) * 1.7778)); }
+.fx-film { position: absolute; inset: 0; background: #0f151d; }
+.fx-film video { width: 100%; height: 100%; max-width: none; object-fit: contain; display: block; }
+.fx-film .go { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 0 28px 0 22px; border: 0; border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 18px; font-weight: 800; text-align: left; white-space: nowrap; cursor: pointer; box-shadow: 0 12px 36px rgba(0, 0, 0, .35); }
+.fx-film .go[hidden], .fx-film .err[hidden], .fx-chaps[hidden], .fx-layers button[hidden] { display: none; }
+.fx-film .go svg { flex: none; color: var(--moss); } .fx-film .go:hover { background: var(--moss-tint); }
+.fx-film .go small { display: block; margin-top: 2px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.fx-film .err { position: absolute; left: 16px; right: 16px; top: calc(50% + 52px); margin: 0; text-align: center; color: #fff; font-size: 15px; font-weight: 600; text-shadow: 0 1px 6px rgba(0, 0, 0, .8); }
+.fx-chaps { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.fx-chaps button { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-2); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.fx-chaps button[aria-current] { border-color: var(--moss); background: var(--moss-tint); color: var(--moss-dark); }
+
 /* 크게 보기: 화면을 꽉 채운다(아이폰 사파리는 그림 전체 화면 기능이 없어 직접 만든다) */
 .fx.full { position: fixed; inset: 0; z-index: 60; max-width: none; margin: 0; padding: 0; background: #0f151d; }
 .fx.full .fx-tabs, .fx.full .fx-cap, .fx.full .fx-key, .fx.full .fx-layers { display: none; }
@@ -107,7 +121,8 @@ body.fx-lock { overflow: hidden; }
   .fx { padding: 0; }
   .fx-tabs { justify-content: flex-start; padding: 0 16px; } .fx-tabs { gap: 6px; padding: 0 12px; } .fx-tabs button { padding: 0 12px; font-size: 14.5px; }
   .fx-stage, .fx[data-view="map"] .fx-stage { width: 100%; min-width: 0; aspect-ratio: auto; height: min(68vh, 600px); height: min(68svh, 600px); border-radius: 0; }
-  .fx-ctl { padding: 0 16px; }
+  .fx[data-view="fly"] .fx-stage { width: 100%; height: auto; max-height: 82vh; max-height: 82svh; aspect-ratio: 3 / 4; }
+  .fx-ctl { padding: 0 16px; } .fx-chaps { gap: 6px; justify-content: flex-start; } .fx-chaps button { padding: 0 13px; font-size: 14.5px; }
   .fx-year { left: 16px; top: 64px; } .fx-tools { left: 12px; right: 12px; top: 12px; } .fx-tools button { padding: 0 13px; }
   .fx.full .fx-year { top: calc(68px + env(safe-area-inset-top, 0px)); }
   .fx-card { left: 12px; right: 12px; bottom: 12px; width: auto; max-height: calc(100% - 76px); }

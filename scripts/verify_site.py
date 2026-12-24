@@ -345,7 +345,11 @@ def check_future():
     gone = [f"{n}-{z}" for n in d["shots"] for z in "sl" if not (SITE / "img" / "future" / f"{n}-{z}.webp").exists()]
     if gone or not d["shots"]:
         fail(7, f"예상도 그림 파일 없음 {gone[:5]}")
-    ok(7, f"예상도 그림 {len(d['shots'])}장 · 같이 쓰는 숫자 {len(FUTURE_SAY)}개")
+    for z in ("wide", "tall"):   # 드론 영상(2026-12-24): 파일이 있고, 화면에 적힌 크기(MB)와 맞는지
+        mp4 = SITE / "img" / "future" / f"drone-{z}.mp4"
+        if not mp4.exists() or not mp4.with_suffix(".webp").exists() or round(mp4.stat().st_size / 1e6) != d["film"][z]:
+            fail(7, f"드론 영상 {mp4.name}이 없거나 data/future.js에 적힌 크기와 다르다 — 예상도/scripts/export.py를 다시 돌린다")
+    ok(7, f"예상도 그림 {len(d['shots'])}장 · 드론 영상 2개 · 같이 쓰는 숫자 {len(FUTURE_SAY)}개")
 
 
 def og_key(plan):
