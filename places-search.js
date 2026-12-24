@@ -3,7 +3,8 @@
 window.PlaceSearch = (() => {
   // 장소 → 지도의 큰 문. 문 없이 검색으로만 찾는 곳은 "etc"
   // 부동산(상가정보 대분류 '부동산', 공인중개사무소)은 검색 전용(etc)에서 문으로 꺼냈다(사용자 10-15 "편의점 옆에 부동산")
-  const doorOf = p => p.cat === "etc" && p.kind === "부동산" ? "realty" : ["stay", "laundry", "coin", "golf", "school", "food", "etc"].includes(p.cat) ? p.cat : p.type === "편의점" ? "store" : "cafe";
+  // 약국·의원도 2026-12-25 문으로 꺼냈다(지금 여는 곳, open-hours.js). 동물병원은 그대로 검색에서만
+  const doorOf = p => p.cat === "etc" && p.kind === "부동산" ? "realty" : p.cat === "etc" && ["약국", "의원", "병원"].includes(p.kind) ? "med" : ["stay", "laundry", "coin", "golf", "school", "food", "etc"].includes(p.cat) ? p.cat : p.type === "편의점" ? "store" : "cafe";
   // 검색어 → 같이 찾을 말(업종 이름이 검색어와 다를 때만 적는다)
   const SYN = {
     "부동산": ["중개"], "중개": ["부동산"], "복덕방": ["부동산", "중개"],

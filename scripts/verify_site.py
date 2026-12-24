@@ -162,6 +162,17 @@ def check_extra(P):
 
 
 # ── [3] 눌렀을 때 같은 항목 ──
+def check_open(P):
+    """병원·약국 시간(open.json)이 붙을 장소가 지도에 있는지. 장소 자료를 다시 받아 id가 바뀌면 시간이 조용히 사라진다(2026-12-25)"""
+    ids, D = {p["id"] for p in P}, load_json(DATA / "open.json")
+    for k, name in (("clinics", "병원"), ("pharmacies", "약국")):
+        lost = [v["name"] for i, v in (D.get(k) or {}).items() if i not in ids]
+        if not D.get(k) or lost:
+            fail(2, f"open.json {name} {len(D.get(k) or {})}곳 중 지도에 없는 곳 {len(lost)}: {', '.join(lost[:5])} → scripts/update_open.py --force")
+        else:
+            ok(2, f"open.json {name} {len(D[k])}곳 모두 지도에 있음")
+
+
 def check_pins(P):
     bad = [p for p in P if not (isinstance(p.get("lat"), (int, float)) and isinstance(p.get("lng"), (int, float))
                                 and AREA[0] <= p["lat"] <= AREA[1] and AREA[2] <= p["lng"] <= AREA[3])]
@@ -402,7 +413,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     places = load_js(DATA / "places.js")["places"]  # 화면(map.html·첫 화면)이 읽는 쪽
     bus = load_js(DATA / "bus.js")
-    for fn, args in ((check_places, (places,)), (check_twins, ()), (check_counts, (bus,)), (check_extra, (places,)),
+    for fn, args in ((check_places, (places,)), (check_twins, ()), (check_counts, (bus,)), (check_extra, (places,)), (check_open, (places,)),
                      (check_pins, (places,)), (check_readers, ()), (check_bus, (bus,)), (check_graphics, (bus,)), (check_future, ()), (check_words, ())):
         try:
             fn(*args)

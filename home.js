@@ -44,27 +44,30 @@
     // 장소 찾기 + 내 주변(2026-10-20 사용자 "장소 찾기와 내주변은 거의 비슷한 역할 아닐까? 합쳐도 될거 같아") → 내 주변은 이 문 안 첫 줄.
     // 위치 권한은 그 줄을 눌렀을 때만 묻는다. 예전 주소 #near는 이 문을 열고 그 줄을 펼친다(route)
     // 높이는 한 칸(2026-10-29 사용자 "장소찾기 세로 높이를 반으로 … 그 아래 버스현황과 커뮤니티를 나란히", style.css s-low)
-    { id: "place", pre: "이남", label: "장소 찾기", desc: "식당·약국·학교·빨래방, 내 주변 500m 정류소·가게까지", emoji: "pin", size: "low", theme: "green", search: true, map: true,
+    { id: "place", pre: "이남", label: "장소 찾기", desc: "지금 여는 병원·약국, 식당·학교·빨래방, 내 주변 500m까지", emoji: "pin", size: "low", theme: "green", search: true, map: true,
       tile: () => `<span class="fake-q">${emo("search", "fq-i")}가게 이름, 약국, 미용실…</span>` + placeChips(),
       kids: [
         { label: "내 주변 500m", emoji: "map", desc: "가까운 정류소(버스 몇 분 뒤)·가게", near: true },
+        { ...go("지금 여는 병원·약국", `map.html?door=med&sub=${encodeURIComponent("지금 여는 곳")}`, "밤·일요일·공휴일에도, 가까운 응급실까지"), emoji: "pill" },
         { label: "먹기", emoji: "food", desc: "식당·카페·편의점", kids: [
           { ...m("식당", "food"), kids: [sub("한식", "food", "한식"), sub("고기", "food", "고기"), sub("중식", "food", "중식"),
             sub("치킨·호프", "food", "치킨·호프"), sub("분식", "food", "분식"), sub("양식·일식·뷔페", "food", "양식·일식·뷔페"), go("식당 전체", "map.html?door=food")] },
           m("카페·간식", "cafe"), m("편의점", "store")] },
         { ...m("자기", "stay", "모텔·숙소"), emoji: "bed" },
         { label: "생활", emoji: "basket", desc: "약국·병원·빨래방·미용실·부동산", noSum: true, note: "빨래방은 공공데이터에 2곳뿐이에요. 빠진 곳은 동네 확인 후 더합니다.", kids: [
-          q("약국", "약국"), q("병원·의원", "병원"), m("빨래방", "coin"), m("세탁소", "laundry"), q("미용실", "미용실"),
+          sub("약국", "med", "약국", p => p.kind === "약국"), sub("병원·의원", "med", "병원", p => p.door === "med" && p.kind !== "약국" && !/치과|한의원/.test(p.type || "")),
+          sub("치과", "med", "치과", p => p.door === "med" && /치과/.test(p.type || "")), sub("한의원", "med", "한의원", p => p.door === "med" && /한의원/.test(p.type || "")), m("빨래방", "coin"), m("세탁소", "laundry"), q("미용실", "미용실"),
           m("부동산", "realty"), q("마트", "마트"), m("골프장", "golf")] },
         // 마트 전단 가격 비교(10-21 시범, 사용자 "적당한 곳에 일단 넣어줘 … 위치를 잡을 때 참고") — 자리는 나중에 바뀔 수 있다
         { ...go("마트 전단 가격 비교", "mart.html", "으뜸·엔마트·정동 전단, 같은 물건끼리(시범)"), emoji: "money" },
-        { label: "학교", emoji: "school", desc: "초·중·고", kids: ["초등학교", "중학교", "고등학교"].map(s => sub(s, "school", s, p => p.door === "school" && p.type === s)) },
+        { label: "학교·유치원", emoji: "school", desc: "유치원·초·중·고", kids: ["유치원", "초등학교", "중학교", "고등학교"].map(s => sub(s, "school", s, p => p.door === "school" && p.type === s)) },
         { ...go("지도 전체 보기", "map.html", "내 위치 근처부터"), emoji: "map" },
       ] },
     { id: "bus", pre: "이남", label: "버스 현황", desc: "지금 어디쯤 오나", emoji: "bus", size: "half", theme: "warm",
       note: "위치는 정류소 단위로 25초마다 새로 받아요.",
       tile: () => window.INTRO ? `<span class="big">${window.INTRO.routes}<small>개 노선</small></span>` : "",
       kids: [
+        { ...go("가는 곳으로 찾기", "bus.html?to=", "서울역·동탄역… 몇 번을 어디서 타는지"), emoji: "search" },
         { ...go("내 주변 정류소", "#near", "타려는 버스가 몇 분 뒤 오는지"), emoji: "pin" },
         { ...go("동네 버스", "bus.html?g=town", "동네 정류소를 많이 지나는 버스·마을버스"), emoji: "stop" },
         { ...go("서울·광역", "bus.html?g=far", "직행좌석·광역 — 빈자리도 보여요"), emoji: "oncoming" },
@@ -132,7 +135,7 @@
   const loadScript = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
   const needBus = () => Promise.all([window.BUS ? 0 : loadScript("data/bus.js"), window.Arrive ? 0 : loadScript("arrive.js")]);
   // 지도 문 이름(map.html DOORS와 같은 말)과 검색으로 세는 생활 업종
-  const DOOR_NAME = { food: "식당", cafe: "카페·간식", store: "편의점", stay: "숙소", laundry: "세탁소", coin: "빨래방", golf: "골프장", school: "학교", realty: "부동산" };
+  const DOOR_NAME = { food: "식당", cafe: "카페·간식", store: "편의점", stay: "숙소", laundry: "세탁소", coin: "빨래방", golf: "골프장", school: "학교·유치원", realty: "부동산" };
   const NEAR_Q = ["약국", "병원", "미용실", "마트"];
   let nearTimer = 0;
 

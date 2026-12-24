@@ -29,6 +29,32 @@
   .bp-head h1 { font-size: clamp(22px, 4.5vw, 30px); margin: 0; }
   .bp-head p { color: var(--ink-3); font-size: 13px; margin: 0; flex-basis: 100%; }
   .groups { display: grid; gap: 4px; padding: 6px 0 8px; }
+  /* 목적지로 찾기(2026-12-25, bus-find.js): 찾는 동안은 번호 세 줄 대신 많이 가는 곳을 보인다 */
+  .tops { min-width: 0; }
+  .ff { flex: 1 0 100%; display: flex; gap: 8px; margin: 4px 0 0; }
+  .ff .search { flex: 1; min-width: 0; font: inherit; font-size: 16px; box-sizing: border-box; min-height: 44px; padding: 9px 16px; border: 0; border-radius: var(--r-sm); background: var(--surface); color: var(--ink); }
+  .ff-x { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--r-sm); background: var(--moss-tint); color: var(--moss-dark); font: 700 15px var(--font); cursor: pointer; }
+  .quick { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 8px 0; }
+  .quick::-webkit-scrollbar { display: none; }
+  .quick .chip { flex: none; }
+  [hidden] { display: none !important; }
+  .found { margin-bottom: 14px; }
+  .found h2 { font-size: 17px; margin: 4px 2px 8px; }
+  .found .from { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-bottom: 8px; }
+  .found .from .chip { flex: none; }
+  .found ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .fr { background: var(--surface); border-radius: var(--r-md); padding: 14px 16px; }
+  .fr.on { box-shadow: inset 0 0 0 2px var(--moss); }
+  .fr-go { display: block; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+  .fr-go b { font-size: 16px; }
+  .fr-go .t { display: block; margin-top: 6px; color: var(--ink-2); font-size: 14px; line-height: 1.5; }
+  .fr-go .t.sub { margin-top: 0; color: var(--ink-3); font-size: 13px; }
+  .fr-on { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; font-size: 13px; color: var(--ink-3); }
+  .fr-on button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--moss-tint); color: var(--moss-dark); font: 700 13.5px var(--font); cursor: pointer; }
+  .found .edge { margin: 12px 0 0; }
+  .found .edge summary { padding: 10px 2px; font-weight: 700; font-size: 14px; color: var(--ink-2); cursor: pointer; }
+  .found .none { background: var(--surface); border-radius: var(--r-md); padding: 16px 18px; font-size: 15px; line-height: 1.6; }
+  .found .none a { color: var(--moss); font-weight: 700; }
   .row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; align-items: center; }
   .row::-webkit-scrollbar { display: none; }
   .row small { flex: none; position: sticky; left: 0; z-index: 1; align-self: stretch; display: flex; align-items: center; background: var(--bg); color: var(--ink-3); font-size: 12px; font-weight: 700; width: 54px; }  /* 번호를 밀어도 줄 이름은 남는다 */
@@ -133,7 +159,7 @@
   .stopall .x { position: absolute; top: 6px; right: 8px; border: 0; background: none; font-size: 20px; color: var(--ink-3); cursor: pointer; }
   .stopall .re { border: 0; background: none; padding: 0; font: inherit; color: var(--moss); font-weight: 700; cursor: pointer; }
   .stopall .arv { margin-top: 8px; }
-  @media (max-width: 899px) { .bp-head p, .mapbox:has(.pop) .tick { display: none; } }  /* 휴대폰은 그만큼 지도를 크게 */
+  @media (max-width: 899px) { .mapbox:has(.pop) .tick { display: none; } }  /* 휴대폰은 그만큼 지도를 크게 */
   @media (min-width: 900px) {
     .body { grid-template-columns: 1fr 360px; grid-template-rows: none; gap: 18px; }
     .side { padding: 0; }
@@ -156,9 +182,9 @@ window.mapReady = new Promise(ok => {
     <a class="back" href="map.html" aria-label="동네 지도로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
     <h1>버스 지금 어디</h1>
     <button class="golast" id="golast" type="button">집에 오는 막차</button>
-    <p>이동·남사를 지나는 버스예요. 번호를 누르면 지금 어느 정류소에 있는지 나와요.</p>
+    <form class="ff" id="ff" role="search"><input class="search" id="ffq" type="search" enterkeyhint="search" autocomplete="off" placeholder="어디 가세요? 서울역, 동탄역…" aria-label="가는 곳으로 버스 찾기"><button class="ff-x" id="ffx" type="button" hidden>닫기</button></form>
   </header>
-  <div class="groups" id="groups" aria-label="노선"></div>
+  <div class="tops"><div class="groups" id="groups" aria-label="노선"></div><div class="quick" id="quick" aria-label="많이 가는 곳" hidden></div></div>
   <div class="body">
     <div class="mapbox"><div id="map" role="region" aria-label="버스 지도"></div><div class="tick" id="tick"></div>
       <div class="mapctl" id="mapctl">
@@ -169,7 +195,7 @@ window.mapReady = new Promise(ok => {
       <button class="locate" id="locate" type="button" aria-pressed="false">◎ 내 위치</button>
       <p class="locmsg" id="locmsg" role="status" hidden></p></div>
     <button class="grip" id="grip" type="button" aria-label="목록 크게 보기"></button>
-    <aside class="side" id="side"><div id="side-in"></div><div class="lastbox" id="last" data-g="last"></div></aside>
+    <aside class="side" id="side"><section class="found" id="found" aria-live="polite" hidden></section><div id="side-in"></div><div class="lastbox" id="last" data-g="last"></div></aside>
   </div>
 </div>
 
@@ -177,6 +203,7 @@ window.mapReady = new Promise(ok => {
 <script src="data/bus.js"></script>
 <script src="data/last.js"></script>
 <script src="gfx.js?v=a0b122f2"></script>
+<script src="bus-find.js?v=dc1e5f9f"></script>
 <script src="arrive.js?v=155c1353"></script>
 <script src="locate.js?v=9bd076d4"></script>
 <script src="sheet.js?v=a2b6e63b"></script>
@@ -349,10 +376,11 @@ window.mapReady = new Promise(ok => {
     renderChips(); drawRoute(true); refresh();
   });
 
+  const markOf = new Map();  // 정류소 번호 → 지도 표시(목적지 찾기의 '타는 곳' 단추가 연다)
   function drawRoute(fit) {
     info.close(); openBusId = null; stopOpen = null; last = null;
     lines.forEach(l => l.setMap(null)); stopMarks.forEach(m => m.setMap(null)); busMarks.forEach(o => o.m.setMap(null));
-    lines = []; stopMarks = []; busMarks = new Map();
+    lines = []; stopMarks = []; busMarks = new Map(); markOf.clear();
     const color = LINE[kOf(cur)] || "#5B6670";
     const stroke = (weight, strokeColor, zIndex) => cur.line.map(seg => new N.Polyline({ map, path: seg.map(p => LL(p[0], p[1])), strokeColor, strokeWeight: weight, strokeOpacity: 1,
       strokeLineCap: "round", strokeLineJoin: "round", zIndex, clickable: false }));
@@ -380,7 +408,7 @@ window.mapReady = new Promise(ok => {
         icon: { content: `<div class="stop ${dir}${via ? " via" : ""}">${dup || via ? "" : `<span data-k="${k}"${term ? ' class="term"' : ""}>${esc(nm)}${term ? `<small>${term}</small>` : ""}</span>`}</div>`, anchor: new N.Point(5, 5) } });
       const way = dir === "end" ? "회차 정류소(종점)" : dir === "both" ? "양쪽 방향" : `${short(dest(i + 1))} 방면`;
       N.Event.addListener(m, "click", () => openStop(sid, m, way));
-      stopMarks.push(m);
+      stopMarks.push(m); markOf.set(sid, { m, way });
     });
     if (fit) fitRoute();
     syncNames();
@@ -566,6 +594,67 @@ window.mapReady = new Promise(ok => {
     free(); map.setCenter(o.m.getPosition()); if (map.getZoom() < 14) map.setZoom(14); openBus(o);
   });
 
+  // 목적지로 찾기(2026-12-25 "서울역 가려면 몇 번"): 계산은 bus-find.js. 줄을 누르면 그 노선을 지도에 그리고, '타는 곳'을 누르면 그 정류소로 간다
+  const ffq = document.getElementById("ffq"), ffx = document.getElementById("ffx"), foundEl = document.getElementById("found"), quickEl = document.getElementById("quick");
+  let ffFrom = null, ffHere = null, hitsNow = [], picked = "";  // picked: 고른 줄(노선 번호 + 가는 쪽)
+  const keyOf = x => x.r.id + (x.back ? "b" : "g") + x.off.sid;
+  quickEl.innerHTML = BusFind.QUICK.map(w => `<button class="chip" type="button" data-to="${w}">${w}</button>`).join("");
+  function finding(on) {
+    groupsEl.hidden = on; quickEl.hidden = !on; ffx.hidden = !on;
+    if (on) return;
+    foundEl.hidden = true; foundEl.innerHTML = ""; ffq.value = ""; hitsNow = []; picked = "";
+    history.replaceState(null, "", "?route=" + encodeURIComponent(cur.no)); renderChips();
+  }
+  const every = r => r.gap || r.gap_off ? (r.gap_off ? `약 ${r.gap_off}분마다` : `약 ${r.gap}분마다`) : "배차 정보 없음";
+  const leave = x => { const a = x.back ? x.r.first_back : x.r.first, b = x.back ? x.r.last_back : x.r.last; return a && b ? (a === b ? `${a} 한 번` : `${a}~${b}`) : ""; };
+  function foundRow(x, i) {
+    const r = x.r, start = x.back ? (r.turn_name || r.to) : r.from, t = leave(x);
+    const off = x.off.name + (x.off.name === "숭례문" && /서울/.test(ffq.value) ? "(서울역까지 걸어서 10분 안쪽)" : "");
+    return `<li class="fr${keyOf(x) === picked ? " on" : ""}"><button class="fr-go" type="button" data-hit="${i}"><span class="rno ${kOf(r)}">${esc(r.no.replace("용인", ""))}</span><b>${esc(short(x.back ? r.from : r.turn_name || r.to))} 방면</b>
+      <span class="t">${esc(off)}에서 내려요 · ${x.n}${x.far > x.n ? `~${x.far}` : ""}정거장</span><span class="t sub">${every(r)}${t ? ` · ${esc(short(start))}에서 ${esc(t)} 출발` : ""}</span></button>
+      <div class="fr-on">타는 곳 ${x.boards.map(b => `<button type="button" data-hit="${i}" data-on="${b.sid}">${b.hub && b.hub !== b.name && !b.name.startsWith(b.hub.slice(0, 2)) ? esc(b.hub) + " · " : ""}${esc(b.name)}</button>`).join("")}</div></li>`;
+  }
+  function showFound(q, push = true) {
+    q = q.trim(); finding(true);
+    if (q.length < 2) { foundEl.hidden = true; return; }
+    if (push) history.replaceState(null, "", "?to=" + encodeURIComponent(q));
+    hitsNow = BusFind.find(B, q, ffFrom === "here" ? ffHere : ffFrom);
+    const near = hitsNow.filter(x => x.boards[0].hub), edge = hitsNow.filter(x => !x.boards[0].hub), li = x => foundRow(x, hitsNow.indexOf(x));
+    const froms = [[null, "어디서든"], ...BusFind.HUBS.map(h => [h[0], h[0] + "에서"]), ["here", "내 위치에서"]];
+    foundEl.innerHTML = `<h2>${esc(q)} 가는 버스${hitsNow.length ? ` ${new Set((near.length ? near : edge).map(x => x.r.id)).size}개` : ""}</h2>
+      <div class="from">${froms.map(([k, t]) => `<button class="chip sm" type="button" data-from="${k ?? ""}" aria-pressed="${ffFrom === k}">${t}</button>`).join("")}</div>` +
+      (near.length ? `<ul>${near.map(li).join("")}</ul>` : "") +
+      (edge.length ? near.length ? `<details class="edge"><summary>동네 가장자리에서만 타는 버스 ${edge.length}개</summary><ul>${edge.map(li).join("")}</ul></details>` : `<ul>${edge.map(li).join("")}</ul>` : "") +
+      (hitsNow.length ? `<p class="note">한 번에 가는 버스만 나와요. 출발 시각은 종점을 떠나는 시각이고, 토·일·공휴일은 다를 수 있어요.</p>`
+        : `<div class="none"><b>${ffFrom ? "여기서 " : "이동·남사에서 "}${esc(q)}까지 한 번에 가는 버스를 못 찾았어요.</b><br>갈아타는 길은 <a href="https://map.naver.com/p/search/${encodeURIComponent(q)}" target="_blank" rel="noopener">네이버 지도</a>에서 찾아보세요.</div>`);
+    foundEl.hidden = false; document.getElementById("side").scrollTop = 0;
+    if (sheet.mode() !== "list") sheet.snap("list");
+  }
+  let ffT = 0;
+  ffq.addEventListener("focus", () => finding(true));
+  ffq.addEventListener("input", () => { clearTimeout(ffT); ffT = setTimeout(() => showFound(ffq.value), 250); });
+  document.getElementById("ff").addEventListener("submit", e => { e.preventDefault(); clearTimeout(ffT); showFound(ffq.value); ffq.blur(); });
+  ffx.addEventListener("click", () => { clearTimeout(ffT); finding(false); sheet.snap("half"); });
+  quickEl.addEventListener("click", e => { const b = e.target.closest("[data-to]"); if (!b) return; ffq.value = b.dataset.to; showFound(b.dataset.to); });
+  foundEl.addEventListener("click", e => {
+    const f = e.target.closest("[data-from]");
+    if (f) {
+      if (f.dataset.from !== "here") { ffFrom = f.dataset.from || null; showFound(ffq.value); return; }
+      f.textContent = "위치 찾는 중…";
+      const no = () => { f.textContent = "위치를 못 받았어요"; };
+      if (!navigator.geolocation) return no();
+      navigator.geolocation.getCurrentPosition(p => { ffHere = [p.coords.latitude, p.coords.longitude]; ffFrom = "here"; showFound(ffq.value); }, no, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+      return;
+    }
+    const b = e.target.closest("[data-hit]"); if (!b) return;
+    const x = hitsNow[+b.dataset.hit], same = cur === x.r; cur = x.r; picked = keyOf(x);
+    foundEl.querySelectorAll(".fr").forEach(li => li.classList.toggle("on", li.contains(b)));
+    sheet.snap("half");
+    if (!same) { drawRoute(true); refresh(); } else fitRoute();
+    const on = b.dataset.on && markOf.get(+b.dataset.on);
+    if (on) setTimeout(() => { free(); map.setCenter(on.m.getPosition()); map.setZoom(16); openStop(+b.dataset.on, on.m, on.way); }, 60);
+  });
+
   async function refresh() {
     clearTimeout(timer);
     const id = cur.id;
@@ -608,6 +697,8 @@ window.mapReady = new Promise(ok => {
   }).observe(mapEl);
   drawRoute(true);
   refresh().then(() => { if (location.hash === "#last") goLast(); });
+  // bus.html?to=서울역 (첫 화면·공유 주소). 지도를 기다리는 사이 적어 둔 말이 있으면 그것으로
+  if (qs.has("to") || ffq.value) { if (!ffq.value) ffq.value = qs.get("to"); showFound(ffq.value, false); if (!ffq.value && matchMedia("(min-width: 900px)").matches) ffq.focus(); }
   const locMsg = document.getElementById("locmsg");
   document.getElementById("locate").addEventListener("click", free);
   if (N !== hollow) addLocate(map, document.getElementById("locate"), { onMsg: m => { locMsg.textContent = m; locMsg.hidden = !m; } });

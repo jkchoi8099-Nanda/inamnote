@@ -7,9 +7,9 @@ const VER = "v2";
 const CACHE = "inamnote-" + VER;
 // 처음 설치될 때 받아 두는 첫 화면 묶음. 대부분 방금 받은 것이라 브라우저 캐시에서 나온다
 const SHELL = [
-  "./", "style.css", "gfx.css", "app.js", "gfx.js", "home.js", "pwa.js", "count.js", "places-search.js", "favicon.svg", "install.html",
+  "./", "style.css", "gfx.css", "app.js", "gfx.js", "home.js", "pwa.js", "count.js", "places-search.js", "open-hours.js", "favicon.svg", "install.html",
   "data/notices.js", "data/benefits_recent.js", "data/programs.js", "data/places.js", "data/intro.js", "data/plan.js",
-  "data/today.json", "data/site.json", "data/feed.json", "img/icon/icon-192.png",
+  "data/today.json", "data/open.json", "data/site.json", "data/feed.json", "img/icon/icon-192.png",
 ];
 
 self.addEventListener("install", (e) => {

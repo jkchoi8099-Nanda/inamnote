@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>이남노트 · 동네 지도</title>
-<meta name="description" content="용인 이동읍·남사읍의 식당·카페·편의점·숙소·세탁소·골프장을 종류별로 골라 보는 지도. 공공 인허가 데이터 기준.">
+<meta name="description" content="용인 이동읍·남사읍의 식당·카페·지금 여는 병원·약국·유치원·학교·숙소를 종류별로 골라 보는 지도. 공공 인허가 데이터 기준.">
 <meta name="theme-color" content="#F2F4F6">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
@@ -39,6 +39,7 @@
 
   .body { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--map-h, 42%) auto minmax(0, 1fr); gap: 0; min-height: 0; }
   .mp > * { min-width: 0; }  /* 버튼 줄이 길어도 화면 폭을 넘지 않게(10-12 휴대폰에서 지도가 698px로 늘어났다) */
+  .mapbox:has(.pop) .locate { display: none; }  /* 안내 창 아래쪽 단추를 가렸다(12-25) */
   .mapbox { position: relative; height: 100%; min-height: 0; }  /* 휴대폰 높이는 손잡이(sheet.js)가 정한다. 전에는 300px 고정이라 목록이 한두 줄만 보였다(10-15) */
   /* 네이버 지도가 컨테이너에 position:relative를 직접 넣으므로 inset 대신 높이로 채운다 */
   #map { width: 100%; height: 100%; border-radius: var(--r-md); overflow: hidden; background: #F7F8F9; }
@@ -78,6 +79,27 @@
   .item .top { display: block; margin-top: 3px; color: var(--ink-2); font-size: 13px; }
   .item .top em { font-style: normal; font-weight: 800; color: var(--ink); }
   .count b { color: var(--ink); }
+  /* 병원·약국(2026-12-25): 지금 열었는지, 언제 여는지. 닫은 곳 핀은 회색 */
+  .item .oh { display: block; margin-top: 4px; color: var(--ink-2); font-size: 14px; font-weight: 700; }
+  .item .oh.on, .pop .oh.on { color: var(--moss); }
+  .item .oh.wait, .pop .oh.wait { color: var(--clay-ink); }
+  .pop .oh { font-weight: 800; color: var(--ink-2); }
+  .pin.off i { background: #ADB5BD; }
+  .pop .info dd.wk span { display: grid; grid-template-columns: auto 1fr; gap: 0 8px; }
+  .pop .info dd.wk i { font-style: normal; color: var(--ink-3); }
+  .far { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .far h3 { font-size: 16px; margin: 14px 0 8px; }
+  .far h3:first-child { margin-top: 0; }
+  .far h3 small { display: block; margin-top: 2px; color: var(--ink-3); font-size: 13px; font-weight: 500; }
+  .far ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .far li { display: flex; align-items: center; gap: 10px; background: var(--surface); border-radius: var(--r-md); padding: 12px 14px 12px 18px; }
+  .far li > span { flex: 1; min-width: 0; }
+  .far li b { display: block; font-size: 15.5px; }
+  .far li small { display: block; color: var(--ink-3); font-size: 13px; }
+  .far li small.on { color: var(--moss); font-weight: 700; }
+  .far .call { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--moss-dark); color: #fff; font-size: 14px; font-weight: 800; text-decoration: none; }
+  .far p { margin: 10px 2px 0; font-size: 13px; color: var(--ink-3); line-height: 1.55; }
+  .far p a { color: var(--moss); font-weight: 700; }
   .more { margin-top: 10px; width: 100%; }
   /* 네이버 블로그 검색 결과 칸(2026-10-29, blog-search.js): 이남노트 목록과 섞지 않고 따로, 받은 그대로 */
   .blog { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
@@ -143,7 +165,7 @@ window.mapReady = new Promise(ok => {
   <header class="mp-head">
     <a class="back" href="./" aria-label="이남노트 첫 화면으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
     <h1>무엇을 찾으세요?</h1>
-    <input class="search" id="q" type="search" enterkeyhint="search" placeholder="부동산, 약국, 미용실, 가게 이름…" aria-label="전체에서 찾기">
+    <input class="search" id="q" type="search" enterkeyhint="search" placeholder="약국, 미용실, 가게 이름…" aria-label="전체에서 찾기">
     <a class="tobus" href="bus.html">버스 위치</a>
     <p class="sub">이동읍·남사읍, 누른 종류만 지도에 나와요.</p>
   </header>
@@ -172,6 +194,7 @@ window.mapReady = new Promise(ok => {
       <p class="count" id="count"></p>
       <ul class="list" id="list"></ul>
       <button class="chip more" id="more" hidden>더 보기</button>
+      <section class="far" id="far" hidden></section>
       <section class="blog" id="blog" hidden aria-live="polite"></section>
       <p class="note" id="note"></p>
     </aside>
@@ -180,7 +203,8 @@ window.mapReady = new Promise(ok => {
 
 <script>window.navermap_authFailure = () => { window.mapFailed = true; const m = document.getElementById("map"); m.parentElement.classList.add("nomap"); m.innerHTML = '<p class="maperr">지도를 불러오지 못했어요. 목록은 그대로 쓸 수 있어요.</p>'; };</script>
 <script src="data/places.js"></script>
-<script src="places-search.js?v=0c4792cb"></script>
+<script src="places-search.js?v=36b71c90"></script>
+<script src="open-hours.js?v=a4b3abaa"></script>
 <script src="blog-search.js?v=bd927301"></script>
 <script src="locate.js?v=9bd076d4"></script>
 <script src="sheet.js?v=a2b6e63b"></script>
@@ -190,6 +214,7 @@ window.mapReady = new Promise(ok => {
   // 큰 문: 인허가 업태를 사람이 찾는 말로 묶는다. ready:false는 데이터 준비 중.
   const DOORS = [
     { id: "food",  label: "식당" },
+    { id: "med",   label: "병원·약국" },  // 지금 열었는지·언제 여는지(open-hours.js, data/open.json)까지. 2026-12-25
     { id: "cafe",  label: "카페·간식" },
     { id: "store", label: "편의점" },
     { id: "realty", label: "부동산" },  // 상가정보 공인중개사무소(places-search.js doorOf)
@@ -197,10 +222,12 @@ window.mapReady = new Promise(ok => {
     { id: "laundry", label: "세탁소" },
     { id: "coin",  label: "빨래방" },  // 상가정보 + 직접 확인(places_manual.json)
     { id: "golf",  label: "골프장" },
-    { id: "school", label: "학교" },  // 전국초중등학교위치표준데이터(파일) → data/schools.json
+    { id: "school", label: "학교·유치원" },  // 전국초중등학교위치표준데이터(파일) → data/schools.json, 유치원알리미 → data/kindergartens.json
   ];
   const SUBS = {
-    school: [["초등학교", t => t === "초등학교"], ["중학교", t => t === "중학교"], ["고등학교", t => t === "고등학교"]],
+    med: [["지금 여는 곳", (t, k, p) => !!(p.st && p.st.open)], ["병원", (t, k, p) => p.kind !== "약국" && !/치과|한의원/.test(t)],
+      ["소아 진료", (t, k, p) => /소아청소년과/.test(p.subj || "") && !/치과|한의원/.test(t)], ["치과", t => /치과/.test(t)], ["한의원", t => /한의원/.test(t)], ["약국", (t, k, p) => p.kind === "약국"]],
+    school: [["유치원", t => t === "유치원"], ["초등학교", t => t === "초등학교"], ["중학교", t => t === "중학교"], ["고등학교", t => t === "고등학교"]],
     food: [
       // t: 인허가 업태, k: 상가정보 세부 업종(menu_kind, 2026-10-13) — '기타'로만 적힌 식당도 세부 업종으로 칩에 잡힌다
       ["한식", (t, k) => t === "한식" || t === "탕류(보신용)" || t === "냉면집" || t === "횟집" ||
@@ -223,6 +250,20 @@ window.mapReady = new Promise(ok => {
   if (DOORS.some(d => d.id === qs.get("door"))) state.door = qs.get("door");
   if ((SUBS[state.door] || []).some(s => s[0] === qs.get("sub"))) state.sub = qs.get("sub");
   if (qs.get("q")) { state.q = qs.get("q").trim(); document.getElementById("q").value = state.q; }
+  // 병원·약국 시간(2026-12-25): 받는 대로 가게에 붙이고(oh) 지금 상태를 계산한다(st). 1분마다 다시 센다
+  let OH = null, ohErr = false;
+  const med = () => (state.q ? shown.length > 0 && shown.every(p => p.door === "med") : state.door === "med");
+  function setStatus() { const now = OpenHours.kst(); for (const p of places) if (p.door === "med") p.st = OpenHours.status(p.oh, now, OH.holidays); }
+  function freshPins() { for (const [id, o] of markers) if (o.p.door === "med") { o.m.setMap(null); markers.delete(id); } }  // 핀 색(열림·닫힘)을 다시 칠한다
+  const needHours = () => OpenHours.load().then(d => {
+    OH = d; for (const p of places) if (d.of[p.id]) p.oh = d.of[p.id];
+    setStatus(); freshPins(); if (state.door === "med" || state.q) render(!shown.length);
+  }).catch(() => { ohErr = true; if (state.door === "med") render(false); });
+  setInterval(() => {
+    if (!OH || document.hidden || !med()) return;
+    const all = () => places.filter(p => p.door === "med").map(p => p.st?.text).join(), was = all();
+    setStatus(); if (all() !== was) { freshPins(); render(false); }
+  }, 60000);
   // 빈 대역: 지도가 없을 때 무엇을 불러도 자기 자신을 돌려준다
   const hollow = new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => 0 : hollow, set: () => true, apply: () => hollow, construct: () => hollow });
   let N = hollow, map = hollow, info = hollow;
@@ -291,12 +332,16 @@ window.mapReady = new Promise(ok => {
       <dl class="info">
         <dt>주소</dt><dd>${esc(p.addr.replace("경기도 ", "")) || "주소 없음"}</dd>
         <dt>전화</dt><dd>${p.tel ? `<a class="tel" href="tel:${esc(p.tel.replace(/\s/g, ""))}">${esc(p.tel)}</a>` : `<span class="none">공공데이터에 없음 · 네이버 지도에서 확인</span>`}</dd>
+        ${p.oh ? `<dt>오늘</dt><dd>${ohText(p)}</dd><dt>시간</dt><dd class="wk">${OpenHours.week(p.oh.hours).map(([d, v]) => `<span><i>${d}</i>${v}</span>`).join("")}${p.oh.note ? `<span>${esc(p.oh.note)}</span>` : ""}</dd>` : ""}
+        ${p.door === "med" && p.type === "의원" && p.subj ? `<dt>과목</dt><dd>${esc(p.subj)}</dd>` : ""}
+        ${p.kg ? `<dt>유형</dt><dd>${esc(p.kg.found)}</dd><dt>정원</dt><dd>${p.kg.cap}명 · 다니는 아이 ${p.kg.kids}명 <span class="none">${esc(p.kg.term)}</span></dd><dt>통학차</dt><dd>${p.kg.bus == null ? "정보 없음" : p.kg.bus ? "있음" : "없음"}</dd>` : ""}
         ${p.hours ? `<dt>영업</dt><dd>${esc(p.hours)}${p.closed ? ` · ${esc(p.closed)}` : ""}</dd>` : ""}
       </dl>
       <div class="btns"><a class="main route" href="${naver}" data-id="${esc(p.id)}" target="_blank" rel="noopener">네이버 길찾기</a>
       <a class="view" href="${naver}" target="_blank" rel="noopener">네이버 지도에서 보기</a>
       ${p.menu ? `<a class="mtoggle" href="#">메뉴 보기</a>` : ""}</div>${p.menu ? `<div class="menu" hidden>${menuHtml(p)}</div>` : ""}</div>`;
   };
+  const ohText = p => p.st ? `<span class="oh${p.st.lunch || p.st.soon ? " wait" : p.st.open ? " on" : ""}">${p.st.text}${p.st.soon ? " · 곧 닫아요" : ""}</span>` : "";
   // 세부 업종: 상가정보에서 짝지은 것(menu_kind, build_places.py add_menu_kind)이 있으면 그것 — '기타'·'한식'보다 무엇을 파는지 알 수 있다
   const kindOf = p => p.menu_kind || p.type || p.kind;
   // 목록 줄에 대표 메뉴 두 개와 값 — 누르지 않고도 판단(첫 묶음 앞 두 개)
@@ -304,7 +349,8 @@ window.mapReady = new Promise(ok => {
   const menuCount = p => (p.menu || []).reduce((n, g) => n + g.items.length, 0);
   const menuHtml = p => p.menu.map(g => `<h4>${esc(g.g)}</h4><ul>${g.items.map(([n, w]) => `<li>${esc(n)}<em>${esc(w)}</em></li>`).join("")}</ul>`).join("");  // 메뉴 밑 작은 글씨(원산지·확인일·출처)는 보이지 않는다(사용자 10-13 "밑에 작은글씨 삭제해") — menu_checked·menu_src는 데이터에만
   const menuBtn = p => p.menu ? `<button class="mbtn" type="button" data-menu="${esc(p.id)}" aria-expanded="false">메뉴 ${menuCount(p)}</button>`
-    : ["food", "cafe"].includes(p.cat) ? `<a class="mbtn ghost" href="https://map.naver.com/p/search/${encodeURIComponent(p.name + " " + town(p.addr))}" target="_blank" rel="noopener" data-naver="${esc(p.id)}">메뉴 · 네이버</a>` : "";
+    : ["food", "cafe"].includes(p.cat) ? `<a class="mbtn ghost" href="https://map.naver.com/p/search/${encodeURIComponent(p.name + " " + town(p.addr))}" target="_blank" rel="noopener" data-naver="${esc(p.id)}">메뉴 · 네이버</a>`
+    : p.tel ? `<a class="mbtn call" href="tel:${esc(p.tel.replace(/\s/g, ""))}" aria-label="${esc(p.name)} 전화 걸기">전화</a>` : "";
 
   function filtered() {
     let r;
@@ -317,9 +363,12 @@ window.mapReady = new Promise(ok => {
       state.main = s.main.length;
     } else {
       r = places.filter(p => p.door === state.door);
-      if (state.sub) { const f = SUBS[state.door].find(s => s[0] === state.sub)[1]; r = r.filter(p => f(p.type || "", p.menu_kind || "")); }
+      if (state.sub) { const f = SUBS[state.door].find(s => s[0] === state.sub)[1]; r = r.filter(p => f(p.type || "", p.menu_kind || "", p)); }
     }
-    if (state.here) r = r.map(p => ({ ...p, d: dist(p) })).sort((a, b) => a.d - b.d);
+    // 병원·약국만 나올 때는 지금 연 곳 먼저, 그다음 빨리 여는 순(위치를 켜면 연 곳끼리는 가까운 순)
+    const hs = OH && r.length && r.filter(p => p.door === "med").length > r.length * .8;  // '병원' 검색엔 동물병원이 섞인다(그건 맨 뒤로)
+    if (hs && !state.here) r = [...r].sort((a, b) => (a.st?.next ?? 1e7) - (b.st?.next ?? 1e7));
+    if (state.here) r = r.map(p => ({ ...p, d: dist(p) })).sort((a, b) => (hs ? !!b.st?.open - !!a.st?.open : 0) || a.d - b.d);
     return r;
   }
 
@@ -443,7 +492,7 @@ window.mapReady = new Promise(ok => {
     for (const [id, o] of markers) if (!ids.has(id)) { o.m.setMap(null); markers.delete(id); }
     if (live()) for (const p of r) {
       if (markers.has(p.id)) continue;
-      const html = `<div class="pin${p.mine ? " mine" : ""}"><i></i><span>${esc(p.name)}</span></div>`;
+      const html = `<div class="pin${p.mine ? " mine" : ""}${p.st && !p.st.open ? " off" : ""}"><i></i><span>${esc(p.name)}</span></div>`;
       const m = new N.Marker({ map, position: LL(p.lat, p.lng), title: p.name, zIndex: p.mine ? 500 : 100, icon: { content: html, anchor: new N.Point(8, 8) } });
       const o = { m, p, html, ax: 0, ay: 0 };  // ax, ay: 아이콘을 실제로 옮겨 놓은 픽셀
       N.Event.addListener(m, "click", () => crowded(o.p) ? zoomTo(o.p) : openPlace(o.p, m));  // o.p: 벌린 자리(dx, dy)가 바뀌어도 최신 것
@@ -455,17 +504,30 @@ window.mapReady = new Promise(ok => {
       map.fitBounds(b, { top: 30, right: 30, bottom: 30, left: 30 });
       if (map.getZoom() > 16) map.setZoom(16);
     }
-    const Q = `‘${esc(state.q)}’`;
+    const Q = `‘${esc(state.q)}’`, openN = med() && state.sub !== "지금 여는 곳" ? r.filter(p => p.st?.open).length : 0;
     document.getElementById("count").innerHTML = (state.nameOnly
         ? `이름에만 <b>${Q}</b>이(가) 든 곳 ${r.length}곳 · 업종이 달라요 · <button class="name-only" type="button">업종 맞는 ${state.main}곳으로</button>`
         : (state.q ? `<b>${Q}</b> 전체에서 ` : "") + `${r.length}곳` +
           (state.extra ? ` · <button class="name-only" type="button">이름에만 ${Q} 든 곳 ${state.extra}곳</button>` : "")) +
-      (state.here ? " · 가까운 순" : "") + (state.locMsg ? ` <span class="warn">${esc(state.locMsg)}</span>` : "");
+      (openN ? ` · 지금 연 곳 ${openN}` : "") + (state.here ? " · 가까운 순" : "") + (state.locMsg ? ` <span class="warn">${esc(state.locMsg)}</span>` : "");
     document.getElementById("list").innerHTML = r.slice(0, state.shown).map(p =>
-      `<li class="item" data-id="${esc(p.id)}">${menuBtn(p)}<b role="button" tabindex="0">${esc(p.name)}</b>${p.d != null ? `<span class="dist">${fmt(p.d)}</span>` : ""}<span>${esc(kindOf(p))} · ${esc(town(p.addr))}</span>${topMenu(p)}</li>`).join("");
+      `<li class="item" data-id="${esc(p.id)}">${menuBtn(p)}<b role="button" tabindex="0">${esc(p.name)}</b>${p.d != null ? `<span class="dist">${fmt(p.d)}</span>` : ""}<span>${esc(kindOf(p))} · ${esc(town(p.addr))}${p.kg ? ` · 정원 ${p.kg.cap}명` : ""}</span>${ohText(p)}${topMenu(p)}</li>`).join("");
+    if (!r.length && !state.q && state.sub === "지금 여는 곳") document.getElementById("count").innerHTML = OH ? "<b>지금 이동·남사에 문 연 병원·약국이 없어요.</b>" : ohErr ? "여는 시간을 받지 못했어요. 잠시 뒤 다시 열어 주세요." : "여는 시간을 확인하는 중…";
     document.getElementById("more").hidden = r.length <= state.shown;
+    renderFar();
     if (window.BlogSearch) BlogSearch.update(document.getElementById("blog"), state.q, r.length);  // 메뉴로 찾기: 목록이 적으면 네이버 블로그 결과를 따로 붙인다
     setTimeout(() => { layout(); syncLabels(); }, 0);  // 지도가 안 움직여도(검색·필터만 바뀌어도) 핀 자리와 이름을 다시 맞춘다
+  }
+
+  // 동네가 닫았을 때 갈 곳: 달빛어린이병원(밤·휴일에 아이를 봐 주는 곳)과 가까운 응급실. 순위가 아니라 가까운 순이다
+  function renderFar() {
+    const el = document.getElementById("far"), on = OH && med() && !["치과", "한의원"].includes(state.sub);
+    el.hidden = !on; if (!on) { el.innerHTML = ""; return; }
+    const now = OpenHours.kst(), kid = state.sub !== "약국", row = (x, line, cls) => `<li><span><b>${esc(x.name)}</b><small>${esc(x.town)} · 약 ${Math.round(x.km)}km</small><small${cls ? ` class="${cls}"` : ""}>${esc(line)}</small></span>${x.tel ? `<a class="call" href="tel:${esc(x.tel)}" aria-label="${esc(x.name)} 전화 걸기">전화</a>` : ""}</li>`;
+    el.innerHTML = (kid && OH.kids ? `<h3>밤·휴일에 아이가 아프면<small>달빛어린이병원 · 가까운 순</small></h3><ul>${OH.kids.slice(0, 4).map(x => { const [t, o] = OpenHours.today(x, now, OH.holidays); return row(x, t, o ? "on" : ""); }).join("")}</ul>` : "") +
+      (OH.er ? `<h3>급하면 응급실<small>24시간 · 가까운 순</small></h3><ul>${OH.er.slice(0, 4).map(x => row(x, x.cls)).join("")}</ul>` : "") +
+      `<p>많이 급하면 <a href="tel:119">119</a>. 문 연 병원·약국도 물어볼 수 있어요. 전국은 <a href="https://www.e-gen.or.kr" target="_blank" rel="noopener">응급의료포털</a>에서 찾아요.</p>
+      <p>시간은 국립중앙의료원에 등록된 것이에요(${esc((OH.at.clinics || "").slice(5, 10).replace("-", "월 "))}일 받음). 임시 휴진이나 점심시간은 다를 수 있으니 전화하고 가세요. 거리는 송전과 한숲시티 가운데에서 잰 직선 거리예요.</p>`;
   }
 
   document.getElementById("doors").addEventListener("click", e => {
@@ -514,7 +576,7 @@ window.mapReady = new Promise(ok => {
   }
 
   document.getElementById("list").addEventListener("click", e => {
-    if (e.target.closest(".menu, .pop")) return;  // 펼친 메뉴 안을 눌러도 지도로 가지 않는다
+    if (e.target.closest(".menu, .pop, .call")) return;  // 펼친 메뉴 안을 눌러도 지도로 가지 않는다
     const mb = e.target.closest("[data-menu]");
     if (mb) {
       const li = mb.closest(".item"), open = li.querySelector(".menu");
@@ -537,13 +599,13 @@ window.mapReady = new Promise(ok => {
   });
 
   document.getElementById("note").textContent =
-    `출처: ${D.source} · ${D.updated_at.slice(0, 10)} 받음. 문을 닫았는데 남아 있는 곳이 있을 수 있어요.`;
+    `출처: ${D.source} · ${D.updated_at.slice(0, 10)} 받음. 유치원은 유치원알리미(교육부). 문을 닫았는데 남아 있는 곳이 있을 수 있어요.`;
   // 키보드·화면 낭독기: 이름에 초점을 두고 엔터·스페이스로 연다
   document.getElementById("list").addEventListener("keydown", e => {
     if ((e.key === "Enter" || e.key === " ") && e.target.matches('[role="button"]')) { e.preventDefault(); e.target.click(); }
   });
   const sheet = addSheet(document.querySelector(".body"), document.getElementById("grip"));
-  renderDoors(); render(true);
+  renderDoors(); render(true); needHours();
   window.mapReady.then(ok => ok && window.naver?.maps ? startMap() : window.navermap_authFailure());
 })();
 </script>

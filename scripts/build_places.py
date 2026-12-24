@@ -542,6 +542,11 @@ def main():
     places += schools or []
     print(f"학교: {sources['학교']}")
 
+    kg = ROOT / "data" / "kindergartens.json"  # 유치원(2026-12-25): build_kindergartens.py가 유치원알리미에서 받아 둔 것
+    kg = json.loads(kg.read_text(encoding="utf-8")) if kg.exists() else []
+    sources["유치원"] = len(kg)
+    places += kg
+
     manual = json.loads(MANUAL.read_text(encoding="utf-8")) if MANUAL.exists() else []
     for i, p in enumerate(manual):
         if "lat" not in p:  # 주소만 적어 두면 네이버 Geocoding으로 좌표를 붙인다
