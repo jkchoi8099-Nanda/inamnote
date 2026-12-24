@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이동·남사 원룸·빌라·아파트 월세 실거래 · 이남노트</title>
+<meta name="description" content="용인 이동읍 천리·송전, 남사읍 한숲시티의 원룸·투룸·빌라·아파트 월세가 실제로 얼마에 계약됐는지. 국토교통부 실거래 자료 기준, 날마다 갱신.">
+<meta name="theme-color" content="#F2F4F6">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="이남노트">
+<script src="pwa.js?v=ad621a16" defer></script>
+<link rel="canonical" href="https://xn--q20bn4dp0plyg.com/rent.html">
+<meta property="og:title" content="이동·남사 월세, 실제로 얼마에 계약했나">
+<meta property="og:description" content="천리·송전·한숲시티 원룸·빌라·아파트 월세 실거래">
+<meta property="og:url" content="https://xn--q20bn4dp0plyg.com/rent.html">
+<meta property="og:image" content="https://xn--q20bn4dp0plyg.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css?v=f3f0a5e3">
+<!-- 2026-12-25. 자료 data/rent.json은 scripts/update_living.py가 날마다 새로 만든다. 셈하는 규칙은 그 파일 머리말.
+     매물·중개·전망은 하지 않는다. 낱낱의 계약에 건물 이름·지번·날짜를 싣지 않는다. -->
+<style>
+  .rt { padding-bottom: 48px; }
+  .rt .src { display: block; margin-top: 8px; color: var(--ink-3); } .rt .src.stale { color: var(--warn); }
+  .areas { display: flex; gap: 8px; overflow-x: auto; padding: 4px 20px; margin: 14px -20px 0; scrollbar-width: none; }
+  .card { background: var(--surface); border-radius: var(--r-md); padding: 20px; margin-top: 12px; }
+  .card h2 { font-size: 19px; } .card h2 + p { margin-top: 3px; color: var(--ink-3); font-size: 14px; }
+  .r { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .card h2 + .r, .card h2 + p + .r { margin-top: 12px; } .r:last-child { padding-bottom: 0; }
+  .r b { font-size: 16px; } .r b small { display: block; margin-top: 1px; font-size: 13.5px; font-weight: 500; color: var(--ink-3); }
+  .r .won { text-align: right; font-size: 20px; font-weight: 800; letter-spacing: -.03em; color: var(--moss-dark); font-variant-numeric: tabular-nums; }
+  .r .won small { display: block; font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--ink-2); }
+  .r .won.no { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--ink-3); align-self: center; }
+  .r p { grid-column: 1 / -1; font-size: 14px; color: var(--ink-2); }
+  .card h3 { font-size: 16px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); } .card h3 + .r { border-top: 0; padding-top: 10px; }
+  .r.s { padding: 11px 0; } .r.s b { font-size: 15px; font-weight: 600; } .r.s .won { font-size: 16px; } .r.s .won small { display: inline; font-size: 13.5px; font-weight: 500; color: var(--ink-3); margin-right: 8px; }
+  .more { margin-top: 14px; }
+  .know { margin: 10px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 15px; line-height: 1.6; } .know li + li { margin-top: 6px; }
+  .go { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; } .go .chip { text-decoration: none; background: var(--moss-tint); color: var(--moss-dark); }
+  .go .chip:hover { background: var(--moss-dark); color: #fff; }
+</style>
+<script src="count.js?v=d1732801" async></script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="./"><b>이남노트</b><span>이동·남사 길잡이</span></a>
+  <nav class="nav-links" aria-label="주 메뉴"><a href="./">홈</a><a href="map.html">지도</a><a href="news.html">소식</a><a href="about.html">소개</a></nav>
+</div></header>
+
+<main class="rt wrap narrow">
+  <header class="page-head">
+    <h1>동네 월세</h1>
+    <p>최근 여섯 달 동안 실제로 계약한 값이에요. 광고에 나온 값이 아니에요.</p>
+    <span class="src" id="src"></span>
+  </header>
+  <div class="areas" id="areas" role="group" aria-label="동네"></div>
+  <div id="out"><p class="card">불러오는 중…</p></div>
+
+  <section class="card">
+    <h2>보기 전에 알아 두세요</h2>
+    <ul class="know">
+      <li>월세와 보증금은 줄 세웠을 때 <b>가운데 있는 값</b>이에요. 관리비와 공과금은 들어 있지 않아요.</li>
+      <li>새로 들어간 계약만 셌어요. 살던 사람이 다시 맺은 계약은 뺐어요.</li>
+      <li>보증금 6천만 원 이하이면서 월세 30만 원 이하인 계약은 신고하지 않아도 돼요. 그래서 싼 방은 빠져 있을 수 있어요.</li>
+      <li>보증금이 큰 계약은 월세가 작아 보여서 뺐어요(원룸·빌라 2천만 원, 아파트 5천만 원 초과). 한 건물에서 한꺼번에 맺은 같은 계약은 한 건으로 셌어요.</li>
+      <li>자료에 방 개수가 없어서 넓이로 나눴어요. 단독·다가구는 계약 넓이, 나머지는 전용 넓이예요.</li>
+      <li>이남노트는 방을 소개하거나 중개하지 않아요.</li>
+    </ul>
+    <div class="go">
+      <a class="chip" href="map.html?door=realty">가까운 부동산 찾기</a>
+      <a class="chip" href="notices.html?tab=home">LH 청약·임대 공고</a>
+      <a class="chip" href="https://rt.molit.go.kr/" target="_blank" rel="noopener">국토교통부에서 낱낱이 보기 ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div class="grid">
+    <span>자료: 국토교통부 전월세 실거래가(단독·다가구, 연립·다세대, 오피스텔, 아파트) · 공공데이터포털</span>
+    <span>문의·제보: <a href="about.html#contact">알려 주세요</a> · <a href="about.html">소개·원칙</a></span>
+  </div>
+</div></footer>
+<script src="app.js?v=e6a423ee"></script>
+<script>
+(async () => {
+  const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let D;
+  try { const r = await fetch("data/rent.json", { cache: "no-cache" }); if (!r.ok) throw 0; D = await r.json(); if (!D.areas) throw 0; }
+  catch (e) { $("out").innerHTML = '<p class="card">월세 자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; return; }
+  const [, mo, dd] = D.at.slice(0, 10).split("-").map(Number), [, fm, fd] = D.from.split("-").map(Number), old = Date.now() - Date.parse(D.at) > 7 * 864e5;
+  $("src").textContent = `${old ? "오래된 자료" : "자동"} · 국토교통부 실거래가 · ${mo}월 ${dd}일 받음(${fm}월 ${fd}일부터)`; $("src").classList.toggle("stale", old);
+  // 만 원 → "2억 5,000만"
+  const won = v => v >= 10000 ? `${Math.floor(v / 10000)}억${v % 10000 ? ` ${(v % 10000).toLocaleString("ko-KR")}만` : ""}` : `${v.toLocaleString("ko-KR")}만`;
+  const py = m => Math.round(m / 3.3058);
+  const SIZE = [["원룸 크기", "30㎡(9평) 미만"], ["투룸 크기", "30~50㎡(9~15평)"], ["더 넓은 집", "50㎡(15평) 이상"]];
+  const pair = s => `<span class="won">월 ${won(s.rent)}<small>보증금 ${s.dep ? won(s.dep) : "없음"}</small></span>`;
+  const range = s => `${s.lo === s.hi ? `절반은 ${won(s.lo)} 원이에요` : `절반은 ${won(s.lo)}~${won(s.hi)} 원 사이`} · 계약 ${s.n}건`;
+  const room = (s, i) => `<div class="r"><b>${SIZE[i][0]}<small>${SIZE[i][1]}</small></b>` + (s.rent == null ? `<span class="won no">계약이 적어 값을 내지 않아요</span></div>`
+    : `${pair(s)}<p>${range(s)}${s.was ? `<br>그 앞 여섯 달은 월 ${won(s.was)} 원` : ""}</p></div>`);
+  // 넓이가 하나뿐인 단지는 이름과 넓이를 한 줄에
+  const apt = a => (a.rows.length > 1 ? `<h3>${esc(a.name)}</h3>` : "") + a.rows.map(l => `<div class="r"><b>${a.rows.length > 1 ? `전용 ${l.size}㎡` : `${esc(a.name)}<small>전용 ${l.size}㎡</small>`}</b>${l.rent == null ? `<span class="won no">월세 계약이 적어요</span>` : pair(l)}` +
+    `<p>${[l.rent == null ? "" : range(l), l.je ? `전세 ${won(l.je)} 원(${l.jn}건)` : ""].filter(Boolean).join("<br>")}</p></div>`).join("");
+  const deal = ([m, k, s, f, d, r]) => `<div class="r s"><b>${+m.slice(5)}월 · ${esc(k)} ${s}㎡(${py(s)}평)${f ? ` · ${+f < 0 ? `지하 ${-f}` : esc(f)}층` : ""}</b><span class="won"><small>보증금 ${d ? won(d) : "없음"}</small>월 ${won(r)}</span></div>`;
+  const APTS = 3; let all = false;
+  function draw(id) {
+    const a = D.areas.find(x => x.id === id) || D.areas[0];
+    $("areas").innerHTML = D.areas.map(x => `<button class="chip" type="button" data-a="${esc(x.id)}" aria-pressed="${x === a}">${esc(x.id)}</button>`).join("");
+    const rooms = `<section class="card"><h2>${esc(a.id)} 원룸·빌라·주택</h2><p>${{ "그 밖의 이동읍": "천리와 송전리를 뺀 마을을 묶었어요.", "그 밖의 남사읍": "한숲시티 둘레를 뺀 마을을 묶었어요.", "한숲시티": "완장리와 아곡리예요. 오피스텔도 들어 있어요." }[a.id] || "오피스텔도 들어 있어요."}</p>${a.rooms.map(room).join("")}</section>`;
+    const cut = all ? a.apts : a.apts.slice(0, APTS);
+    const apts = a.apts.length ? `<section class="card"><h2>${esc(a.id)} 아파트</h2>${cut.map(apt).join("")}${cut.length < a.apts.length ? `<button class="chip sm more" type="button" id="all">다른 아파트 ${a.apts.length - cut.length}곳 더 보기</button>` : ""}</section>` : "";
+    const n = L => L.reduce((s, x) => s + x.n, 0), aptFirst = n(a.apts.flatMap(x => x.rows)) > n(a.rooms);  // 한숲시티는 아파트가 먼저
+    $("out").innerHTML = (aptFirst ? apts + rooms : rooms + apts) +
+      (a.deals.length ? `<section class="card"><h2>${esc(a.id)} 최근 계약</h2><p>원룸·빌라·주택·오피스텔 새 계약, 최근 ${a.deals.length}건</p>${a.deals.map(deal).join("")}</section>` : "");
+  }
+  // 처음 열 동네: 주소(?a=천리) → 장소 찾기에서 고른 동네 → 천리
+  let saved = null; try { saved = localStorage.getItem("inam_from"); } catch (e) {}
+  let now = new URLSearchParams(location.search).get("a") || ({ "남사": "그 밖의 남사읍" }[saved] || saved);
+  draw(now);
+  $("areas").addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (!b) return; now = b.dataset.a; all = false; draw(now); $("areas").querySelector('[aria-pressed="true"]').scrollIntoView({ inline: "center", block: "nearest" }); history.replaceState(null, "", "?a=" + encodeURIComponent(now)); });
+  $("out").addEventListener("click", e => { if (e.target.id === "all") { all = true; draw(now); } });
+})();
+</script>
+</body>
+</html>

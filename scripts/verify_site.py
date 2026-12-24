@@ -173,6 +173,19 @@ def check_open(P):
             ok(2, f"open.json {name} {len(D[k])}곳 모두 지도에 있음")
 
 
+def check_living(P):
+    """월세(rent.json) 모양과, 어린이집 아이 수(childcare.json)가 붙을 곳이 지도에 있는지(2026-12-25)"""
+    R, C = load_json(DATA / "rent.json"), load_json(DATA / "childcare.json")
+    bad = [a["id"] for a in R["areas"] if len(a["rooms"]) != 3 or any("rent" in s and not (0 < s["lo"] <= s["rent"] <= s["hi"] < 1000) for s in a["rooms"] + [l for x in a["apts"] for l in x["rows"]])]
+    if len(R["areas"]) != 5 or bad:
+        fail(2, f"rent.json 값이 이상함: {bad or len(R['areas'])}")
+    else:
+        ok(2, "rent.json 동네 다섯 곳 값 정상")
+    have, got = {p["id"] for p in P if p.get("type") == "어린이집"}, set(C["of"])
+    if have != got:  # 새로 생기거나 닫은 곳. 다른 일로 하는 커밋까지 막지는 않는다
+        warn(2, f"어린이집 목록이 용인시 자료와 다름: 새로 {sorted(got - have)} 없어짐 {sorted(have - got)} → scripts/build_childcare.py --merge")
+
+
 def check_pins(P):
     bad = [p for p in P if not (isinstance(p.get("lat"), (int, float)) and isinstance(p.get("lng"), (int, float))
                                 and AREA[0] <= p["lat"] <= AREA[1] and AREA[2] <= p["lng"] <= AREA[3])]
@@ -413,7 +426,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     places = load_js(DATA / "places.js")["places"]  # 화면(map.html·첫 화면)이 읽는 쪽
     bus = load_js(DATA / "bus.js")
-    for fn, args in ((check_places, (places,)), (check_twins, ()), (check_counts, (bus,)), (check_extra, (places,)), (check_open, (places,)),
+    for fn, args in ((check_places, (places,)), (check_twins, ()), (check_counts, (bus,)), (check_extra, (places,)), (check_open, (places,)), (check_living, (places,)),
                      (check_pins, (places,)), (check_readers, ()), (check_bus, (bus,)), (check_graphics, (bus,)), (check_future, ()), (check_words, ())):
         try:
             fn(*args)

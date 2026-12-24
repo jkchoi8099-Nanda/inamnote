@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>이남노트 · 동네 지도</title>
-<meta name="description" content="용인 이동읍·남사읍의 식당·카페·지금 여는 병원·약국·유치원·학교·숙소를 종류별로 골라 보는 지도. 공공 인허가 데이터 기준.">
+<meta name="description" content="용인 이동읍·남사읍의 식당·카페·지금 여는 병원·약국·어린이집·학교·숙소를 종류별로 골라 보는 지도. 공공 인허가 데이터 기준.">
 <meta name="theme-color" content="#F2F4F6">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
@@ -94,6 +94,8 @@
   .pin.off i { background: #ADB5BD; }
   .pop .info dd.wk span { display: grid; grid-template-columns: auto 1fr; gap: 0 8px; }
   .pop .info dd.wk i { font-style: normal; color: var(--ink-3); }
+  .item .tx .cap { display: block; }
+  .rent-go { display: flex; justify-content: space-between; gap: 10px; margin: 0 0 10px; padding: 14px 16px; border-radius: var(--r-md); background: var(--moss-tint); color: var(--moss-dark); text-decoration: none; font-size: 15px; } .rent-go[hidden] { display: none; }
   .far { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
   .far h3 { font-size: 16px; margin: 14px 0 8px; }
   .far h3:first-child { margin-top: 0; }
@@ -209,12 +211,12 @@ window.mapReady = new Promise(ok => {
         <a href="map.html?q=마트"><img src="img/emoji/basket.webp" alt="" width="128" height="128">장보기</a>
         <a href="map.html?q=세탁"><img src="img/emoji/w-drop.webp" alt="" width="128" height="128">빨래방·세탁</a>
         <a href="map.html?q=미용실"><img src="img/emoji/sparkles.webp" alt="" width="128" height="128">미용실</a>
-        <a href="map.html?door=school"><img src="img/emoji/school.webp" alt="" width="128" height="128">학교·유치원</a>
+        <a href="map.html?door=school"><img src="img/emoji/school.webp" alt="" width="128" height="128"><span>어린이집·<br>학교</span></a>
         <a href="map.html?door=realty"><img src="img/emoji/house.webp" alt="" width="128" height="128">부동산</a>
       </div>
       <div class="st-more">
         <a class="chip sm" href="map.html?door=store">편의점</a><a class="chip sm" href="map.html?q=주유소">주유소</a><a class="chip sm" href="map.html?door=stay">숙소</a><a class="chip sm" href="map.html?door=golf">골프장</a>
-        <a class="chip sm" href="./#near">내 주변 정류소</a><a class="chip sm" href="mart.html">마트 전단 가격 비교</a>
+        <a class="chip sm" href="rent.html">동네 월세</a><a class="chip sm" href="./#near">내 주변 정류소</a><a class="chip sm" href="mart.html">마트 전단 가격 비교</a>
       </div>
     </div><div id="st-near"></div></div>
   </section>
@@ -241,6 +243,7 @@ window.mapReady = new Promise(ok => {
     <button class="grip" id="grip" type="button" aria-label="목록 크게 보기"></button>
     <aside class="side">
       <div class="cnt"><p class="count" id="count"></p><select id="from" aria-label="어디서 가까운 순으로 볼지"></select></div>
+      <a class="rent-go" id="rent-go" href="rent.html" hidden><b>동네 월세, 실제로 얼마에 계약했나</b><span>›</span></a>
       <ul class="list" id="list"></ul>
       <button class="chip more" id="more" hidden>더 보기</button>
       <section class="far" id="far" hidden></section>
@@ -271,12 +274,12 @@ window.mapReady = new Promise(ok => {
     { id: "laundry", label: "세탁소" },
     { id: "coin",  label: "빨래방" },  // 상가정보 + 직접 확인(places_manual.json)
     { id: "golf",  label: "골프장" },
-    { id: "school", label: "학교·유치원" },  // 전국초중등학교위치표준데이터(파일) → data/schools.json, 유치원알리미 → data/kindergartens.json
+    { id: "school", label: "어린이집·학교" },  // 용인시 어린이집 현황 → data/childcares.json, 유치원알리미 → data/kindergartens.json, 전국초중등학교위치표준데이터(파일) → data/schools.json
   ];
   const SUBS = {
     med: [["지금 여는 곳", (t, k, p) => !!(p.st && p.st.open)], ["병원", (t, k, p) => p.kind !== "약국" && !/치과|한의원/.test(t)],
       ["소아 진료", (t, k, p) => /소아청소년과/.test(p.subj || "") && !/치과|한의원/.test(t)], ["치과", t => /치과/.test(t)], ["한의원", t => /한의원/.test(t)], ["약국", (t, k, p) => p.kind === "약국"]],
-    school: [["유치원", t => t === "유치원"], ["초등학교", t => t === "초등학교"], ["중학교", t => t === "중학교"], ["고등학교", t => t === "고등학교"]],
+    school: [["어린이집", t => t === "어린이집"], ["유치원", t => t === "유치원"], ["초등학교", t => t === "초등학교"], ["중학교", t => t === "중학교"], ["고등학교", t => t === "고등학교"]],
     food: [
       // t: 인허가 업태, k: 상가정보 세부 업종(menu_kind, 2026-10-13) — '기타'로만 적힌 식당도 세부 업종으로 칩에 잡힌다
       ["한식", (t, k) => t === "한식" || t === "탕류(보신용)" || t === "냉면집" || t === "횟집" ||
@@ -326,6 +329,14 @@ window.mapReady = new Promise(ok => {
     OH = d; for (const p of places) if (d.of[p.id]) p.oh = d.of[p.id];
     setStatus(); freshPins(); if (state.door === "med" || state.q) render(!shown.length);
   }).catch(() => { ohErr = true; if (state.door === "med") render(false); });
+  // 어린이집에 다니는 아이 수(2026-12-25): 날마다 새로 받는 값(update_living.py)이 있으면 그것, 못 받으면 places.js에 든 값
+  let ccAt = "";
+  fetch("data/childcare.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(d => {
+    if (!d?.of) return;
+    ccAt = `${+d.at.slice(5, 7)}월 ${+d.at.slice(8, 10)}일`;
+    for (const p of places) if (p.cc && d.of[p.id]) [p.cc.cap, p.cc.kids] = d.of[p.id];
+    if (state.door === "school" || state.q) render(false);
+  }).catch(() => {});
   setInterval(() => {
     if (!OH || document.hidden || !med()) return;
     const all = () => places.filter(p => p.door === "med").map(p => p.st?.text).join(), was = all();
@@ -427,6 +438,8 @@ window.mapReady = new Promise(ok => {
         ${p.oh ? `<dt>시간</dt><dd class="wk">${OpenHours.week(p.oh.hours).map(([d, v]) => `<span><i>${d}</i>${v}</span>`).join("")}${p.oh.note ? `<span>${esc(p.oh.note)}</span>` : ""}</dd>` : ""}
         ${p.door === "med" && p.type === "의원" && p.subj ? `<dt>과목</dt><dd>${esc(p.subj)}</dd>` : ""}
         ${p.kg ? `<dt>유형</dt><dd>${esc(p.kg.found)}</dd><dt>정원</dt><dd>${p.kg.cap}명 · 다니는 아이 ${p.kg.kids}명 <span class="none">${esc(p.kg.term)}</span></dd><dt>통학차</dt><dd>${p.kg.bus == null ? "정보 없음" : p.kg.bus ? "있음" : "없음"}</dd>` : ""}
+        ${p.cc ? `<dt>유형</dt><dd>${esc([p.cc.found, ...(p.cc.more || [])].join(" · "))}</dd><dt>정원</dt><dd>${p.cc.cap}명 · 다니는 아이 ${p.cc.kids}명 <span class="none">${ccAt ? `${esc(ccAt)} · ` : ""}용인시</span></dd>` +
+          `<dt>자리</dt><dd>${p.cc.kids ? `반마다 달라요. 전화로 물어보고, 입소 대기는 <a class="tel" href="https://www.childcare.go.kr/" target="_blank" rel="noopener">아이사랑</a>에서 신청해요.` : "다니는 아이가 없는 것으로 나와요. 문을 여는지 전화로 확인하세요."}</dd>` : ""}
         ${p.hours ? `<dt>영업</dt><dd>${esc(p.hours)}${p.closed ? ` · ${esc(p.closed)}` : ""}</dd>` : ""}
         ${p.since ? `<dt>인허가</dt><dd>${esc(p.since.slice(0, 4))}년</dd>` : ""}
       </dl></div>`;
@@ -444,7 +457,7 @@ window.mapReady = new Promise(ok => {
     `<a class="mbtn go" href="${naverUrl(p)}" target="_blank" rel="noopener" data-go="${esc(p.id)}" aria-label="${esc(p.name)} 네이버 길찾기">길찾기</a>` +
     (!menu ? "" : p.menu ? `<button class="mbtn ghost" type="button" data-menu="${esc(p.id)}" aria-expanded="false">메뉴 ${menuCount(p)}</button>`
       : ["food", "cafe"].includes(p.cat) ? `<a class="mbtn ghost" href="${naverUrl(p)}" target="_blank" rel="noopener" data-naver="${esc(p.id)}" aria-label="${esc(p.name)} 메뉴, 네이버에서 보기">메뉴 ↗</a>` : "") + "</div>";
-  const rowHtml = (p, menu) => `<li class="item" data-id="${esc(p.id)}"><b role="button" tabindex="0"${menu === false ? "" : ' aria-expanded="false"'}>${esc(p.name)}</b><div class="ln"><div class="tx"><span>${esc(kindOf(p))} · ${p.d != null ? `<em class="dist">${fmt(p.d)}</em>` : esc(town(p.addr))}${p.kg ? ` · 정원 ${p.kg.cap}명` : ""}</span>${ohText(p)}</div>${acts(p, menu)}</div>${menu === false ? "" : topMenu(p)}</li>`;
+  const rowHtml = (p, menu) => `<li class="item" data-id="${esc(p.id)}"><b role="button" tabindex="0"${menu === false ? "" : ' aria-expanded="false"'}>${esc(p.name)}</b><div class="ln"><div class="tx"><span>${esc(kindOf(p))} · ${p.d != null ? `<em class="dist">${fmt(p.d)}</em>` : esc(town(p.addr))}${p.kg ? ` · 정원 ${p.kg.cap}명` : ""}</span>${p.cc ? `<span class="cap">정원 ${p.cc.cap}명 · 다니는 아이 ${p.cc.kids}명</span>` : ""}${ohText(p)}</div>${acts(p, menu)}</div>${menu === false ? "" : topMenu(p)}</li>`;
   // 가서 먹는 곳이 아닌 회사(출장조리·급식)는 어느 순서에서든 맨 뒤로
   const late = p => p.type === "출장조리" || /푸드서비스|급식|구내식당/.test(p.name);
   // 가까운 순. 동네를 안 골랐으면 네 동네 가운데 가장 가까운 곳까지의 거리로(가나다순이면 외딴 공장 안 식당이 맨 위에 왔다)
@@ -655,6 +668,7 @@ window.mapReady = new Promise(ok => {
     expand();
     if (!r.length && !state.q && state.sub === "지금 여는 곳") document.getElementById("count").innerHTML = OH ? "<b>지금 이동·남사에 문 연 병원·약국이 없어요.</b>" : ohErr ? "여는 시간을 받지 못했어요. 잠시 뒤 다시 열어 주세요." : "여는 시간을 확인하는 중…";
     document.getElementById("more").hidden = r.length <= state.shown;
+    document.getElementById("rent-go").hidden = state.q ? !/월세|전세|원룸|투룸|자취|방 ?구|집 ?구|부동산|빌라/.test(state.q) : state.door !== "realty";
     renderFar();
     if (window.BlogSearch) BlogSearch.update(document.getElementById("blog"), state.q, r.length);  // 메뉴로 찾기: 목록이 적으면 네이버 블로그 결과를 따로 붙인다
     setTimeout(() => { layout(); syncLabels(); }, 0);  // 지도가 안 움직여도(검색·필터만 바뀌어도) 핀 자리와 이름을 다시 맞춘다
@@ -771,7 +785,7 @@ window.mapReady = new Promise(ok => {
   }
 
   document.getElementById("note").textContent =
-    `출처: ${D.source} · ${D.updated_at.slice(0, 10)} 받음. 유치원은 유치원알리미(교육부). 문을 닫았는데 남아 있는 곳이 있을 수 있어요. 거리는 동네 가운데(남사는 내기 마을)나 내 위치에서 잰 직선 거리예요.`;
+    `출처: ${D.source} · ${D.updated_at.slice(0, 10)} 받음. 어린이집은 용인시, 유치원은 유치원알리미(교육부). 문을 닫았는데 남아 있는 곳이 있을 수 있어요. 거리는 동네 가운데(남사는 내기 마을)나 내 위치에서 잰 직선 거리예요.`;
   // 키보드·화면 낭독기: 이름에 초점을 두고 엔터·스페이스로 연다
   for (const el of ["list", "start"]) document.getElementById(el).addEventListener("keydown", e => {
     if ((e.key === "Enter" || e.key === " ") && e.target.matches('[role="button"]')) { e.preventDefault(); e.target.click(); }

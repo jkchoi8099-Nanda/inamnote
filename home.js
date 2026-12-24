@@ -61,7 +61,7 @@
           m("부동산", "realty"), q("마트", "마트"), m("골프장", "golf")] },
         // 마트 전단 가격 비교(10-21 시범, 사용자 "적당한 곳에 일단 넣어줘 … 위치를 잡을 때 참고") — 자리는 나중에 바뀔 수 있다
         { ...go("마트 전단 가격 비교", "mart.html", "으뜸·엔마트·정동 전단, 같은 물건끼리(시범)"), emoji: "money" },
-        { label: "학교·유치원", emoji: "school", desc: "유치원·초·중·고", kids: ["유치원", "초등학교", "중학교", "고등학교"].map(s => sub(s, "school", s, p => p.door === "school" && p.type === s)) },
+        { label: "어린이집·학교", emoji: "school", desc: "어린이집·유치원·초·중·고", kids: ["어린이집", "유치원", "초등학교", "중학교", "고등학교"].map(s => sub(s, "school", s, p => p.door === "school" && p.type === s)) },
         { ...go("동네에서 찾기", "map.html", "송전·천리·한숲시티·남사, 가까운 순"), emoji: "map" },
       ] },
     { id: "bus", pre: "이남", label: "버스 현황", desc: "지금 어디쯤 오나", emoji: "bus", size: "half", theme: "warm",
@@ -97,7 +97,8 @@
       kids: [
         { label: "보상·이주", emoji: "money", desc: "LH 보상 공고, 자주 묻는 질문", kids: [t("보상 공고(LH·용인시)", "comp"), go("보상·이주 궁금한 점", "news.html#faq-comp"), go("땅·집 거래 허가", "news.html#faq-land")] },
         { label: "공식 발표", emoji: "loud", desc: "토지이음 고시·LH·읍 소식·용인시", kids: [t("공식 고시", "gosi"), t("LH 소식", "lh"), t("읍 소식", "eup"), t("용인시 소식", "city"), go("공식 소식 전체", "notices.html")] },
-        { ...t("청약·임대", "home", "LH 공고"), emoji: "house" },
+        // 월세 실거래(2026-12-25)는 청약과 한 줄에: 둘 다 '살 집'을 찾는 사람이 본다
+        { label: "집 구하기", emoji: "house", desc: "동네 월세, LH 청약·임대", kids: [go("동네 월세 얼마", "rent.html"), t("청약·임대 공고", "home")] },
         // 혜택 목록(data/benefits.js, 약 280KB)은 첫 화면에서 안 불러온다 → 숫자 없이 둔다
         { label: "혜택·생활 제도", emoji: "gift", desc: "용인·경기 지원금, 사장님 지원사업, 생활 제도", kids: [
           go("용인시 혜택", "benefits.html?area=yongin#list-sec"), go("경기도 혜택", "benefits.html?area=gg#list-sec"),
@@ -136,7 +137,7 @@
   const loadScript = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
   const needBus = () => Promise.all([window.BUS ? 0 : loadScript("data/bus.js"), window.Arrive ? 0 : loadScript("arrive.js")]);
   // 지도 문 이름(map.html DOORS와 같은 말)과 검색으로 세는 생활 업종
-  const DOOR_NAME = { food: "식당", cafe: "카페·간식", store: "편의점", stay: "숙소", laundry: "세탁소", coin: "빨래방", golf: "골프장", school: "학교·유치원", realty: "부동산" };
+  const DOOR_NAME = { food: "식당", cafe: "카페·간식", store: "편의점", stay: "숙소", laundry: "세탁소", coin: "빨래방", golf: "골프장", school: "어린이집·학교", realty: "부동산" };
   const NEAR_Q = ["약국", "병원", "미용실", "마트"];
   let nearTimer = 0;
 
