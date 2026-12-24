@@ -328,6 +328,26 @@ def check_graphics(bus):
     ok(6, f"공사 연표 {len(plan['rows'])}줄 · 막차 {sum(len(v) for v in last['wd'].values())}곳 · 보상 {nums}")
 
 
+# 예상도 쪽(future.html·future.js)과 소식 화면이 같이 쓰는 날짜·숫자. 소식에서 바뀌면 여기 걸린다 → 예상도 글과 이 목록을 같이 고친다
+FUTURE_SAY = ["2029년 10월", "2040년", "2033년 말", "2027년 12월", "1,800일", "12.53km", "8,911억 원", "3.4km", "2028년 말", "45.3km", "추가 검토 사업", "777만㎡", "2027년 상반기"]
+
+
+def check_future():
+    """10년 뒤 예상도(2026-12-24): 그림 파일이 다 있는지, 소식 화면과 다른 날짜를 말하지 않는지"""
+    flat = lambda h: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h))
+    news = flat((SITE / "news.html").read_text(encoding="utf-8"))
+    fut = flat((SITE / "future.html").read_text(encoding="utf-8")) + (SITE / "future.js").read_text(encoding="utf-8")
+    for s in FUTURE_SAY:
+        for name, t in (("소식 화면", news), ("예상도 쪽", fut)):
+            if s not in t:
+                fail(7, f"{name}에 '{s}'가 없다 — 날짜가 바뀌었으면 future.html·future.js(PINS·YEARS)와 이 검사의 FUTURE_SAY를 같이 고친다")
+    d = load_js(DATA / "future.js")
+    gone = [f"{n}-{z}" for n in d["shots"] for z in "sl" if not (SITE / "img" / "future" / f"{n}-{z}.webp").exists()]
+    if gone or not d["shots"]:
+        fail(7, f"예상도 그림 파일 없음 {gone[:5]}")
+    ok(7, f"예상도 그림 {len(d['shots'])}장 · 같이 쓰는 숫자 {len(FUTURE_SAY)}개")
+
+
 def og_key(plan):
     """공유 그림에 나오는 값만 모은 지문(build_og.py가 찍을 때 scripts/og_news.key에 적는다)"""
     return json.dumps([[r["name"], r.get("from"), r.get("none")] + [[m["at"], m["what"], m["when"]] for m in r.get("marks", [])] for r in plan["rows"]], ensure_ascii=False)
@@ -379,7 +399,7 @@ def main():
     places = load_js(DATA / "places.js")["places"]  # 화면(map.html·첫 화면)이 읽는 쪽
     bus = load_js(DATA / "bus.js")
     for fn, args in ((check_places, (places,)), (check_twins, ()), (check_counts, (bus,)), (check_extra, (places,)),
-                     (check_pins, (places,)), (check_readers, ()), (check_bus, (bus,)), (check_graphics, (bus,)), (check_words, ())):
+                     (check_pins, (places,)), (check_readers, ()), (check_bus, (bus,)), (check_graphics, (bus,)), (check_future, ()), (check_words, ())):
         try:
             fn(*args)
         except Exception as e:  # 자료 모양이 바뀌어 검사 자체가 깨지면 그것도 실패로 — 조용히 넘어가지 않는다

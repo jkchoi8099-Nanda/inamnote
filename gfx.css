@@ -72,3 +72,12 @@
 .fold[open]>summary::after{content:"접기"}
 .fold>.step{margin:2px 0 0;font-size:14px;color:var(--ink-2)}
 .fold>:last-child{padding-bottom:18px}
+
+/* 10년 뒤 예상도 입구(첫 화면·소식 공사 시계) */
+.fx-door { position: relative; display: block; border-radius: 26px; overflow: hidden; background: #26333d; color: #fff; text-decoration: none; margin: 14px 0; }
+.fx-door img { width: 100%; height: clamp(210px, 34vw, 380px); object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.fx-door:hover img { transform: scale(1.03); }
+.fx-door span { position: absolute; inset: auto 0 0; padding: 64px 22px 20px; background: linear-gradient(transparent, rgba(10, 16, 24, .82)); display: grid; gap: 4px; }
+.fx-door b { font-size: clamp(21px, 3vw, 28px); font-weight: 800; letter-spacing: -.04em; line-height: 1.25; }
+.fx-door small { font-size: 14.5px; font-weight: 600; line-height: 1.45; color: rgba(255, 255, 255, .88); }
+@media (prefers-reduced-motion: reduce) { .fx-door img { transition: none; } .fx-door:hover img { transform: none; } }
