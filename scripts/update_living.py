@@ -26,7 +26,7 @@ import time
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
-from statistics import median
+from statistics import median, quantiles
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from update_today import KEY_ERR, KEY_FAIL, ROOT, get, now_kst  # noqa: E402
@@ -71,7 +71,7 @@ def contracts(key, now):
         while True:
             if time.monotonic() > stop:
                 raise RuntimeError("월세를 %d초 안에 다 못 받음" % LIMIT)
-            root = parse(get(f"https://apis.data.go.kr/1613000/{op}/get{op}", {"LAWD_CD": SGG, "DEAL_YMD": ym, "numOfRows": 1000, "pageNo": page}, key, timeout=20), kind + ym)
+            root = parse(get(f"https://apis.data.go.kr/1613000/{op}/get{op}", {"LAWD_CD": SGG, "DEAL_YMD": ym, "numOfRows": 1000, "pageNo": page}, key, timeout=20, drops=4, until=stop), kind + ym)
             total = root.findtext(".//totalCount")
             if total is None:
                 raise RuntimeError(f"{kind} {ym} 응답이 이상함: {root.findtext('.//resultMsg')}")
@@ -96,9 +96,9 @@ def tidy(rows):
 
 
 def quart(v):
-    v = sorted(v)
-    at = lambda p: v[min(len(v) - 1, int(len(v) * p))]
-    return round(at(.25)), round(median(v)), round(at(.75))
+    """25%·50%·75% 자리. 자리가 두 값 사이면 그 사이를 나눈 값. 전에는 가까운 값을 골라 3건이면 최솟값·최댓값이
+    '절반은 …'으로 나갔다(2026-12-26 Codex 검수)."""
+    return tuple(round(x) for x in quantiles(v, n=4, method="inclusive"))
 
 
 def once(rows):

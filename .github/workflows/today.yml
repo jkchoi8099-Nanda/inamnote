@@ -8,7 +8,12 @@ name: today
 on:
   schedule:
     - cron: "7,37 * * * *"   # UTC 기준 매시 7분·37분 (KST도 같은 분). GitHub 예약은 몇 분~수십 분 늦을 수 있다
-  workflow_dispatch: {}
+  workflow_dispatch:   # 버스 중계 서버(relay)가 45분마다 이것으로 깨운다. force는 사람이 돌릴 때만 켠다
+    inputs:            # (전에는 깨울 때마다 '모두 새로 받기'가 돼 '하루 한 번'이 꺼져 있었다, 2026-12-26)
+      force:
+        description: "병원·약국·월세·어린이집을 지금 새로 받기"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -34,12 +39,12 @@ jobs:
         if: always()   # 날씨가 실패해도 따로 받는다
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
-        run: python scripts/update_open.py ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}   # 손으로 돌리면 바로 새로 받는다
+        run: python scripts/update_open.py ${{ inputs.force && '--force' || '' }}   # 바로 새로 받기: gh workflow run today.yml -f force=true
       - name: 월세·어린이집 받기   # 하루 한 번쯤. 못 받으면 지난 값을 쓰고, 이레 넘게 못 받았을 때만 실패 메일(하루 한 번)
         if: always()
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
-        run: python scripts/update_living.py ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
+        run: python scripts/update_living.py ${{ inputs.force && '--force' || '' }}
       - name: 바뀌었으면 커밋
         if: always()   # 일부만 받아도(지난 값 유지) 반영한다. 앞 단계가 실패했으면 작업 전체는 실패로 남는다
         run: |

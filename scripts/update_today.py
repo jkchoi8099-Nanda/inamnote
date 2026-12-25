@@ -12,10 +12,12 @@ GitHub Actions가 30분마다 실행한다(.github/workflows/today.yml).
 엔드포인트·파라미터는 2026-10-08 기준 문서 기억에 따른 것이라 키를 받은 뒤 첫 실행에서 확인한다.
 소스 하나가 실패해도 나머지는 갱신하고, 실패한 소스는 직전 값을 그대로 두고 ok=false로 표시한다.
 """
+import http.client
 import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -42,20 +44,31 @@ def now_kst():
     return datetime.now(KST)
 
 
-def get(url, params, key, timeout=20):
+def get(url, params, key, timeout=20, drops=1, until=None):
     q = dict(params)
     q["serviceKey"] = key
     full = url + "?" + urllib.parse.urlencode(q)
     req = urllib.request.Request(full, headers={"User-Agent": "inamnote-today/1.0"})
     # 에어코리아가 30분 실행 중 약 17%를 시간 초과로 실패했다(10-12~14 미리보기 기록 13/76회, 사이사이 성공) → 시간 초과만 한 번 더
-    for attempt in (1, 2):
+    # GitHub 서버에서 부르면 답 없이 연결을 끊는 일이 잦다(2026-12-25, 실행마다 1~4번. 한국 PC에서는 20번에 0번) → 끊김은 drops번 더
+    slow, cut = 1, drops
+    while True:
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read().decode("utf-8", errors="replace")
-        except (TimeoutError, urllib.error.URLError) as e:  # 읽기 시간 초과 / 연결 시간 초과(URLError로 감싸 옴)
-            if attempt == 2 or not isinstance(getattr(e, "reason", e), TimeoutError):
+        except (OSError, http.client.HTTPException) as e:  # 시간 초과·끊김은 그대로 오기도, URLError로 감싸 오기도 한다
+            why = getattr(e, "reason", e)
+            if until and time.monotonic() > until:  # 부른 쪽이 정한 시간이 지났으면 더 하지 않는다
                 raise
-            print("시간 초과, 다시 시도:", url.rsplit("/", 1)[-1], file=sys.stderr)
+            if isinstance(why, TimeoutError) and slow:
+                slow -= 1
+                print("시간 초과, 다시 시도:", url.rsplit("/", 1)[-1], file=sys.stderr)
+            elif isinstance(why, (ConnectionResetError, http.client.IncompleteRead)) and cut:
+                cut -= 1
+                print("연결 끊김, 다시 시도:", url.rsplit("/", 1)[-1], file=sys.stderr)
+                time.sleep(1)
+            else:
+                raise
 
 
 # 공공데이터포털은 키가 틀리거나 만료되면 JSON 대신 이런 이름이 든 오류 XML을 준다 → 'JSON 아님'(일시 오류)과 갈라 바로 실패로
