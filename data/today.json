@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-26T05:49+09:00",
+ "generated_at": "2026-12-26T06:30+09:00",
  "example": false,
  "sources": {
   "weather": {
-   "ok": false,
-   "at": "2026-12-26T05:49+09:00",
+   "ok": true,
+   "at": "2026-12-26T06:30+09:00",
    "data": {
     "temp": "-10.1",
     "sky": "맑음",
@@ -1091,8 +1091,7 @@
       }
      }
     ]
-   },
-   "error": "<urlopen error timed out>"
+   }
   },
   "mid": {
    "ok": false,
@@ -1180,51 +1179,48 @@
      }
     ]
    },
-   "error": "<urlopen error timed out>"
+   "error": "'body'"
   },
   "alerts": {
-   "ok": false,
-   "at": "2026-12-26T05:49+09:00",
+   "ok": true,
+   "at": "2026-12-26T06:31+09:00",
    "data": {
     "items": [
      "한파경보 발효 중 · 용인동북부·용인남부",
      "한파주의보 발효 중 · 용인서북부"
     ]
-   },
-   "error": "<urlopen error timed out>"
+   }
   },
   "air": {
-   "ok": false,
-   "at": "2026-12-26T05:49+09:00",
+   "ok": true,
+   "at": "2026-12-26T06:31+09:00",
    "data": {
     "station": "이동읍",
-    "time": "2026-12-26 05:00",
-    "pm10": "21",
+    "time": "2026-12-26 06:00",
+    "pm10": "17",
     "pm25": "9",
     "pm10_grade": "좋음",
     "pm25_grade": "좋음",
-    "o3": "0.032",
+    "o3": "0.031",
     "o3_grade": "보통",
     "khai": "52",
     "khai_grade": "보통"
-   },
-   "error": "<urlopen error timed out>"
+   }
   },
   "holiday": {
-   "ok": false,
-   "at": "2026-12-26T05:49+09:00",
+   "ok": true,
+   "at": "2026-12-26T06:31+09:00",
    "data": {
     "today": false,
     "tomorrow": false,
     "days": [
      "20261225"
     ]
-   },
-   "error": "<urlopen error timed out>"
+   }
   },
   "pharmacies": {
-   "ok": false,
-   "at": "2026-12-26T05:49+09:00",
+   "ok": true,
+   "at": "2026-12-26T06:31+09:00",
    "data": {
     "items": [
      {
@@ -1472,8 +1468,7 @@
       }
      }
     ]
-   },
-   "error": "<urlopen error timed out>"
+   }
   }
  }
 }
