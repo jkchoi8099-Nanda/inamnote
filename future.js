@@ -1,5 +1,5 @@
 /* 10년 뒤 예상도 보기(future.html, 2026-12-24). 보기 다섯 + 산책길(walk, 2036년 한 해만) + 드론 영상(fly). 바로 가는 주소는 future.html#v-songjeon, #v-fly처럼 쓴다.
-   점·선 자리와 있는 그림 목록 = data/future.js (바깥 저장소 예상도/scripts/export.py가 만든다). 글은 이 파일 PINS·YEARS에서 고친다.
+   점·선 자리와 있는 그림 목록 = data/future.js (바깥 저장소 예상도/scripts/export.py가 만든다). 글은 이 파일 PINS·YEARS·NEWS에서 고친다.
    글을 고치면 future.html 아래 글, news.html, data/plan.js와 숫자가 맞는지 본다. */
 (() => {
   const F = window.FUTURE, $ = (id) => document.getElementById(id), fx = $("fx");
@@ -18,6 +18,15 @@
     2033: "시내 북쪽으로 국도 45호선 새 길과 다리가 지나갑니다. 왼쪽 뒤 아파트는 송전3지구이고, 입주 시기는 발표되지 않아 어림으로 넣었습니다.",
     2036: "시내 뒤로 팹 네 기가 돌고 5호기를 짓습니다. 시내 건물은 지금 모습 그대로 둔 것이라, 실제로는 새 건물이 더 들어설 수 있습니다.",
     2040: "팹 여섯 기가 모두 선 해입니다(정부 완공 목표). 시내 건물은 지금 모습 그대로 두었습니다." };
+  // 해를 바꾸면 그림 위에 잠깐 뜨는 글(아래 say). 그해부터의 모습을 적는다. 앞에 보던 해와 글이 다르면 '달라진 것'이고 빈 글은 띄우지 않는다. 거꾸로 돌아가도 맞는 말이어야 한다
+  const NEWS = {
+    fab: { c: "var(--c-fab)", 2026: "산단은 땅을 파기 전", 2030: "팹 1호기 가동, 2호기 짓는 중", 2033: "팹 3기 가동, 4호기 터 닦는 중", 2036: "팹 4기 가동, 5호기 짓는 중", 2040: "팹 6기 모두 가동" },
+    land: { c: "var(--c-fab)", 2030: "산단 동쪽은 땅 고르는 중", 2033: "" },
+    r45: { c: "#4FC3FF", 2033: "45호선 새 길 개통" }, r45a: { c: "var(--c-road)", 2026: "45호선은 지금 길 그대로", 2033: "" }, r84: { c: "#4FC3FF", 2026: "84호선은 공사 중", 2030: "84호선 새 길 개통" },
+    town: { c: "var(--c-home)", 2026: "신도시 짓기 전", 2030: "신도시 땅 고르는 중", 2033: "신도시 첫 입주", 2036: "신도시 입주 중, 일부는 공사 중", 2040: "신도시 완성" },
+    s3: { c: "var(--c-home)", 2026: "송전3지구 들어서기 전", 2033: "송전3지구 아파트 들어섬" }, cl: { c: "var(--c-home)", 2030: "천리지구 아파트 들어섬" },
+    sj: { c: "var(--c-spot)", 2026: "송전리 시내는 지금 모습으로 둠" } };   // sj는 시내만 보이고 달라진 것이 모두 화면 밖일 때만
+  const SAY = { hero: "fab r45 r45a town s3 land cl r84", songjeon: "fab r45 r45a s3 land", fab: "fab r45 r45a s3 land town cl", town: "town fab r45 r45a", map: "fab r45 r45a town s3 land cl r84" };   // 보기마다 띄울 것, 앞에 적은 것이 먼저
   // 한 해만 그린 보기: 연도 고르기·지금과 비교·이름표를 치우고, 다른 보기로 가면 보던 해로 돌아간다
   const ONE = { walk: 2036 };
   const WALK = "2036년 가을, 국가산단 안 물가에서 북쪽을 바라본 모습입니다. 앞의 넓은 물은 산단 도면의 저류지(빗물을 모아 두는 곳)이고 그 너머가 송전천입니다. 왼쪽 언덕 위가 팹, 높은 다리는 산단 양쪽을 잇는 횡단교량입니다. 용인시가 송전천 산책로를 만들어 이동호수공원과 잇겠다고 밝혔지만(2026년 3월) 설계는 찾지 못했습니다. 그래서 길의 자리와 모양, 물 높이, 나무·꽃, 언덕의 축대는 어림으로 그렸습니다.";   // 근거: 용인시 발표 2026-03-16(아시아경제·경기매일), 상위 계획 확정 전
@@ -130,14 +139,15 @@
     $("fx-lines").innerHTML = s; tidy();
   }
   function tidy() {   // 이름표끼리 겹치거나 화면 글과 겹치면 점으로 줄인다
-    const W = cv.clientWidth, c0 = cv.getBoundingClientRect(), done = [...fx.querySelectorAll(".fx-tools, .fx-year, .fx-time")].filter((e) => e.offsetWidth).map((e) => { const r = e.getBoundingClientRect(); return [r.left - c0.left, r.top - c0.top - (e.dataset.mark ? 20 : 0), r.right - c0.left, r.bottom - c0.top]; });   // 위쪽 단추, 큰 연도, 그림 위에 뜬 연도 단추(와 그 위 밝힘 글) 자리도 비워 둔다
+    if (NB.classList.contains("on")) aim();
+    const W = cv.clientWidth, c0 = cv.getBoundingClientRect(), done = [...fx.querySelectorAll(".fx-tools, .fx-year, .fx-time, .fx-now.on")].filter((e) => e.offsetWidth).map((e) => { const r = e.getBoundingClientRect(); return [r.left - c0.left, r.top - c0.top - (e.dataset.mark ? 20 : 0), r.right - c0.left, r.bottom - c0.top]; });   // 위쪽 단추, 큰 연도, 그림 위에 뜬 연도 단추(와 그 위 밝힘 글) 자리도 비워 둔다
     for (const b of $("fx-pins").children) {
       b.classList.remove("dot"); const x = b.offsetLeft - b.offsetWidth / 2, y = b.offsetTop - b.offsetHeight, r = [x - 3, y - 2, x + b.offsetWidth + 3, y + b.offsetHeight - 14];
       if (r[0] < 0 || r[2] > W || done.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1])) b.classList.add("dot"); else done.push(r);
     }
   }
   function open(p, b) {
-    if (st.card === p.k) return shut(); st.card = p.k;
+    if (st.card === p.k) return shut(); st.card = p.k; hush();
     for (const q of $("fx-pins").children) q.setAttribute("aria-expanded", q === b);
     card.innerHTML = `<button class="x" type="button" aria-label="닫기">×</button><h3 id="fx-card-t" tabindex="-1">${esc(p.name)}</h3><span class="stage" data-step="${p.step}"><span class="bar"><i></i><i></i><i></i><i></i></span>지금 단계: ${STEP[p.step]}</span><p>${esc(p.text)}</p>`
       + (p.was || p.now ? `<dl>${p.was ? `<div><dt>처음</dt><dd>${esc(p.was)}</dd></div>` : ""}${p.now ? `<div><dt>지금 계획</dt><dd>${esc(p.now)}</dd></div>` : ""}</dl>` : "")
@@ -150,6 +160,37 @@
   function shut() {   // 카드 안에 있던 초점은 눌렀던 점으로 돌려준다(키보드·화면 읽기, Codex 검수 12-24)
     const k = st.card, back = card.contains(document.activeElement); st.card = null; card.hidden = true;
     for (const q of $("fx-pins").children) { q.setAttribute("aria-expanded", "false"); if (back && q.dataset.k === k) q.focus({ preventScroll: true }); }
+  }
+
+  /* ── 해를 바꾸면 '달라진 것'을 그림 위에 잠깐 띄운다(2026-12-25). 키운 그림에서는 아래 설명 글이 안 보여서 ──
+     앞에 보던 해(비교 중이면 지금)와 견줘 세 가지까지. 보이는 곳의 것이 먼저고, 화면 밖의 것은 가까운 것부터 그쪽을 가리키는 화살표를 붙인다.
+     화면 읽기에서는 뺀다(같은 내용을 아래 설명 글이 읽어 준다). 자리는 data/future.js의 spots(예상도/scripts/overlay.py) */
+  const NB = $("fx-now"); let said = 0;
+  const tell = (k, y) => { let t = ""; for (const q in NEWS[k]) if (q <= y) t = NEWS[k][q]; return t; };
+  function where(k, from) {   // 그 글의 자리. 팹은 모습이 바뀐 호기와, 그 사이에 바뀐 산단 땅(서쪽은 2030년, 동쪽은 2033년 그림부터 지금 계획 모습)
+    const V = F.views[st.view], S = V.spots || {}, on = (f, y) => (y + .95 >= FAB[f][0]) + (y + .95 >= FAB[f][1]), past = (t) => (from < t) !== (st.y < t);
+    const all = k === "fab" ? [...Object.keys(FAB).filter((f) => on(f, from) !== on(f, st.y)), past(2030) && "west", (past(2030) || past(2033)) && !tell("land", st.y) && "land"] : [k];
+    return all.flatMap((n) => S[n] || (V.lines[n === "r45" ? "r45new" : n] || []).flat()).filter(([u, v]) => u > 0 && u < 1 && v > 0 && v < 1);
+  }
+  function reach(at) {   // 지금 보이는 곳에서 그 자리까지 [몇 px, 그쪽 각도(위쪽이 0)]. 보이면 0px. 휴대폰에서 위쪽 단추와 아래쪽 글에 가린 띠는 안 보이는 것으로 친다
+    const s = stage.getBoundingClientRect(), bar = YB.parentNode.getBoundingClientRect().top, on = bar < s.bottom ? 52 : 0, [a, b] = spot(0, Math.max(on, -s.top)), [c, d] = spot(s.width, Math.min(s.height, bar - s.top - on, innerHeight - s.top)), W = cv.clientWidth, T = cv.clientHeight; let best = 1e9, p;
+    for (const q of at) { const far = Math.hypot(Math.max(a - q[0], 0, q[0] - c) * W, Math.max(b - q[1], 0, q[1] - d) * T); if (far < best) { best = far; p = q; } }
+    return [best < 1 ? 0 : best, Math.round(Math.atan2((p[1] - (b + d) / 2) * T, (p[0] - (a + c) / 2) * W) * 57.3) + 90];
+  }
+  function aim() { for (const b of NB.children) { const [far, deg] = reach(b.at); b.classList.toggle("far", far > 0); b.firstChild.style.transform = far ? `rotate(${deg}deg)` : ""; } }
+  const hush = () => { clearTimeout(said); if (!NB.classList.contains("on")) return; NB.classList.remove("on"); fx.classList.remove("told"); if (!g) tidy(); };
+  function say(from) {
+    const base = st.cmp ? 2026 : from; st.from = from; clearTimeout(said);
+    const list = (SAY[st.view] ? SAY[st.view].split(" ") : []).map((k) => ({ k, t: tell(k, st.y), at: where(k, base) })).filter((n) => n.t && n.at.length && n.t !== tell(n.k, base)); if (!list.length || !card.hidden) return hush();
+    list.forEach((n) => { n.far = reach(n.at)[0]; }); list.sort((p, q) => p.far - q.far);
+    const sj = where("sj"); if (list[0].far && sj.length && !reach(sj)[0]) list.unshift({ k: "sj", t: tell("sj", st.y), at: sj });
+    const key = [st.view, base, st.y].join(); if (!NB.classList.contains("on") || NB.dataset.key !== key) {   // 같은 해를 다시 누르면 글은 그대로 두고 시간만 늘린다
+      NB.dataset.key = key; NB.innerHTML = list.slice(0, 3).map((n, i) => `<span style="--c:${NEWS[n.k].c};--i:${i}"><i></i>${n.t}</span>`).join(""); [...NB.children].forEach((b, i) => { b.at = list[i].at; });
+      NB.style.width = ""; while (NB.children.length > 1 && NB.offsetHeight > 70) NB.lastChild.remove();   // 좁은 화면에서도 두 줄까지만
+      const all = [...NB.children], low = all.filter((b) => b.offsetTop > all[0].offsetTop), wide = (q) => q[q.length - 1].offsetLeft + q[q.length - 1].offsetWidth - q[0].offsetLeft;
+      if (low.length) NB.style.width = Math.max(wide(all.slice(0, -low.length)), wide(low)) + 2 * parseFloat(getComputedStyle(NB).paddingLeft) + 2 + "px";   // 두 줄이면 상자를 글 폭에 맞춘다(그림을 덜 가리게)
+    }
+    NB.classList.add("on"); fx.classList.add("told"); aim(); said = setTimeout(hush, 5000);
   }
 
   /* ── 지금과 비교 ── */
@@ -235,19 +276,19 @@
     if (st.cmp && st.y === 2026) st.cmp = false;
     fx.classList.toggle("cmp", st.cmp); if (st.cmp) shut();   // 비교 중에는 이름표·선·큰 연도를 숨긴다(지금 모습 위에 2036년 글이 얹히지 않게)
     [...document.querySelectorAll(".fx-tabs button")].forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === st.view));
-    if (st.view === "fly") { turn++; st.cmp = false; fx.classList.remove("cmp"); shut(); cut(); $("fx-cap").textContent = FLY; return; }
+    if (st.view === "fly") { turn++; st.cmp = false; fx.classList.remove("cmp"); hush(); shut(); cut(); $("fx-cap").textContent = FLY; return; }
     [...$("fx-years").children].forEach((b, j) => { b.setAttribute("aria-pressed", j === i); b.classList.toggle("past", j < i); }); $("fx-years").style.setProperty("--at", i / (YEARS.length - 1));
     [...$("fx-layers").children].forEach((b) => { b.hidden = b.dataset.l === "spot" && st.view !== "songjeon"; b.setAttribute("aria-pressed", st.on.has(b.dataset.l)); });
     $("fx-num").textContent = $("fx-cmp-r").textContent = st.y; $("fx-sub").textContent = Y[1] || `${st.y - 2026}년 뒤`; $("fx-cap").textContent = st.view === "walk" ? WALK : st.view === "songjeon" ? TOWN[st.y] : Y[2];
     const N = $("fx-night"), C = $("fx-cmp"); N.hidden = !has(st.view, st.y, true); N.textContent = st.night ? "낮으로" : "밤으로"; N.setAttribute("aria-pressed", st.night); C.hidden = st.y === 2026 || !!ONE[st.view]; C.setAttribute("aria-pressed", st.cmp);
-    if (what.view) { shut(); fit({ town: .45, walk: .66 }[st.view] || .5); } else if (st.card && !lit(PINS.find((p) => p.k === st.card))) shut();
-    overlay(); cut(); if (what.img !== false) paint();
+    if (what.view) { hush(); shut(); fit({ town: .45, walk: .66 }[st.view] || .5); } else if (st.card && !lit(PINS.find((p) => p.k === st.card))) shut();
+    if (what.from) say(what.from); overlay(); cut(); if (what.img !== false) paint();
   }
   const btn = (box, cls, text, fn) => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = text; Object.assign(b.dataset, cls); b.onclick = fn; box.append(b); return b; };
   VIEWS.forEach(([v, t]) => btn(document.querySelector(".fx-tabs"), { v }, t, () => { stop(); look(v); draw({ view: 1 }); }));
   const YB = $("fx-years"); YB.parentNode.dataset.mark = stage.querySelector(".fx-mark").textContent;
-  const year = (y) => { stop(); if (y === st.y) return; st.y = y; st.flip = true; draw(); };
-  YEARS.forEach(([y, s]) => btn(YB, { y }, `${y}<small>${s || "&nbsp;"}</small>`, () => year(y)));
+  const year = (y, tap) => { stop(); if (y !== st.y) { const from = st.y; st.y = y; st.flip = true; draw({ from }); } else if (tap) { say(st.from || 2026); tidy(); } };   // 고른 해를 다시 누르면 달라진 것을 다시 띄운다
+  YEARS.forEach(([y, s]) => btn(YB, { y }, `${y}<small>${s || "&nbsp;"}</small>`, () => year(y, true)));
   YB.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" || !(e.buttons & 1)) return; const r = YB.getBoundingClientRect(), q = YEARS[Math.floor((e.clientX - r.left) / r.width * YEARS.length)]; if (q) year(q[0]); });   // 누른 채 옆으로 쓸면 손가락 밑의 해로
   LAYERS.forEach(([l, t]) => { btn($("fx-layers"), { l }, t, () => { st.on.has(l) ? st.on.delete(l) : st.on.add(l); draw({ img: false }); }).style.setProperty("--c", `var(--c-${l})`); });
   $("fx-night").onclick = () => { st.night = !st.night; draw(); };
@@ -273,7 +314,7 @@
   /* ── 해마다 재생 ── */
   let timer = 0; const P = $("fx-play"), ICON = [P.innerHTML, '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>'];
   function stop() { clearTimeout(timer); timer = 0; P.innerHTML = ICON[0]; P.setAttribute("aria-label", "해마다 바뀌는 모습 재생"); }
-  function step(i) { st.y = YEARS[i][0]; draw(); if (i + 1 < YEARS.length) { new Image().src = file(st.view, YEARS[i + 1][0], st.night, "s"); timer = setTimeout(() => step(i + 1), 2400); } else stop(); }
+  function step(i) { const from = st.y; st.y = YEARS[i][0]; draw({ from }); if (i + 1 < YEARS.length) { new Image().src = file(st.view, YEARS[i + 1][0], st.night, "s"); timer = setTimeout(() => step(i + 1), 3200); } else stop(); }
   P.onclick = () => { if (timer) return stop(); st.cmp = false; P.innerHTML = ICON[1]; P.setAttribute("aria-label", "멈추기"); shut(); timer = 1; step(0); };
 
   /* ── 크게 보기: 뒤로 가기와 Esc로도 닫힌다 ── */

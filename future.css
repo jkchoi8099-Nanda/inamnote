@@ -78,7 +78,14 @@
 .fx-card .src { font-size: 13px; color: var(--clay-ink); }
 
 .fx-ctl { max-width: 880px; margin: 14px auto 0; } .fx:is([data-view="fly"], [data-view="walk"]) .fx-ctl { margin-top: 18px; }
-.fx-time { display: flex; gap: 14px; align-items: center; max-width: 880px; margin: 18px auto 0; }
+.fx-time { position: relative; display: flex; gap: 14px; align-items: center; max-width: 880px; margin: 18px auto 0; }
+/* 해를 바꾸면 잠깐 뜨는 '달라진 것'(future.js say). 연도 단추 줄에 붙어 그림 아래쪽에 뜬다. 점 = 지금 보이는 곳, 화살표 = 화면 밖 그쪽 */
+.fx-now { --up: 54px; position: absolute; left: 50%; bottom: calc(100% + var(--up)); transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 16px; width: max-content; max-width: min(100%, 700px); padding: 9px 18px; border-radius: 20px; background: rgba(15, 21, 29, .86); color: #fff; font-size: 16px; font-weight: 700; line-height: 1.45; letter-spacing: -.01em; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+.fx-now.on { opacity: 1; visibility: visible; transition: opacity .15s; } .fx.full .fx-now { --up: 44px; } .fx.cmp .fx-now { --up: 102px; } .fx.full.cmp .fx-now { --up: 84px; } .fx.told .fx-hint { opacity: 0; }
+.fx[data-view="map"]:not(.full) .fx-now { max-width: min(100%, 520px); }   /* 지도는 세로로 길어 그림이 좁다 */
+.fx-now span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; animation: fx-now .32s ease calc(var(--i) * 70ms) backwards; }
+.fx-now i { flex: none; width: 13px; height: 13px; background: var(--c); clip-path: circle(4.5px); } .fx-now .far i { clip-path: polygon(50% 0, 100% 54%, 65% 54%, 65% 100%, 35% 100%, 35% 54%, 0 54%); }
+@keyframes fx-now { from { opacity: 0; transform: translateY(7px); } }
 .fx-play { flex: none; width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--moss); color: #fff; display: grid; place-items: center; cursor: pointer; }
 .fx-play:hover { background: var(--moss-dark); }
 .fx-years { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
@@ -149,10 +156,11 @@ body.fx-lock { overflow: hidden; }
   .fx-time::before { content: attr(data-mark); position: absolute; right: 8px; bottom: calc(100% + 5px); font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, .88); text-shadow: 0 1px 4px rgba(0, 0, 0, .8); white-space: nowrap; pointer-events: none; }   /* 밝힘 글은 단추 줄에 붙어 다닌다(가려지지 않게). 글은 future.html의 .fx-mark */
   .fx:not([data-view="walk"]) .fx-mark { display: none; } .fx-ctl { margin-top: 28px; } .fx-hint, .fx.full .fx-hint { bottom: 36%; }
   .fx-card, .fx.full .fx-card { bottom: calc(var(--bar) + 12px); max-height: calc(100% - var(--bar) - 76px); }
-  .fx-handle span, .fx.full .fx-handle span { bottom: calc(var(--bar) + 36px); }
+  .fx-handle span, .fx.full .fx-handle span { bottom: auto; top: 66px; } .fx.full .fx-handle span { top: calc(70px + env(safe-area-inset-top, 0px)); }   /* 비교 이름표는 위로. 아래에는 단추 줄과 글이 있고, 줄은 화면을 따라 올라오기도 한다 */
+  .fx-now, .fx:is(.full, .cmp, .full.cmp) .fx-now { --up: 26px; } .fx-now { max-width: 100%; padding: 8px 14px; gap: 2px 13px; border-radius: 18px; font-size: 14.5px; }
   .fx.pz .fx-time, .fx.pz .fx-years { touch-action: auto; }   /* 쪽 전체가 커져 있으면 이 줄 위에서도 쪽을 움직이고 줄일 수 있게 */
 }
-@media (prefers-reduced-motion: reduce) { .fx-img, .fx-img.on, .fx-years::after { transition: none; } .fx-lines .flow { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .fx-img, .fx-img.on, .fx-years::after, .fx-now, .fx-now.on { transition: none; } .fx-lines .flow, .fx-now span { animation: none; } }
 
 /* 아래 글 */
 .nt { font-size: 15px; color: var(--ink-2); margin-top: 14px; }
