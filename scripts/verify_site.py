@@ -358,7 +358,7 @@ FUTURE_SAY = ["2029년 10월", "2040년", "2033년 말", "2027년 12월", "1,800
 
 
 def check_future():
-    """10년 뒤 예상도(2026-12-24): 그림 파일이 다 있는지, 소식 화면과 다른 날짜를 말하지 않는지"""
+    """예상도(2026-12-24): 그림 파일이 다 있는지, 소식 화면과 다른 날짜를 말하지 않는지"""
     flat = lambda h: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h))
     news = flat((SITE / "news.html").read_text(encoding="utf-8"))
     fut = flat((SITE / "future.html").read_text(encoding="utf-8")) + (SITE / "future.js").read_text(encoding="utf-8")

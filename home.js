@@ -104,7 +104,7 @@
           go("용인시 혜택", "benefits.html?area=yongin#list-sec"), go("경기도 혜택", "benefits.html?area=gg#list-sec"),
           go("전국 · 많이 찾는", "benefits.html?area=nation#list-sec"), go("사장님·창업 지원사업", "benefits.html#biz-sec"),
           go("모르고 지나치는 혜택", "benefits.html#miss-sec"), go("다자녀 혜택", "benefits.html#kids-sec"), go("생활 제도", "benefits.html#tips-sec")] },
-        { label: "공사 어디까지", emoji: "crane", desc: "확정된 것과 아직 계획인 것", kids: [go("공사 시계", "news.html#clock"), go("바뀐 일정 기록", "news.html#changes"), go("전체 일정", "news.html#timeline"), go("10년 뒤 예상도", "future.html")] },
+        { label: "공사 어디까지", emoji: "crane", desc: "확정된 것과 아직 계획인 것", kids: [go("공사 시계", "news.html#clock"), go("바뀐 일정 기록", "news.html#changes"), go("전체 일정", "news.html#timeline"), go("2036년 예상도", "future.html")] },
         { ...go("최근 소식", "news.html#news", "원문을 확인한 기사·발표"), emoji: "sparkles" },
       ] },
     { id: "about", pre: "이남노트", label: "소개", desc: "이동 + 남사 + 노트. 동네 주민이 출처를 확인해 정리합니다", emoji: "book", size: "bar", theme: "dark",
