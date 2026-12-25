@@ -3,7 +3,7 @@
  "example": false,
  "sources": {
   "weather": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-26T05:49+09:00",
    "data": {
     "temp": "-10.1",
@@ -1091,10 +1091,11 @@
       }
      }
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "mid": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-26T05:49+09:00",
    "data": {
     "tmfc": "202612251800",
@@ -1178,20 +1179,22 @@
       }
      }
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "alerts": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-26T05:49+09:00",
    "data": {
     "items": [
      "한파경보 발효 중 · 용인동북부·용인남부",
      "한파주의보 발효 중 · 용인서북부"
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "air": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-26T05:49+09:00",
    "data": {
     "station": "이동읍",
@@ -1204,10 +1207,11 @@
     "o3_grade": "보통",
     "khai": "52",
     "khai_grade": "보통"
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "holiday": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-26T05:49+09:00",
    "data": {
     "today": false,
@@ -1215,10 +1219,11 @@
     "days": [
      "20261225"
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "pharmacies": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-26T05:49+09:00",
    "data": {
     "items": [
@@ -1467,7 +1472,8 @@
       }
      }
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   }
  }
 }
