@@ -72,27 +72,44 @@
   const has = (v, y, n) => F.shots.includes(`${v}-${y}${n ? "n" : ""}`), file = (v, y, n, z) => `img/future/${v}-${y}${n ? "n" : ""}-${z}.webp?v=${F.ver}`, ratio = () => (st.view === "map" ? 5 / 6 : 1.5);
 
   /* ── 그림: 작은 것을 먼저 보이고, 화면이 크면 큰 것으로 바꾼다 ── */
-  let front = A, turn = 0;
+  let front = A, turn = 0; const got = new Set();   // got 이미 받은 큰 그림. 다시 볼 때는 흐린 작은 그림을 거치지 않는다
   const load = (im, src) => { im.src = src; return im.decode ? im.decode().catch(() => {}) : new Promise((r) => { im.onload = im.onerror = r; }); };
   const big = () => cv.clientWidth * Math.min(devicePixelRatio || 1, 2.5) > (st.view === "map" ? 1000 : 1350);
   async function paint() {
     const me = ++turn, n = st.night, back = front === A ? B : A, alt = `${st.y}년 이동·남사 예상도, ${VIEWS.find((v) => v[0] === st.view)[1]}${n ? ", 밤" : ""}`;
-    await load(back, file(st.view, st.y, n, "s")); if (me !== turn) return;
-    back.alt = alt; back.classList.add("on"); front.classList.remove("on"); front.alt = ""; front = back;
-    if (st.cmp) load(bef, file(st.view, 2026, n, "s"));
-    if (big()) {
-      const im = new Image(); im.src = file(st.view, st.y, n, "l"); try { await im.decode(); } catch { return; } if (me === turn) back.src = im.src;
-      if (st.cmp) { const b2 = new Image(); b2.src = file(st.view, 2026, n, "l"); try { await b2.decode(); } catch { return; } if (me === turn && st.cmp) bef.src = b2.src; }
+    const l = file(st.view, st.y, n, "l"), src = big() && got.has(l) ? l : file(st.view, st.y, n, "s");
+    await load(new Image(), src); if (me !== turn) return;   // 다 받은 뒤에 갈아 끼운다(바로 앞 그림이 아직 밑에 깔려 있을 수 있다)
+    back.src = src; back.alt = alt; back.classList.add("on"); front.classList.remove("on"); front.alt = ""; front = back;
+    if (st.cmp && bef.dataset.k !== st.view + n) { bef.dataset.k = st.view + n; load(bef, file(st.view, 2026, n, "s")); }
+    sharp();
+  }
+  async function sharp() {   // 화면이 크거나 그림을 키웠으면 큰 그림으로 바꾼다. 이미 큰 그림이면 아무것도 하지 않는다
+    if (st.view === "fly" || !big()) return; const me = turn;
+    for (const [el, y] of st.cmp ? [[front, st.y], [bef, 2026]] : [[front, st.y]]) {
+      const s = file(st.view, y, st.night, "l"), im = new Image(); im.src = s; if (el.src === im.src) continue;
+      try { await im.decode(); } catch { return; } got.add(s); if (me !== turn) return; el.src = im.src;
+    }
+    if ((st.flip || z > 1) && !(navigator.connection || {}).saveData) {   // 해를 바꿔 가며 보거나 키워 보는 중이면 앞뒤 해의 큰 그림을 미리 받는다
+      const i = YEARS.findIndex((v) => v[0] === st.y);
+      for (const q of [YEARS[i + 1], YEARS[i - 1]]) { const s = q && has(st.view, q[0], st.night) && file(st.view, q[0], st.night, "l"); if (s && !got.has(s)) { const im = new Image(); im.onload = () => got.add(s); im.src = s; } }
     }
   }
 
-  /* ── 화면 크기: 세로로 긴 화면에서는 그림을 높이에 맞추고 옆으로 민다 ── */
-  function fit(center) {
-    if (st.view === "fly") return;
-    const w = stage.clientWidth, h = stage.clientHeight, r = ratio(), cw = Math.max(w, h * r), ch = cw / r, old = (scr.scrollLeft + w / 2) / (cv.offsetWidth || 1);
-    cv.style.width = cw + "px"; cv.style.height = ch + "px"; cv.style.marginTop = Math.round(Math.min(0, (h - ch) * .55)) + "px";
-    scr.scrollLeft = (center == null ? old : center) * cw - w / 2; cut(); tidy();
-    $("fx-hint").hidden = cw <= w + 4;
+  /* ── 화면 크기: 세로로 긴 화면에서는 그림을 높이에 맞추고 옆으로 민다. z배로 키우면 사방으로 민다 ── */
+  let z = 1; const ZB = $("fx-one"), lim = (v, hi, lo = 0) => Math.max(lo, Math.min(hi, v)), free = () => z > 1 || fx.classList.contains("full");   // free = 위아래로도 밀 수 있나
+  const base = () => Math.max(stage.clientWidth, stage.clientHeight * ratio()), far = () => Math.max(2, (st.view === "map" ? 3240 : 4320) / base());   // 1배일 때 그림 폭 · 가장 크게(큰 그림 폭의 1.8배까지)
+  const spot = (x, y) => { const a = cv.getBoundingClientRect(), s = stage.getBoundingClientRect(); return [(x + s.left - a.left) / (a.width || 1), (y + s.top - a.top) / (a.height || 1)]; };   // 화면 (x, y)에 그림의 어디가 있나(0~1)
+  function put(u, v, x, y) {   // 그림의 (u, v) 자리가 화면 (x, y)에 오게 크기와 민 거리를 맞춘다. 끝에서는 멈추고, 그때 (x, y)에 온 자리를 돌려준다
+    const w = stage.clientWidth, h = stage.clientHeight, cw = base() * z, ch = cw / ratio(), f = free(), off = Math.round(Math.max(0, (ch - h) * .55)), l = lim(u * cw - x, cw - w), t = f ? lim(v * ch - y, ch - h) : off;
+    fx.classList.toggle("near", z > 1); ZB.hidden = z === 1;
+    cv.style.width = cw + "px"; cv.style.height = ch + "px"; cv.style.marginTop = f ? 0 : -off + "px"; scr.scrollLeft = l; scr.scrollTop = f ? t : 0; cut();
+    return [(l + x) / cw, (t + y) / ch];
+  }
+  function fit(center, mid) {   // 보기를 바꾸면(center) 1배로. 화면 크기만 바뀌면 키워 둔 그림은 보이던 크기와 가운데를 지킨다
+    if (st.view === "fly") return; halt(); g = null; fx.classList.remove("grab", "move");
+    const w = stage.clientWidth, h = stage.clientHeight, [u, v] = mid || spot(w / 2, h / 2); z = center != null || z === 1 ? 1 : lim(cv.offsetWidth / base(), far(), 1); if (z < 1.08) z = 1;
+    if (z > 1) put(u, v, w / 2, h / 2); else put(center == null ? u : center, .55, w / 2, h * .55);
+    tidy(); $("fx-hint").hidden = cv.clientWidth <= w + 4;
   }
 
   /* ── 점과 선 ── */
@@ -113,7 +130,7 @@
     $("fx-lines").innerHTML = s; tidy();
   }
   function tidy() {   // 이름표끼리 겹치거나 화면 글과 겹치면 점으로 줄인다
-    const W = cv.clientWidth, c0 = cv.getBoundingClientRect(), done = [...stage.querySelectorAll(".fx-tools, .fx-year")].map((e) => { const r = e.getBoundingClientRect(); return [r.left - c0.left, r.top - c0.top, r.right - c0.left, r.bottom - c0.top]; });   // 위쪽 단추와 큰 연도 자리도 비워 둔다
+    const W = cv.clientWidth, c0 = cv.getBoundingClientRect(), done = [...fx.querySelectorAll(".fx-tools, .fx-year, .fx-time")].filter((e) => e.offsetWidth).map((e) => { const r = e.getBoundingClientRect(); return [r.left - c0.left, r.top - c0.top - (e.dataset.mark ? 20 : 0), r.right - c0.left, r.bottom - c0.top]; });   // 위쪽 단추, 큰 연도, 그림 위에 뜬 연도 단추(와 그 위 밝힘 글) 자리도 비워 둔다
     for (const b of $("fx-pins").children) {
       b.classList.remove("dot"); const x = b.offsetLeft - b.offsetWidth / 2, y = b.offsetTop - b.offsetHeight, r = [x - 3, y - 2, x + b.offsetWidth + 3, y + b.offsetHeight - 14];
       if (r[0] < 0 || r[2] > W || done.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1])) b.classList.add("dot"); else done.push(r);
@@ -126,7 +143,9 @@
       + (p.was || p.now ? `<dl>${p.was ? `<div><dt>처음</dt><dd>${esc(p.was)}</dd></div>` : ""}${p.now ? `<div><dt>지금 계획</dt><dd>${esc(p.now)}</dd></div>` : ""}</dl>` : "")
       + `<p class="src">출처: ${p.src.map((s) => `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(" · ")}</p>`;
     card.hidden = false; card.scrollTop = 0; card.querySelector(".x").onclick = shut; card.querySelector("h3").focus({ preventScroll: true });
-    const w = stage.clientWidth; if (cv.clientWidth > w + 4) scr.scrollTo({ left: b.offsetLeft - w / 2, behavior: "smooth" });
+    const under = stage.getBoundingClientRect().bottom - document.documentElement.clientHeight; if (under > 0 && mine() && getComputedStyle(YB.parentNode).position === "sticky") scrollBy({ top: under, behavior: "smooth" });   // 휴대폰: 카드와 연도 단추가 화면 아래로 잘리지 않게
+    const w = stage.clientWidth, to = { left: b.offsetLeft - w / 2, behavior: "smooth" }; if (z > 1) to.top = b.offsetTop - Math.max(120, card.offsetTop * .62);   // 키운 그림에서는 카드 위 빈자리에 오게
+    if (cv.clientWidth > w + 4) { halt(); scr.scrollTo(to); }
   }
   function shut() {   // 카드 안에 있던 초점은 눌렀던 점으로 돌려준다(키보드·화면 읽기, Codex 검수 12-24)
     const k = st.card, back = card.contains(document.activeElement); st.card = null; card.hidden = true;
@@ -143,6 +162,70 @@
   H.addEventListener("pointermove", (e) => { if (H.hasPointerCapture(e.pointerId)) { const r = stage.getBoundingClientRect(); st.cut = Math.min(.98, Math.max(.02, (e.clientX - r.left) / r.width)); cut(); } });
   HI.addEventListener("input", () => { st.cut = HI.value / 100; cut(); });
   let still = 0; scr.addEventListener("scroll", () => { if (st.cmp) cut(); clearTimeout(still); still = setTimeout(tidy, 140); if (scr.dataset.ready) $("fx-hint").classList.add("off"); }, { passive: true });
+
+  /* ── 손가락: 두 손가락으로 벌리면 그림만 커지고, 한 손가락으로 사방으로 민다(2026-12-25) ──
+     브라우저에 맡겼을 때는 쪽 전체가 커진 뒤, 옆으로 미는 이 상자가 손가락을 가져가 위아래로 움직이지 않았다(사용자 아이폰 녹화: 옆 1,783 · 위아래 0).
+     그래서 벌리기와 끌기를 여기서 직접 한다. 1배에서 위아래로 미는 것만 브라우저에 맡겨 쪽이 넘어가게 둔다.
+     쪽이 이미 커져 있으면(.pz) 손대지 않는다. 그래야 그림 위에서도 쪽을 움직이고 도로 줄일 수 있다. */
+  const vv = window.visualViewport, mine = () => st.view !== "fly" && !(vv && vv.scale > 1.02);
+  const TB = stage.querySelector(".fx-tools"); let g = null, roll = 0, tapped = null;   // g 지금 잡은 손가락 · roll 저절로 움직이는 중(미끄러짐, 두 번 두드리기) · tapped 바로 앞 두드림
+  const halt = () => { const on = !!roll; cancelAnimationFrame(roll); roll = 0; return on; };
+  const each = (fn) => { let t0 = 0; const f = (t) => { const dt = t0 ? t - t0 : 16; t0 = t; roll = requestAnimationFrame(f); if (!fn(dt)) halt(); }; halt(); roll = requestAnimationFrame(f); };
+  const inside = (e) => Array.from(e.touches).filter((t) => stage.contains(t.target));   // 그림 위의 손가락만 센다. 폰을 쥔 엄지가 아래 글에 닿아 있어도 벌리기로 치지 않는다
+  const hands = (e) => { const r = stage.getBoundingClientRect(); return inside(e).slice(0, 2).map((t) => [t.clientX - r.left, t.clientY - r.top]); };
+  const settle = () => { fx.classList.remove("grab", "move"); tidy(); sharp(); };
+  function zoom(to, x, y) {   // 두 번 두드리기와 '원래 크기': (x, y) 자리를 붙잡고 부드럽게
+    const from = z, [u, v] = spot(x, y); let t = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 0; fx.classList.add("grab");
+    each((dt) => { t = Math.min(1, t + dt / 240); z = t < 1 ? from + (to - from) * (1 - (1 - t) ** 3) : to; put(u, v, x, y); if (t === 1) settle(); return t < 1; });
+  }
+  function glide(vx, vy) {   // 손을 뗀 뒤 미끄러짐. 느려지는 정도는 아이폰 기본값(1ms마다 0.998배). 한 장면에 1px도 안 움직이면 멈춘다(멈춘 줄 알고 누른 것이 무시되지 않게)
+    let x = scr.scrollLeft, y = scr.scrollTop; const X = cv.offsetWidth - stage.clientWidth, Y = free() ? cv.offsetHeight - stage.clientHeight : 0;
+    each((dt) => { const k = .998 ** dt, s = (1 - k) * 500; x = lim(x - vx * s, X); y = lim(y - vy * s, Y); scr.scrollLeft = x; if (free()) scr.scrollTop = y; vx = x > 0 && x < X ? vx * k : 0; vy = y > 0 && y < Y ? vy * k : 0; const go = Math.hypot(vx, vy) > .06; if (!go) fx.classList.remove("move"); return go; });
+  }
+  function grab(e, more) {   // 지금 닿아 있는 손가락을 기준으로 새로 잡는다
+    const [a, b] = hands(e);
+    if (b) { const x = (a[0] + b[0]) / 2, y = (a[1] + b[1]) / 2, [u, v] = spot(x, y); g = { two: 1, d: Math.max(24, Math.hypot(a[0] - b[0], a[1] - b[1])), z, u, v }; fx.classList.add("grab"); }
+    else g = { x: a[0], y: a[1], l: scr.scrollLeft, t: scr.scrollTop, at: e.timeStamp, log: [], ...more };
+  }
+  stage.addEventListener("touchstart", (e) => {
+    const on = inside(e); if (!mine() || on.some((t) => card.contains(t.target) || H.contains(t.target)) || (on.length === 1 && TB.contains(e.target))) { g = null; return; }
+    const was = halt(); grab(e, { tap: !was, stop: was }); if (g.two && e.cancelable) e.preventDefault();
+  }, { passive: false });
+  stage.addEventListener("touchmove", (e) => {
+    if (!g) return; const [a, b] = hands(e);
+    if (g.two) {
+      if (!b) return; if (e.cancelable) e.preventDefault();
+      const d = Math.max(24, Math.hypot(a[0] - b[0], a[1] - b[1])), want = g.z * d / g.d; z = lim(want, far(), 1); if (z !== want) { g.d = d; g.z = z; }   // 끝까지 갔으면 기준을 다시 잡아, 되돌릴 때 바로 따라온다
+      [g.u, g.v] = put(g.u, g.v, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); return;
+    }
+    if (!g.on) {
+      const dx = a[0] - g.x, dy = a[1] - g.y, d = Math.hypot(dx, dy); if (d < 5) return;   // 아직 두드리는 중일 수 있다
+      if (!free() && Math.abs(dy) >= Math.abs(dx)) { g = null; return; }   // 1배에서 위아래 = 쪽 넘기기
+      g.on = 1; g.x += dx * 5 / d; g.y += dy * 5 / d; fx.classList.add("move");
+    }
+    if (e.cancelable) e.preventDefault();
+    const l = g.l + g.x - a[0], t = g.t + g.y - a[1], L = lim(l, cv.offsetWidth - stage.clientWidth), T = free() ? lim(t, cv.offsetHeight - stage.clientHeight) : 0; g.l += L - l; g.t += T - t;   // 끝에 닿으면 여기도 기준을 다시 잡는다
+    scr.scrollLeft = L; if (free()) scr.scrollTop = T; g.log.push([e.timeStamp, a[0], a[1]]); while (g.log.length > 2 && e.timeStamp - g.log[0][0] > 120) g.log.shift();
+  }, { passive: false });
+  function lift(e) {
+    if (!g) return; const p = g, end = e.type === "touchend", still = p.tap && !p.on && !p.two && e.timeStamp - p.at < 280;
+    if (inside(e).length) { if (e.cancelable) e.preventDefault(); grab(e, { on: 1, late: e.timeStamp }); return; }   // 한 손가락을 먼저 뗐으면 남은 손가락으로 이어서 민다
+    g = null;
+    if (p.stop && !p.on && e.cancelable) e.preventDefault();   // 미끄러지던 그림을 멈춘 손가락은 누르기로 치지 않는다
+    if (end && still) {
+      if (tapped && e.timeStamp - tapped[0] < 330 && Math.hypot(p.x - tapped[1], p.y - tapped[2]) < 34) { tapped = null; if (e.cancelable) e.preventDefault(); if (!e.target.closest || !e.target.closest(".fx-pin")) return zoom(z > 1 ? 1 : Math.min(2.4, far()), p.x, p.y); }
+      else tapped = [e.timeStamp, p.x, p.y];
+    }
+    if (z > 1 && z < 1.08) return zoom(1, stage.clientWidth / 2, stage.clientHeight / 2);
+    if (fx.classList.contains("grab")) settle();
+    const q = p.log || [], f = q[0], n = q[q.length - 1];
+    if (end && p.on && n && n[0] > f[0] && e.timeStamp - n[0] < 90 && !(p.late && e.timeStamp - p.late < 150)) { const vx = (n[1] - f[1]) / (n[0] - f[0]), vy = free() ? (n[2] - f[2]) / (n[0] - f[0]) : 0; if (Math.hypot(vx, vy) > .15) return glide(vx, vy); }
+    fx.classList.remove("move");
+  }
+  stage.addEventListener("touchend", lift, { passive: false }); stage.addEventListener("touchcancel", lift, { passive: false });
+  stage.addEventListener("gesturestart", (e) => { if (mine() && !card.contains(e.target)) e.preventDefault(); });   // 아이폰·아이패드: 그림 위에서 쪽 전체가 커지지 않게
+  ZB.onclick = () => zoom(1, stage.clientWidth / 2, stage.clientHeight / 2);
+  if (vv) { let t = 0; const see = () => fx.classList.toggle("pz", vv.scale > 1.02); vv.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(see, 120); }); see(); }
 
   /* ── 바꾸기 ── */
   function look(v) { if (ONE[v]) { if (!ONE[st.view]) st.keep = st.y; st.y = ONE[v]; st.cmp = false; } else if (ONE[st.view] && st.keep) st.y = st.keep; st.view = v; }
@@ -162,7 +245,10 @@
   }
   const btn = (box, cls, text, fn) => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = text; Object.assign(b.dataset, cls); b.onclick = fn; box.append(b); return b; };
   VIEWS.forEach(([v, t]) => btn(document.querySelector(".fx-tabs"), { v }, t, () => { stop(); look(v); draw({ view: 1 }); }));
-  YEARS.forEach(([y, s]) => btn($("fx-years"), { y }, `${y}<small>${s || "&nbsp;"}</small>`, () => { stop(); st.y = y; draw(); }));
+  const YB = $("fx-years"); YB.parentNode.dataset.mark = stage.querySelector(".fx-mark").textContent;
+  const year = (y) => { stop(); if (y === st.y) return; st.y = y; st.flip = true; draw(); };
+  YEARS.forEach(([y, s]) => btn(YB, { y }, `${y}<small>${s || "&nbsp;"}</small>`, () => year(y)));
+  YB.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" || !(e.buttons & 1)) return; const r = YB.getBoundingClientRect(), q = YEARS[Math.floor((e.clientX - r.left) / r.width * YEARS.length)]; if (q) year(q[0]); });   // 누른 채 옆으로 쓸면 손가락 밑의 해로
   LAYERS.forEach(([l, t]) => { btn($("fx-layers"), { l }, t, () => { st.on.has(l) ? st.on.delete(l) : st.on.add(l); draw({ img: false }); }).style.setProperty("--c", `var(--c-${l})`); });
   $("fx-night").onclick = () => { st.night = !st.night; draw(); };
   $("fx-cmp").onclick = () => { stop(); st.cmp = !st.cmp; draw(); };
@@ -192,7 +278,7 @@
 
   /* ── 크게 보기: 뒤로 가기와 Esc로도 닫힌다 ── */
   const FB = $("fx-full");
-  function full(on) { fx.classList.toggle("full", on); document.body.classList.toggle("fx-lock", on); FB.textContent = on ? "닫기" : "크게"; FB.setAttribute("aria-pressed", on); fit(); if (on) paint(); }
+  function full(on) { const mid = spot(stage.clientWidth / 2, stage.clientHeight / 2); fx.classList.toggle("full", on); document.body.classList.toggle("fx-lock", on); FB.textContent = on ? "닫기" : "크게"; FB.setAttribute("aria-pressed", on); fit(null, mid); if (on) sharp(); }
   FB.onclick = () => { if (fx.classList.contains("full")) history.back(); else { history.pushState({ fx: 1 }, ""); full(true); } };
   addEventListener("popstate", () => { if (fx.classList.contains("full")) full(false); });
   addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (!card.hidden) shut(); else if (fx.classList.contains("full")) history.back(); });

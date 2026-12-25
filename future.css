@@ -13,13 +13,18 @@
 .fx-stage { position: relative; margin: 0 auto; border-radius: 26px; overflow: hidden; background: #1b2530; box-shadow: 0 24px 60px rgba(25, 31, 40, .22);
   width: min(100%, calc((100vh - 240px) * 1.5)); min-width: min(100%, 720px); aspect-ratio: 3 / 2; isolation: isolate; }
 .fx[data-view="map"] .fx-stage { width: min(100%, calc((100vh - 150px) * .8333)); min-width: min(100%, 560px); aspect-ratio: 5 / 6; }
-.fx-scroll { position: absolute; inset: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+.fx-scroll { position: absolute; inset: 0; z-index: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-y; }
 .fx-scroll::-webkit-scrollbar { display: none; }
+/* 그림 키우기(future.js '손가락'): near 키운 상태 · grab 벌리는 중 · move 미는 중 · pz 쪽 전체가 커진 상태(이때는 브라우저에 다 맡긴다) */
+.fx:is(.near, .full) .fx-scroll { overflow-y: auto; overscroll-behavior: contain; touch-action: none; }
+.fx.near .fx-img { -webkit-touch-callout: none; }
+.fx.grab .fx-lines .base { filter: none; } .fx:is(.grab, .move) .fx-lines .flow { animation-play-state: paused; }   /* 흐르는 선이 도는 동안은 장면마다 그림까지 다시 그려, 손가락을 따라오는 것이 느려진다 */
+.fx.pz .fx-scroll { overflow: hidden; touch-action: auto; }
 .fx-scroll:focus-visible { outline-offset: -4px; }
 .fx-canvas { position: relative; height: 100%; width: 100%; }
-.fx-img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 0; transition: opacity .7s ease; user-select: none; -webkit-user-drag: none; }
-.fx-img.on { opacity: 1; }
-.fx-before { opacity: 1; transition: none; }
+.fx-img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 0; transition: opacity 0s .7s; user-select: none; -webkit-user-drag: none; }
+.fx-img.on { opacity: 1; z-index: 1; transition: opacity .7s ease; }   /* 새 그림만 위에서 서서히 나타나고, 옛 그림은 다 덮일 때까지 그대로 둔다. 둘 다 옅어지면 가운데에서 화면이 어두워진다 */
+.fx-before { opacity: 1; z-index: 2; transition: none; } .fx-lines, .fx-pins { z-index: 3; }
 .fx-lines { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; overflow: visible; }
 .fx-lines path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
 .fx-lines .base { stroke-width: 3; opacity: .92; filter: drop-shadow(0 0 5px currentColor); }
@@ -72,8 +77,8 @@
 .fx-card .x { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; font: 500 24px/1 var(--font); color: var(--ink-3); cursor: pointer; }
 .fx-card .src { font-size: 13px; color: var(--clay-ink); }
 
-.fx-ctl { max-width: 880px; margin: 18px auto 0; }
-.fx-time { display: flex; gap: 14px; align-items: center; }
+.fx-ctl { max-width: 880px; margin: 14px auto 0; } .fx:is([data-view="fly"], [data-view="walk"]) .fx-ctl { margin-top: 18px; }
+.fx-time { display: flex; gap: 14px; align-items: center; max-width: 880px; margin: 18px auto 0; }
 .fx-play { flex: none; width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--moss); color: #fff; display: grid; place-items: center; cursor: pointer; }
 .fx-play:hover { background: var(--moss-dark); }
 .fx-years { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
@@ -111,7 +116,8 @@
 .fx.full { position: fixed; inset: 0; z-index: 60; max-width: none; margin: 0; padding: 0; background: #0f151d; }
 .fx.full .fx-tabs, .fx.full .fx-cap, .fx.full .fx-key, .fx.full .fx-layers { display: none; }
 .fx.full .fx-stage, .fx.full[data-view="map"] .fx-stage { position: absolute; inset: 0; width: auto; min-width: 0; height: auto; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
-.fx.full .fx-ctl { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); max-width: 760px; }
+.fx.full .fx-ctl { display: none; }
+.fx.full .fx-time { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); max-width: 760px; }
 .fx.full .fx-years button { color: rgba(255, 255, 255, .85); text-shadow: 0 1px 6px rgba(0, 0, 0, .8); } .fx.full .fx-years button small { color: rgba(255, 255, 255, .75); }
 .fx.full .fx-years::before { background: rgba(255, 255, 255, .35); }
 .fx.full .fx-mark, .fx.full .fx-hint { bottom: 100px; } .fx.full .fx-card { bottom: 112px; max-height: calc(100% - 190px); } .fx.full .fx-handle span { bottom: 124px; }
@@ -130,7 +136,23 @@ body.fx-lock { overflow: hidden; }
   .fx-card { left: 12px; right: 12px; bottom: 12px; width: auto; max-height: calc(100% - 76px); }
   .fx-mark { font-size: 11px; right: 12px; }
 }
-@media (prefers-reduced-motion: reduce) { .fx-img, .fx-years::after { transition: none; } .fx-lines .flow { animation: none; } }
+/* 휴대폰: 연도 단추를 그림 안 아래쪽에 띄운다(2026-12-25). 키운 그림에서는 손가락이 그림을 움직이므로, 단추가 그림 밖에 있으면 누르러 가기 어렵다.
+   그림 아래쪽이 아직 화면 밖이면 보이는 데까지 따라 올라온다(sticky). 누른 채 옆으로 쓸어도 해가 바뀐다(future.js) */
+@media (max-width: 759px), (max-height: 540px) {
+  .fx { --bar: 72px; } .fx.full { --bar: calc(72px + env(safe-area-inset-bottom, 0px)); } .fx[data-view="walk"] { --bar: 0px; }
+  .fx-time, .fx.full .fx-time { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: min(100% - 24px, 440px); max-width: none; padding: 6px; gap: 4px; border-radius: 999px; background: rgba(15, 21, 29, .74); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); -webkit-user-select: none; user-select: none; touch-action: pan-y; }
+  .fx-time { position: sticky; z-index: 5; margin: -72px auto 12px; } .fx-play { width: 48px; height: 48px; }
+  .fx-years::before, .fx-years button::before, .fx-years button small { display: none; }
+  .fx-years::after { left: calc(80% * var(--at, .75)); top: 0; width: 20%; height: 100%; border-radius: 999px; background: #fff; transition: left .28s ease; }
+  .fx-years button, .fx.full .fx-years button { min-height: 48px; padding: 0; color: #fff; font-size: 16px; text-shadow: none; transition: color .2s; }
+  .fx-years button[aria-pressed="true"], .fx.full .fx-years button[aria-pressed="true"] { color: var(--ink); }
+  .fx-time::before { content: attr(data-mark); position: absolute; right: 8px; bottom: calc(100% + 5px); font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, .88); text-shadow: 0 1px 4px rgba(0, 0, 0, .8); white-space: nowrap; pointer-events: none; }   /* 밝힘 글은 단추 줄에 붙어 다닌다(가려지지 않게). 글은 future.html의 .fx-mark */
+  .fx:not([data-view="walk"]) .fx-mark { display: none; } .fx-ctl { margin-top: 28px; } .fx-hint, .fx.full .fx-hint { bottom: 36%; }
+  .fx-card, .fx.full .fx-card { bottom: calc(var(--bar) + 12px); max-height: calc(100% - var(--bar) - 76px); }
+  .fx-handle span, .fx.full .fx-handle span { bottom: calc(var(--bar) + 36px); }
+  .fx.pz .fx-time, .fx.pz .fx-years { touch-action: auto; }   /* 쪽 전체가 커져 있으면 이 줄 위에서도 쪽을 움직이고 줄일 수 있게 */
+}
+@media (prefers-reduced-motion: reduce) { .fx-img, .fx-img.on, .fx-years::after { transition: none; } .fx-lines .flow { animation: none; } }
 
 /* 아래 글 */
 .nt { font-size: 15px; color: var(--ink-2); margin-top: 14px; }

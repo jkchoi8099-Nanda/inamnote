@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="style.css?v=f3f0a5e3">
-<link rel="stylesheet" href="future.css?v=52edcc46">
+<link rel="stylesheet" href="future.css?v=1a09ad04">
 <script src="count.js?v=d1732801" async></script>
 </head>
 <body>
@@ -45,8 +45,9 @@
 <!-- 그림 보기. 자료: data/future.js(점·선 자리, 있는 그림 목록), 글: future.js PINS -->
 <section class="fx" id="fx" aria-label="예상도 보기">
   <div class="fx-tabs" role="group" aria-label="보는 자리"></div>
+  <div class="fx-view">
   <div class="fx-stage" id="fx-stage">
-    <div class="fx-scroll" id="fx-scroll" tabindex="0" aria-label="예상도 그림. 좌우로 밀어서 볼 수 있습니다">
+    <div class="fx-scroll" id="fx-scroll" tabindex="0" aria-label="예상도 그림. 밀어서 둘러보고 두 손가락으로 키울 수 있습니다">
       <div class="fx-canvas" id="fx-canvas">
         <img class="fx-img on" id="fx-a" alt="2036년 이동·남사 예상도. 가운데 송전천 양쪽으로 반도체 공장, 그 뒤로 이동 신도시가 보입니다" src="img/future/hero-2036-s.webp" width="1200" height="800" fetchpriority="high">
         <img class="fx-img" id="fx-b" alt="" width="1200" height="800">
@@ -60,19 +61,21 @@
       <button type="button" id="fx-night" aria-pressed="false">밤으로</button>
       <button type="button" id="fx-cmp" aria-pressed="false">지금과 비교</button>
       <button type="button" id="fx-full" aria-pressed="false">크게</button>
+      <button type="button" id="fx-one" hidden>원래 크기</button>
     </div>
     <div class="fx-handle" id="fx-handle" hidden><i></i><input type="range" min="2" max="98" value="50" aria-label="지금 모습과 예상도의 경계 옮기기"><span class="l">지금</span><span class="r" id="fx-cmp-r">2036</span></div>
-    <p class="fx-hint" id="fx-hint">옆으로 밀어 보세요</p>
+    <p class="fx-hint" id="fx-hint">밀어서 둘러보고, 두 손가락으로 키워 보세요</p>
     <div class="fx-film" id="fx-film" hidden></div>
     <div class="fx-card" id="fx-card" role="dialog" aria-labelledby="fx-card-t" hidden></div>
     <span class="fx-mark">예상도 · 실제와 다를 수 있음 · 이남노트</span>
   </div>
+  <div class="fx-time">
+    <button type="button" class="fx-play" id="fx-play" aria-label="해마다 바뀌는 모습 재생"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+    <div class="fx-years" id="fx-years" role="group" aria-label="연도"></div>
+  </div>
+  </div>
   <div class="fx-ctl">
     <div class="fx-chaps" id="fx-chaps" role="group" aria-label="영상에서 바로 갈 곳" hidden></div>
-    <div class="fx-time">
-      <button type="button" class="fx-play" id="fx-play" aria-label="해마다 바뀌는 모습 재생"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
-      <div class="fx-years" id="fx-years" role="group" aria-label="연도"></div>
-    </div>
     <p class="fx-cap" id="fx-cap" aria-live="polite"></p>
     <div class="fx-layers" id="fx-layers" role="group" aria-label="표시할 것"></div>
     <p class="fx-key"><span><i class="s"></i>지금 있는 길</span><span><i class="o"></i>새로 난 길</span><span><i class="p"></i>새 길 예정·공사 중</span><span><i class="d"></i>확정 전(방향만)</span></p>
@@ -172,7 +175,7 @@
   </div>
 </div></footer>
 <script src="data/future.js"></script>
-<script src="future.js?v=a6042137"></script>
+<script src="future.js?v=97df3155"></script>
 <script src="app.js?v=e6a423ee"></script>
 </body>
 </html>
