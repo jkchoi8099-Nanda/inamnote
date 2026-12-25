@@ -176,7 +176,8 @@ def check_open(P):
 def check_living(P):
     """월세(rent.json) 모양과, 어린이집 아이 수(childcare.json)가 붙을 곳이 지도에 있는지(2026-12-25)"""
     R, C = load_json(DATA / "rent.json"), load_json(DATA / "childcare.json")
-    bad = [a["id"] for a in R["areas"] if len(a["rooms"]) != 3 or any("rent" in s and not (0 < s["lo"] <= s["rent"] <= s["hi"] < 1000) for s in a["rooms"] + [l for x in a["apts"] for l in x["rows"]])]
+    bad = [a["id"] for a in R["areas"] if len(a["rooms"]) != 3 or any("rent" in s and not (0 < s["lo"] <= s["rent"] <= s["hi"] < 1000)
+                                                                       or "je" in s and not (0 < s["jlo"] <= s["je"] <= s["jhi"] < 200000) for s in a["rooms"] + [l for x in a["apts"] for l in x["rows"]])]
     if len(R["areas"]) != 5 or bad:
         fail(2, f"rent.json 값이 이상함: {bad or len(R['areas'])}")
     else:

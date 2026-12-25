@@ -14,6 +14,8 @@ today.yml이 30분마다 부르지만 마지막으로 받은 지 FRESH_HOURS가 
     2026-11-16·17 묵리 24㎡ 5건이 모두 500에 110이라 그 묶음이 동네 값이 됐다.
   - 3건 미만(마을을 여럿 묶은 '그 밖의 …'는 5건 미만)은 값을 내지 않는다(재식별, 04_레드팀 M8). 낱낱의 계약은 최근 여섯 달 새 계약이 DEALS_MIN건 넘는 동네만,
     달·종류·넓이·층까지만 싣는다. 건물 이름·지번·날짜는 담지 않는다. 아파트는 단지 이름까지.
+  - 전세는 월세와 따로 센다(새 계약만, 한꺼번에 맺은 같은 계약은 한 건). 아파트는 최근 여섯 달, 원룸·빌라·주택은 여섯 달에
+    천리 12건·송전 4건뿐이라 최근 1년(2026-12-25). 보증금이 곧 값이라 보증금 한도로 거르지 않는다.
   - 넓이: 단독·다가구는 계약 넓이, 나머지는 전용 넓이. 방 개수는 자료에 없다.
 """
 import json
@@ -126,6 +128,13 @@ def stat(rows, least=MIN):
     return {"n": len(rows), "rent": mid, "lo": lo, "hi": hi, "dep": round(median(r["dep"] for r in rows))}
 
 
+def jeonse(rows, least=MIN):
+    if len(rows) < least:
+        return {}
+    lo, mid, hi = quart([r["dep"] for r in rows])
+    return {"je": mid, "jlo": lo, "jhi": hi, "jn": len(rows)}
+
+
 def summary(rows, now):
     day = lambda n: (now - timedelta(days=n)).strftime("%Y-%m-%d")
     half, year = day(183), day(366)
@@ -135,13 +144,14 @@ def summary(rows, now):
         here = [r for r in rows if r["eup"] == eup and (r["ri"] in ris if ris else r["ri"] not in named) and r["day"] >= year and not r["renew"]]
         room = [r for r in here if r["kind"] != "아파트" and r["rent"]]
         ok, least = once([r for r in room if r["dep"] <= CAP["room"]]), MIN if ris else MIN_REST
+        full = once([r for r in here if r["kind"] != "아파트" and not r["rent"]])  # 전세, 1년
         a = {"id": label, "rooms": [], "apts": [], "deals": [], "skip": len([r for r in room if r["dep"] > CAP["room"] and r["day"] >= half])}
         for lo, hi in SIZES:
             band = [r for r in ok if lo <= r["size"] < hi]
             s, was = stat([r for r in band if r["day"] >= half], least), stat([r for r in band if r["day"] < half])
             if s["n"] >= 8 and was["n"] >= 8:  # 앞 여섯 달과 견주는 말은 둘 다 넉넉할 때만
                 s["was"] = was["rent"]
-            a["rooms"].append(s)
+            a["rooms"].append({**s, **jeonse([r for r in full if lo <= r["size"] < hi], least)})
         recent = sorted((r for r in ok if r["day"] >= half), key=lambda r: r["day"], reverse=True)
         if len(recent) >= DEALS_MIN:
             a["deals"] = [[r["day"][:7], r["kind"], round(r["size"]), r["floor"], round(r["dep"]), round(r["rent"])] for r in recent[:DEALS]]
@@ -158,9 +168,9 @@ def summary(rows, now):
                     bands.append([r])
             lines = []
             for b in bands:
-                s, je = stat([r for r in b if r["rent"] and r["dep"] <= CAP["apt"]]), [r["dep"] for r in b if not r["rent"]]
-                if "rent" in s or len(je) >= MIN:
-                    lines.append({"size": round(median(r["size"] for r in b)), **s, **({"je": round(median(je)), "jn": len(je)} if len(je) >= MIN else {})})
+                s, je = stat([r for r in b if r["rent"] and r["dep"] <= CAP["apt"]]), jeonse([r for r in b if not r["rent"]])
+                if "rent" in s or je:
+                    lines.append({"size": round(median(r["size"] for r in b)), **s, **je})
             if lines:
                 a["apts"].append({"name": name, "rows": lines})
         a["apts"].sort(key=lambda x: -sum(l["n"] + l.get("jn", 0) for l in x["rows"]))
