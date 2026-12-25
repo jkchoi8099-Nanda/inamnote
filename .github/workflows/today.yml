@@ -22,7 +22,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15   # 저쪽이 멈춘 날: 날씨 6분 + 병원·약국 3분 + 월세 1분쯤(2026-12-26)
     steps:
       - uses: actions/checkout@v4
         with:

@@ -20,15 +20,27 @@ import math
 import os
 import re
 import sys
+import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from update_today import KEY_ERR, KEY_FAIL, ROOT, get, items_json, now_kst  # noqa: E402
+from update_today import KEY_ERR, KEY_FAIL, ROOT, items_json, now_kst  # noqa: E402
+from update_today import get as get_once  # noqa: E402
 
 OUT = os.environ.get("OPEN_OUT") or os.path.join(ROOT, "data", "open.json")
 PLACES = os.path.join(ROOT, "data", "places.json")
 FRESH_HOURS, STALE_DAYS = 20, 4
+LIMIT = 100  # 초. 저쪽이 아예 답하지 않으면 요청 하나가 2분씩 걸려, 작업이 통째로 잘리고 날씨까지 못 올렸다(2026-12-26)
+STOP = time.monotonic() + LIMIT
+
+
+def get(*a, **k):
+    if time.monotonic() > STOP:
+        raise TimeoutError("%d초 안에 다 못 받음 — 다음 실행이 이어 받는다" % LIMIT)
+    return get_once(*a, until=STOP, **k)
+
+
 HOSP = "https://apis.data.go.kr/B552657/HsptlAsembySearchService/"
 PHARM = "https://apis.data.go.kr/B552657/ErmctInsttInfoInqireService/getParmacyListInfoInqire"
 AREA = re.compile(r"처인구 (이동|남사)[읍면]")

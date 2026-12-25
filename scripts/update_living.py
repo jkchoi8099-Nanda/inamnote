@@ -32,7 +32,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from update_today import KEY_ERR, KEY_FAIL, ROOT, get, now_kst  # noqa: E402
 
 DATA = os.environ.get("LIVING_OUT") or os.path.join(ROOT, "data")
-FRESH_HOURS, STALE_DAYS, LIMIT = 20, 7, 150  # LIMIT(초): 저쪽이 멈췄을 때 today.yml(10분)을 붙잡아 날씨까지 못 올리는 일을 막는다
+FRESH_HOURS, STALE_DAYS, LIMIT = 20, 7, 150  # LIMIT(초): 저쪽이 멈췄을 때 today.yml(15분)을 붙잡아 날씨까지 못 올리는 일을 막는다
 SGG = "41461"  # 용인시 처인구
 KINDS = {"주택": "SHRent", "빌라": "RHRent", "오피스텔": "OffiRent", "아파트": "AptRent"}
 AREAS = [("천리", "이동읍", ["천리"]), ("송전", "이동읍", ["송전리"]), ("한숲시티", "남사읍", ["완장리", "아곡리"]),
@@ -66,6 +66,14 @@ def contracts(key, now):
     stop = time.monotonic() + LIMIT
 
     def one(job):
+        nonlocal stop
+        try:
+            return fetch(job)
+        except Exception:
+            stop = 0  # 하나라도 못 받으면 어차피 못 쓴다 → 남은 요청을 기다리지 않는다
+            raise
+
+    def fetch(job):
         kind, ym = job
         op, out, page = "RTMSDataSvc" + KINDS[kind], [], 1
         while True:
