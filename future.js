@@ -1,10 +1,10 @@
-/* 10년 뒤 예상도 보기(future.html, 2026-12-24). 보기 다섯 + 산책길(walk, 2036년 한 해만) + 드론 영상(fly). 바로 가는 주소는 future.html#v-songjeon, #v-fly처럼 쓴다.
+/* 10년 뒤 예상도 보기(future.html, 2026-12-24). 보기 다섯 + 2036년 한 해만 그린 보기 셋(walk 물가 산책길, lake 이동호수공원, loop 호수 둘레길) + 드론 영상(fly). 바로 가는 주소는 future.html#v-songjeon, #v-fly처럼 쓴다.
    점·선 자리와 있는 그림 목록 = data/future.js (바깥 저장소 예상도/scripts/export.py가 만든다). 글은 이 파일 PINS·YEARS·NEWS에서 고친다.
    글을 고치면 future.html 아래 글, news.html, data/plan.js와 숫자가 맞는지 본다. */
 (() => {
   const F = window.FUTURE, $ = (id) => document.getElementById(id), fx = $("fx");
   if (!F || !fx) return;
-  const VIEWS = [["hero", "하늘에서"], ["fly", "드론 영상"], ["songjeon", "송전리 시내"], ["walk", "물가 산책길"], ["fab", "반도체 산단"], ["town", "이동 신도시"], ["map", "지도처럼"]];
+  const VIEWS = [["hero", "하늘에서"], ["fly", "드론 영상"], ["songjeon", "송전리 시내"], ["lake", "이동호수공원"], ["loop", "호수 둘레길"], ["walk", "물가 산책길"], ["fab", "반도체 산단"], ["town", "이동 신도시"], ["map", "지도처럼"]];
   const NOW = 2027;   // '지금'이라고 부르는 해(2026-12-25 사용자 지시로 2026 → 2027). 그림은 2026년 말 자료로 그렸다. 해가 바뀌면 여기와 예상도/scripts/shots.py의 NOW를 같이 고치고, 그림 이름은 export.py가 맞춘다
   const YEARS = [
     [NOW, "지금", "국가산단 1공구 공사가 2026년 10월 28일 시작됐습니다. 그림은 땅을 파기 전 모습입니다. 국도 45호선은 아직 지금 자리(노란 선)로 다니고, 하늘색 점선이 옮겨 갈 자리입니다."],
@@ -28,12 +28,15 @@
     s3: { c: "var(--c-home)", [NOW]: "송전3지구 들어서기 전", 2033: "송전3지구 아파트 들어섬" }, cl: { c: "var(--c-home)", 2030: "천리지구 아파트 들어섬" },
     sj: { c: "var(--c-spot)", [NOW]: "송전리 시내는 지금 모습으로 둠" } };   // sj는 시내만 보이고 달라진 것이 모두 화면 밖일 때만
   const SAY = { hero: "fab r45 r45a town s3 land cl r84", songjeon: "fab r45 r45a s3 land", fab: "fab r45 r45a s3 land town cl", town: "town fab r45 r45a", map: "fab r45 r45a town s3 land cl r84" };   // 보기마다 띄울 것, 앞에 적은 것이 먼저
-  // 한 해만 그린 보기: 연도 고르기·지금과 비교·이름표를 치우고, 다른 보기로 가면 보던 해로 돌아간다
-  const ONE = { walk: 2036 };
-  const WALK = "2036년 가을, 국가산단 안 물가에서 북쪽을 바라본 모습입니다. 앞의 넓은 물은 산단 도면의 저류지(빗물을 모아 두는 곳)이고 그 너머가 송전천입니다. 왼쪽 언덕 위가 팹, 높은 다리는 산단 양쪽을 잇는 횡단교량입니다. 용인시가 송전천 산책로를 만들어 이동호수공원과 잇겠다고 밝혔지만(2026년 3월) 설계는 찾지 못했습니다. 그래서 길의 자리와 모양, 물 높이, 나무·꽃, 언덕의 축대는 어림으로 그렸습니다.";   // 근거: 용인시 발표 2026-03-16(아시아경제·경기매일), 상위 계획 확정 전
+  // 한 해만 그린 보기: 연도 고르기와 이름표 켜고 끄기를 치우고, 다른 보기로 가면 보던 해로 돌아간다. '지금과 비교'는 지금 그림이 있는 보기(lake)에만 나온다
+  const ONE = { walk: 2036, lake: 2036, loop: 2036 };
+  const CAP = {
+    lake: "용인시가 구상하는 이동호수공원을 2036년 가을 모습으로 그려 봤습니다. 온실정원, 복합문화센터, 호수카페, 둘레길은 시가 2026년 3월에 밝힌 시설이지만 배치도는 나오지 않았습니다. 그래서 자리와 모양, 크기는 모두 어림입니다. 2026년 12월 초까지 경기도 승인이 나지 않았고, 착공·완공 날짜도 나오지 않았습니다. ‘지금과 비교’를 누르면 지금의 논과 물가가 보입니다.",   // 근거: 용인시 발표 2026-03-16, 시의회 12-03 답변(아래 S.lake~lake3). 그림은 예상도/scripts/hifi/lake.py
+    loop: "저수지 북쪽 물가에 새 덱이 놓였다고 보고, 그 위에서 온실정원과 호수카페 쪽을 바라본 2036년 가을 모습입니다. 용인시는 저수지 둘레 13km와 송전천·용덕사천 8.5km를 이어 21.5km 둘레길을 만들겠다는 구상을 밝혔습니다(2026년 3월). 지금까지 놓인 둘레길은 2.2km입니다. 이 덱과 건물의 자리와 모양은 모두 어림입니다.",
+    walk: "2036년 가을, 국가산단 안 물가에서 북쪽을 바라본 모습입니다. 앞의 넓은 물은 산단 도면의 저류지(빗물을 모아 두는 곳)이고 그 너머가 송전천입니다. 왼쪽 언덕 위가 팹, 높은 다리는 산단 양쪽을 잇는 횡단교량입니다. 용인시가 송전천 산책로를 만들어 이동호수공원과 잇겠다고 밝혔지만(2026년 3월) 설계는 찾지 못했습니다. 그래서 길의 자리와 모양, 물 높이, 나무·꽃, 언덕의 축대는 어림으로 그렸습니다." };   // 근거: 용인시 발표 2026-03-16(아시아경제·경기매일), 상위 계획 확정 전
   const FLY = "2036년 모습을 이동저수지에서 떠올라 송전리 시내, 국가산단, 이동 신도시 순서로 날아 봅니다. 실제 드론으로 찍은 것이 아니라 컴퓨터로 그린 예상도를 이어 만든 영상입니다.";
   const CHAPS = [[0, "이동저수지"], [5, "송전리 시내"], [11.5, "국가산단"], [19.5, "이동 신도시"], [33.5, "전체 모습"]];   // 영상 속 때(초), 예상도/scripts/flight.py WAY와 같다
-  const LAYERS = [["fab", "팹·산단"], ["home", "아파트"], ["road", "도로"], ["rail", "철도(확정 전)"], ["park", "저수지"], ["spot", "동네 시설"]];
+  const LAYERS = [["fab", "팹·산단"], ["home", "아파트"], ["road", "도로"], ["rail", "철도(확정 전)"], ["park", "호수공원(구상)"], ["spot", "동네 시설"]];
   const STEP = ["", "건의·검토", "확정·준비", "공사 중", "완료"];
   const S = {
     city: ["용인시 안내", "https://www.yongin.go.kr/home/www/www19/www19_02_01/www19_02_01_01.jsp"], fab1: ["파이낸셜뉴스", "https://www.fnnews.com/news/202610041833530973"], fab0: ["경인일보 2023-03-15", "https://www.kyeongin.com/article/1631857"],
@@ -41,7 +44,8 @@
     biz: ["비즈워치", "https://news.bizwatch.co.kr/article/real_estate/2025/05/29/0045"], s3: ["용인시", "https://www.yongin.go.kr/home/www/www09/www09_02/www09_02_02/www09_02_02_27.jsp"], cl: ["아이뉴스24", "http://www.inews24.com/view/1817747"],
     kdi: ["KDI 적정성 검토 보고서", "https://pimac.kdi.re.kr/common/studydown.jsp?filename=U0bsTwCUeorEq3EdWTB4jQ%3D%3D&member_pub=2"], r45: ["대한경제", "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202609081538352900163"], r450: ["연합뉴스 2024-03-25", "https://www.yna.co.kr/view/AKR20240325058500003"], r84: ["주간한국", "https://weekly.hankooki.com/news/articleView.html?idxno=7188795"],
     r82: ["경기도의회", "https://www.ggc.go.kr/site/cmt/xb/lwmkr/lawmakerpressrelease/298824"], hw: ["국토교통부 공고", "https://www.hscity.go.kr/www/user/bbs/BD_selectBbs.do?q_bbsCode=1088&q_bbscttSn=20261126100806812"],
-    rail: ["정책브리핑", "https://www.korea.kr/news/policyNewsView.do?newsId=148977224"], rail0: ["경인일보 2021-04-29", "https://www.kyeongin.com/article/1547894"], rail1: ["경인일보 2026-12-23", "https://www.kyeongin.com/article/1777428"], lake: ["연합뉴스", "https://www.yna.co.kr/view/AKR20260316050800061"] };
+    rail: ["정책브리핑", "https://www.korea.kr/news/policyNewsView.do?newsId=148977224"], rail0: ["경인일보 2021-04-29", "https://www.kyeongin.com/article/1547894"], rail1: ["경인일보 2026-12-23", "https://www.kyeongin.com/article/1777428"], lake: ["연합뉴스", "https://www.yna.co.kr/view/AKR20260316050800061"],
+    lake1: ["아시아경제 2026-03-16", "https://view.asiae.co.kr/article/2026031607532924117"], lake2: ["뉴스핌 2026-11-18", "https://www.newspim.com/news/view/20261118000792"], lake3: ["용인시의회 회의록 2026-12-03", "https://council.yongin.go.kr/viewer/minutes.do?uid=9007"], lake4: ["용인시 관광 블로그 2025-07-21", "https://blog.naver.com/touryongin/223941186741"] };
   S.osm = ["OpenStreetMap", "https://www.openstreetmap.org/#map=17/37.1405/127.1975"]; S.neis = ["나이스 교육정보 개방 포털", "https://open.neis.go.kr/"];
   // 그림은 그해 연말 모습이다(city.py fab가 연도 + 0.9로 셈한다). 아래도 같은 기준으로 센다
   // 팹 자리별 [완공, 착공] 해(예상도/scripts/city.py FABS와 같다). 1호기만 발표된 목표(착공 2028년, 가동 2029년 10월), 나머지는 2년에 1기 어림
@@ -57,15 +61,21 @@
     { k: "r45", layer: "road", c: "#4FC3FF", name: "45호선 새 길", sub: (y) => (y < 2028 ? "옮겨 갈 자리" : y < 2033 ? "공사 중" : "6차로"), from: NOW, step: 2, text: "산단 안에서는 송전천 서쪽으로 옮겨 약 3.4km를 새로 냅니다. 대부분은 땅 위에 흙을 쌓아 내는 길이고, 송전천을 건너는 두 곳(약 580m, 600m)이 긴 다리입니다. 넓히는 구간까지 합치면 12.53km, 8,911억 원입니다. 착공 목표는 2027년 12월, 공사기간은 1,800일입니다.", was: "2030년 말 개통 목표, 8차로(2024-03-25)", now: "2032년 말쯤 완공(착공 목표 + 공사기간으로 셈)", src: [S.kdi, S.r45, S.r450] },
     { k: "hansup", layer: "home", name: "한숲시티", sub: () => "6,725세대", from: NOW, step: 4, text: "남사읍 아곡리 e편한세상 용인 한숲시티 2~6단지입니다. 2018년부터 사람이 살고 있습니다.", src: [S.biz] },
     { k: "rail", layer: "rail", name: "경강선 연장", sub: () => "확정 전", from: NOW, step: 1, text: "경기광주에서 이동 신도시와 국가산단을 지나 남사까지 약 38km를 잇자는 안입니다. 2026년 12월 4일 정부 공청회안에서 ‘추가 검토 사업’으로 분류됐습니다. 역 위치는 발표된 적이 없어 방향만 점선으로 그었습니다.", was: "안성까지 57.3km, 추가 검토(2021-04)", now: "남사까지 약 38km, 추가 검토(2026-12)", src: [S.rail, S.rail1, S.rail0] },
-    { k: "songjeon3", layer: "home", name: "송전3지구", sub: () => "1,284세대", from: 2033, step: 2, text: "이동읍 송전리 801 일대입니다. 2025년 5월 실시계획이 인가됐습니다. 입주 시기는 발표되지 않아 2033년 그림부터 넣은 것은 어림입니다.", src: [S.s3] },
-    { k: "lake", layer: "park", name: "이동저수지", sub: () => "호수공원 구상", from: NOW, step: 1, text: "용인시가 둘레길 21.5km를 갖춘 호수공원을 구상하고 있습니다. 경기도 승인을 요청한 단계라 그림에는 시설을 짓지 않았습니다.", src: [S.lake] },
+    { k: "songjeon3", layer: "home", also: "lake", name: "송전3지구", sub: () => "1,284세대", from: 2033, step: 2, text: "이동읍 송전리 801 일대입니다. 2025년 5월 실시계획이 인가됐습니다. 입주 시기는 발표되지 않아 2033년 그림부터 넣은 것은 어림입니다.", src: [S.s3] },
+    { k: "lake", layer: "park", name: "이동저수지", sub: () => "호수공원 구상", from: NOW, step: 1, text: "용인시가 둘레길 21.5km를 갖춘 호수공원을 구상하고 있습니다. 경기도 승인을 요청한 단계라 이 그림에는 시설을 짓지 않고, 저수지를 도는 13km 길의 방향만 점선으로 그었습니다. 구상대로 그려 본 모습은 ‘이동호수공원’ 보기에 있습니다.", src: [S.lake, S.lake3] },
     { k: "mark", layer: "home", name: "힐스테이트", sub: (y) => (y < 2028 ? "짓는 중" : "660세대"), from: NOW, step: 3, text: "남사읍 아곡리 힐스테이트 용인마크밸리, 최고 27층 7개 동입니다. 2027년 12월 입주 예정입니다.", src: [S.biz] },
     { k: "cheolli", layer: "home", name: "천리지구", sub: () => "763세대", from: 2030, step: 2, text: "이동읍 천리 지역주택조합 아파트입니다. 입주 시기는 공식 발표를 확인하지 못해, 2030년 그림부터 넣은 것은 어림입니다.", src: [S.cl] },
     { k: "sj_ele", only: "songjeon", layer: "spot", name: "송전초등학교", sub: () => "1919년부터", from: NOW, step: 4, text: "경기동로687번길에 있는 학교입니다. 건물 자리는 지도 자료를 따랐고, 층수와 벽 색은 어림입니다.", src: [S.neis, S.osm] },
     { k: "sj_mid", only: "songjeon", layer: "spot", name: "송전중학교", sub: () => "1954년부터", from: NOW, step: 4, text: "송전초등학교 바로 옆에 있는 학교입니다. 건물 자리는 지도 자료를 따랐고, 층수와 벽 색은 어림입니다.", src: [S.neis, S.osm] },
     { k: "sj_town", only: "songjeon", layer: "spot", name: "이동읍 행정복지센터", sub: () => "읍사무소", from: NOW, step: 4, text: "이동읍 민원을 보는 곳입니다. 바로 옆에 이동보건지소가 있습니다. 건물 모양은 어림입니다.", src: [S.osm] },
     { k: "sj_lib", only: "songjeon", layer: "spot", name: "이동꿈틀도서관", sub: () => "", from: NOW, step: 4, text: "송전세광엔리치타워 아파트 옆에 있는 도서관입니다. 건물 모양은 어림입니다.", src: [S.osm] },
-    { k: "sj_apt", only: "songjeon", layer: "home", name: "송전세광엔리치타워", sub: () => "지금 있는 아파트", from: NOW, step: 4, text: "송전리에 지금 있는 아파트 단지입니다. 동 자리는 지도 자료를 따랐고, 층수와 벽 색은 어림입니다.", src: [S.osm] },
+    { k: "sj_apt", only: "songjeon lake", layer: "home", name: "송전세광엔리치타워", sub: () => "지금 있는 아파트", from: NOW, step: 4, text: "송전리에 지금 있는 아파트 단지입니다. 동 자리는 지도 자료를 따랐고, 층수와 벽 색은 어림입니다.", src: [S.osm] },
+    { k: "lk_culture", only: "lake loop", layer: "park", name: "복합문화센터", sub: () => "구상", from: 2036, step: 1, text: "시 구상에 들어 있는 시설입니다. 무엇이 들어가는지, 얼마나 큰지, 어디에 서는지는 나오지 않았습니다. 활처럼 휜 모양과 자리는 어림입니다.", src: [S.lake, S.lake1] },
+    { k: "lk_green", only: "lake loop", layer: "park", name: "온실정원", sub: () => "구상", from: 2036, step: 1, text: "시 구상에 이름이 나온 시설입니다. 유리 온실의 모양과 크기, 자리는 어림입니다.", src: [S.lake, S.lake1] },
+    { k: "lk_cafe", only: "lake loop", layer: "park", name: "호수카페", sub: () => "구상", from: 2036, step: 1, text: "시 구상에 이름이 나온 시설입니다. 물 위로 나온 모양과 자리는 어림입니다.", src: [S.lake, S.lake1] },
+    { k: "lk_way", only: "lake loop", layer: "park", name: "둘레길", sub: () => "구상", from: 2036, step: 1, text: "저수지 둘레 13km에 송전천·용덕사천 산책로 8.5km를 이어 21.5km로 만든다는 구상입니다. 지금까지 놓인 길은 물가 덱과 다리 0.8km, 산책로 1.4km를 합쳐 2.2km입니다. 그림 속 길의 선은 어림입니다.", was: "", now: "", src: [S.lake, S.lake2] },
+    { k: "lk_bridge", only: "lake", layer: "park", name: "걷는 다리", sub: () => "지금 있음", from: NOW, step: 4, text: "저수지 북쪽 끝에 지금 놓여 있는 다리입니다. 용인시 관광 블로그 사진과 숲길 안내도를 보고 놓아서 자리와 모양이 조금 다를 수 있습니다.", src: [S.lake4] },
+    { k: "lk_sport", only: "loop", layer: "park", name: "다목적 체육시설", sub: () => "구상", from: 2036, step: 1, text: "시 구상에 들어 있는 시설입니다. 체육관 모양과 자리는 어림입니다.", src: [S.lake, S.lake1] },
     fab("fab2", 2), fab("fab3", 3), fab("fab5", 5), fab("fab6", 6),
     { k: "r84", layer: "road", c: "#4FC3FF", name: "국지도 84호선", sub: (y) => (y < 2029 ? "공사 중" : "4차로 새 길"), from: NOW, step: 3, text: "이동읍 천리에서 동탄 쪽으로 바로 가는 4차로 새 길입니다. 용인 구간 공정률 85%, 2028년 말 개통 목표입니다.", src: [S.r84] },
     { k: "r82", layer: "road", name: "국지도 82호선", sub: () => "4차로 설계 중", from: NOW, step: 2, text: "남사읍 북리~이동읍 송전리 5.1km를 4차로로 넓히는 설계가 진행 중입니다. 설계는 2027년 말까지가 목표이고 공사 시기는 나오지 않았습니다.", was: "2차로 계획", now: "4차로로 변경", src: [S.r82] },
@@ -75,7 +85,7 @@
     { k: "partner", layer: "fab", name: "협력업체 자리", sub: () => "약 70곳", from: 2030, step: 2, text: "소재·부품·장비 회사가 들어올 땅입니다. 건물 수와 모양은 어림입니다.", src: [S.city] }];
   // r45 = 자리를 옮기지 않는 앞뒤 구간(해마다 노랑이 맞다) · r45a = 2033년에 없어지는 옛 구간 · r45new = 새 구간
   // 선 종류: now 지금 있는 길(노랑) · open 새로 난 길(하늘색) · plan 정해졌지만 아직 못 다니는 새 길(하늘색 긴 점선) · idea 확정 전, 방향만(잔 점선)
-  const ROADS = { r45: ["road", () => "now"], r45a: ["road", (y) => (y < 2033 ? "now" : "")], r45new: ["road", (y) => (y < 2033 ? "plan" : "open")], r84: ["road", (y) => (y < 2029 ? "plan" : "open")], r82: ["road", () => (st.view === "map" ? "thin" : "")], hw: ["road", () => "idea"], rail_kg: ["rail", () => "idea"], rail_semi: ["rail", () => "idea"] };
+  const ROADS = { r45: ["road", () => "now"], r45a: ["road", (y) => (y < 2033 ? "now" : "")], r45new: ["road", (y) => (y < 2033 ? "plan" : "open")], r84: ["road", (y) => (y < 2029 ? "plan" : "open")], r82: ["road", () => (st.view === "map" ? "thin" : "")], hw: ["road", () => "idea"], rail_kg: ["rail", () => "idea"], rail_semi: ["rail", () => "idea"], lakeway: ["park", () => "idea"] };   // lakeway 저수지 둘레길 구상
 
   const st = { view: "hero", y: 2036, night: false, cmp: false, cut: .5, on: new Set(LAYERS.map((l) => l[0])), card: null };
   const stage = $("fx-stage"), scr = $("fx-scroll"), cv = $("fx-canvas"), A = $("fx-a"), B = $("fx-b"), bef = $("fx-before"), card = $("fx-card"), esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -123,7 +133,7 @@
   }
 
   /* ── 점과 선 ── */
-  const lit = (p) => st.on.has(p.layer) && (!p.only || p.only === st.view) && st.y >= p.from && (!p.to || st.y < p.to);
+  const lit = (p) => (ONE[st.view] ? (p.only || p.also || "").includes(st.view) : st.on.has(p.layer) && (!p.only || p.only.includes(st.view))) && st.y >= p.from && (!p.to || st.y < p.to);
   function overlay() {
     const V = F.views[st.view] || { pins: {}, lines: {} }, box = $("fx-pins"); box.textContent = "";
     for (const p of PINS) {
@@ -134,7 +144,7 @@
     const col = { now: "#FFD65A", thin: "#FFD65A", open: "#4FC3FF", plan: "#4FC3FF" }; let s = "";
     for (const [k, [layer, kind]] of Object.entries(ROADS)) {
       const t = st.on.has(layer) ? kind(st.y) : ""; if (!t) continue;
-      const c = t === "idea" ? (layer === "rail" ? "#C9B2FF" : "#4FC3FF") : col[t];
+      const c = t === "idea" ? ({ rail: "#C9B2FF", park: "#A6F2C4" }[layer] || "#4FC3FF") : col[t];
       for (const g of V.lines[k] || []) { const d = "M" + g.map((q) => `${(q[0] * 1000).toFixed(1)} ${(q[1] * 1000).toFixed(1)}`).join("L"), edge = `<path class="edge" d="${d}"/>`; s += t === "idea" ? `${edge}<path class="dash" stroke="${c}" d="${d}"/>` : t === "plan" ? `${edge}<path class="plan" stroke="${c}" d="${d}"/>` : t === "thin" ? `${edge}<path class="thin" stroke="${c}" d="${d}"/>` : `<path class="base" style="color:${c}" stroke="${c}" d="${d}"/><path class="flow" d="${d}"/>`; }
     }
     $("fx-lines").innerHTML = s; tidy();
@@ -142,9 +152,11 @@
   function tidy() {   // 이름표끼리 겹치거나 화면 글과 겹치면 점으로 줄인다
     if (NB.classList.contains("on")) aim();
     const W = cv.clientWidth, c0 = cv.getBoundingClientRect(), done = [...fx.querySelectorAll(".fx-tools, .fx-year, .fx-time, .fx-now.on")].filter((e) => e.offsetWidth).map((e) => { const r = e.getBoundingClientRect(); return [r.left - c0.left, r.top - c0.top - (e.dataset.mark ? 20 : 0), r.right - c0.left, r.bottom - c0.top]; });   // 위쪽 단추, 큰 연도, 그림 위에 뜬 연도 단추(와 그 위 밝힘 글) 자리도 비워 둔다
+    const yr = fx.querySelector(".fx-year").getBoundingClientRect(), y0 = yr.left - c0.left - 9, y1 = yr.top - c0.top - 9;
     for (const b of $("fx-pins").children) {
-      b.classList.remove("dot"); const x = b.offsetLeft - b.offsetWidth / 2, y = b.offsetTop - b.offsetHeight, r = [x - 3, y - 2, x + b.offsetWidth + 3, y + b.offsetHeight - 14];
+      b.classList.remove("dot", "under"); const x = b.offsetLeft - b.offsetWidth / 2, y = b.offsetTop - b.offsetHeight, r = [x - 3, y - 2, x + b.offsetWidth + 3, y + b.offsetHeight - 14];
       if (r[0] < 0 || r[2] > W || done.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1])) b.classList.add("dot"); else done.push(r);
+      if (b.classList.contains("dot") && b.offsetLeft > y0 && b.offsetLeft < y0 + yr.width + 18 && b.offsetTop > y1 && b.offsetTop < y1 + yr.height + 18) b.classList.add("under");   // 큰 연도 글 밑에 깔린 점은 감춘다. 그림을 밀면 다시 나온다
     }
   }
   function open(p, b) {
@@ -274,19 +286,19 @@
   function draw(what = {}) {
     fx.dataset.view = st.view; film(); const i = YEARS.findIndex((v) => v[0] === st.y), Y = YEARS[i];
     if (st.night && !has(st.view, st.y, true)) st.night = false;
-    if (st.cmp && st.y === NOW) st.cmp = false;
+    const now = st.y !== NOW && has(st.view, NOW, st.night); if (!now) st.cmp = false; fx.classList.toggle("one", !!ONE[st.view]);   // now = 견줄 지금 그림이 있나
     fx.classList.toggle("cmp", st.cmp); if (st.cmp) shut();   // 비교 중에는 이름표·선·큰 연도를 숨긴다(지금 모습 위에 2036년 글이 얹히지 않게)
-    [...document.querySelectorAll(".fx-tabs button")].forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === st.view));
+    [...TABS.children].forEach((b) => { const me = b.dataset.v === st.view; b.setAttribute("aria-pressed", me); if (me && what.view) TABS.scrollTo({ left: b.offsetLeft - TABS.offsetLeft - (TABS.clientWidth - b.offsetWidth) / 2, behavior: scr.dataset.ready ? "smooth" : "auto" }); });   // 고른 보기를 가운데로(휴대폰에서 뒤쪽 보기가 보이게)
     if (st.view === "fly") { turn++; st.cmp = false; fx.classList.remove("cmp"); hush(); shut(); cut(); $("fx-cap").textContent = FLY; return; }
     [...$("fx-years").children].forEach((b, j) => { b.setAttribute("aria-pressed", j === i); b.classList.toggle("past", j < i); }); $("fx-years").style.setProperty("--at", i / (YEARS.length - 1));
     [...$("fx-layers").children].forEach((b) => { b.hidden = b.dataset.l === "spot" && st.view !== "songjeon"; b.setAttribute("aria-pressed", st.on.has(b.dataset.l)); });
-    $("fx-num").textContent = $("fx-cmp-r").textContent = st.y; $("fx-sub").textContent = Y[1] || `${st.y - NOW}년 뒤`; $("fx-cap").textContent = st.view === "walk" ? WALK : st.view === "songjeon" ? TOWN[st.y] : Y[2];
-    const N = $("fx-night"), C = $("fx-cmp"); N.hidden = !has(st.view, st.y, true); N.textContent = st.night ? "낮으로" : "밤으로"; N.setAttribute("aria-pressed", st.night); C.hidden = st.y === NOW || !!ONE[st.view]; C.setAttribute("aria-pressed", st.cmp);
-    if (what.view) { hush(); shut(); fit({ town: .45, walk: .66 }[st.view] || .5); } else if (st.card && !lit(PINS.find((p) => p.k === st.card))) shut();
+    $("fx-num").textContent = $("fx-cmp-r").textContent = st.y; $("fx-sub").textContent = Y[1] || `${st.y - NOW}년 뒤`; $("fx-cap").textContent = CAP[st.view] || (st.view === "songjeon" ? TOWN[st.y] : Y[2]);
+    const N = $("fx-night"), C = $("fx-cmp"); N.hidden = !has(st.view, st.y, true); N.textContent = st.night ? "낮으로" : "밤으로"; N.setAttribute("aria-pressed", st.night); C.hidden = !now; C.setAttribute("aria-pressed", st.cmp);
+    if (what.view) { hush(); shut(); fit({ town: .45, walk: .66, lake: .43, loop: .33 }[st.view] || .5); } else if (st.card && !lit(PINS.find((p) => p.k === st.card))) shut();
     if (what.from) say(what.from); overlay(); cut(); if (what.img !== false) paint();
   }
-  const btn = (box, cls, text, fn) => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = text; Object.assign(b.dataset, cls); b.onclick = fn; box.append(b); return b; };
-  VIEWS.forEach(([v, t]) => btn(document.querySelector(".fx-tabs"), { v }, t, () => { stop(); look(v); draw({ view: 1 }); }));
+  const TABS = document.querySelector(".fx-tabs"), btn = (box, cls, text, fn) => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = text; Object.assign(b.dataset, cls); b.onclick = fn; box.append(b); return b; };
+  VIEWS.forEach(([v, t]) => btn(TABS, { v }, t, () => { stop(); look(v); draw({ view: 1 }); }));
   const YB = $("fx-years"); YB.parentNode.dataset.mark = stage.querySelector(".fx-mark").textContent;
   const year = (y, tap) => { stop(); if (y !== st.y) { const from = st.y; st.y = y; st.flip = true; draw({ from }); } else if (tap) { say(st.from || NOW); tidy(); } };   // 고른 해를 다시 누르면 달라진 것을 다시 띄운다
   YEARS.forEach(([y, s]) => btn(YB, { y }, `${y}<small>${s || "&nbsp;"}</small>`, () => year(y, true)));

@@ -3,7 +3,7 @@
 .fx { --c-fab: #FF8A5C; --c-home: #5BE3A0; --c-road: #FFD65A; --c-rail: #C9B2FF; --c-park: #7FD4F7; --c-spot: #FF9ECF; max-width: 1280px; margin: 18px auto 0; padding: 0 20px; }
 .fx-tabs, .fx-layers { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .fx-tabs::-webkit-scrollbar, .fx-layers::-webkit-scrollbar { display: none; }
-.fx-tabs { justify-content: center; margin-bottom: 14px; }
+.fx-tabs { margin-bottom: 14px; } .fx-tabs button:first-child { margin-left: auto; } .fx-tabs button:last-child { margin-right: auto; }   /* 자리가 남으면 가운데, 모자라면 앞에서부터(가운데 맞춤은 좁은 화면에서 앞쪽이 잘린다) */
 .fx-tabs button, .fx-layers button { flex: none; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
 .fx-tabs button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .fx-layers button { font-size: 14px; display: inline-flex; align-items: center; gap: 7px; }
@@ -45,11 +45,11 @@
 .fx-pin:hover small, .fx-pin[aria-expanded="true"] small { color: var(--ink-2); }
 .fx-pin.dot { transform: translate(-50%, -50%); padding: 14px; z-index: 0; }
 .fx-pin.dot span { min-height: 0; width: 16px; height: 16px; padding: 0; border-radius: 50%; background: var(--c); border: 3px solid rgba(15, 21, 29, .8); font-size: 0; gap: 0; }
-.fx-pin.dot small, .fx-pin.dot::after, .fx-pin.dot span::before { display: none; }
+.fx-pin.dot small, .fx-pin.dot::after, .fx-pin.dot span::before { display: none; } .fx-pin.under { visibility: hidden; }
 
 .fx-year { position: absolute; left: 24px; top: 18px; color: #fff; text-shadow: 0 2px 18px rgba(0, 0, 0, .45); pointer-events: none; display: grid; }
 .fx-year b { font-size: clamp(38px, 5.4vw, 68px); line-height: 1; font-weight: 800; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
-.fx-year span { font-size: 15px; font-weight: 700; margin-top: 4px; }
+.fx-year span { font-size: 15px; font-weight: 700; margin-top: 4px; text-shadow: 0 0 3px rgba(0, 0, 0, .55), 0 1px 10px rgba(0, 0, 0, .7); }
 .fx-tools { position: absolute; right: 16px; top: 16px; display: flex; gap: 6px; z-index: 2; }
 .fx-tools button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(15, 21, 29, .62); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .fx-tools button:hover { background: rgba(15, 21, 29, .85); }
@@ -77,7 +77,7 @@
 .fx-card .x { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; font: 500 24px/1 var(--font); color: var(--ink-3); cursor: pointer; }
 .fx-card .src { font-size: 13px; color: var(--clay-ink); }
 
-.fx-ctl { max-width: 880px; margin: 14px auto 0; } .fx:is([data-view="fly"], [data-view="walk"]) .fx-ctl { margin-top: 18px; }
+.fx-ctl { max-width: 880px; margin: 14px auto 0; } .fx:is([data-view="fly"], .one) .fx-ctl { margin-top: 18px; }
 .fx-time { position: relative; display: flex; gap: 14px; align-items: center; max-width: 880px; margin: 18px auto 0; }
 /* 해를 바꾸면 잠깐 뜨는 '달라진 것'(future.js say). 연도 단추 줄에 붙어 그림 아래쪽에 뜬다. 점 = 지금 보이는 곳, 화살표 = 화면 밖 그쪽 */
 .fx-now { --up: 54px; position: absolute; left: 50%; bottom: calc(100% + var(--up)); transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 16px; width: max-content; max-width: min(100%, 700px); padding: 9px 18px; border-radius: 20px; background: rgba(15, 21, 29, .86); color: #fff; font-size: 16px; font-weight: 700; line-height: 1.45; letter-spacing: -.01em; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
@@ -105,8 +105,8 @@
 
 /* 드론 영상(보기 'fly'): 그림 도구를 치우고 영상과 바로 가기 단추만 둔다. 연도·이름표·밝힘 글은 영상 안에 있다 */
 .fx[data-view="fly"] :is(.fx-scroll, .fx-year, .fx-tools, .fx-mark, .fx-hint, .fx-time, .fx-layers, .fx-key) { display: none; }
-/* 산책길(보기 'walk')은 2036년 한 해만 있어 연도·이름표 단추를 치운다 */
-.fx[data-view="walk"] :is(.fx-time, .fx-layers, .fx-key) { display: none; }
+/* 2036년 한 해만 그린 보기(.one, future.js ONE)는 연도·이름표 단추를 치운다 */
+.fx.one :is(.fx-time, .fx-layers, .fx-key) { display: none; }
 .fx[data-view="fly"] .fx-stage { aspect-ratio: 16 / 9; width: min(100%, calc((100vh - 230px) * 1.7778)); }
 .fx-film { position: absolute; inset: 0; background: #0f151d; }
 .fx-film video { width: 100%; height: 100%; max-width: none; object-fit: contain; display: block; }
@@ -134,7 +134,7 @@ body.fx-lock { overflow: hidden; }
 
 @media (max-width: 759px) {
   .fx { padding: 0; }
-  .fx-tabs { justify-content: flex-start; padding: 0 16px; } .fx-tabs { gap: 6px; padding: 0 12px; } .fx-tabs button { padding: 0 12px; font-size: 14.5px; }
+  .fx-tabs { gap: 6px; padding: 0 12px; } .fx-tabs button { padding: 0 12px; font-size: 14.5px; }
   .fx-stage, .fx[data-view="map"] .fx-stage { width: 100%; min-width: 0; aspect-ratio: auto; height: min(68vh, 600px); height: min(68svh, 600px); border-radius: 0; }
   .fx[data-view="fly"] .fx-stage { width: 100%; height: auto; max-height: 82vh; max-height: 82svh; aspect-ratio: 3 / 4; }
   .fx-ctl { padding: 0 16px; } .fx-chaps { gap: 6px; justify-content: flex-start; } .fx-chaps button { padding: 0 13px; font-size: 14.5px; }
@@ -146,7 +146,7 @@ body.fx-lock { overflow: hidden; }
 /* 휴대폰: 연도 단추를 그림 안 아래쪽에 띄운다(2026-12-25). 키운 그림에서는 손가락이 그림을 움직이므로, 단추가 그림 밖에 있으면 누르러 가기 어렵다.
    그림 아래쪽이 아직 화면 밖이면 보이는 데까지 따라 올라온다(sticky). 누른 채 옆으로 쓸어도 해가 바뀐다(future.js) */
 @media (max-width: 759px), (max-height: 540px) {
-  .fx { --bar: 72px; } .fx.full { --bar: calc(72px + env(safe-area-inset-bottom, 0px)); } .fx[data-view="walk"] { --bar: 0px; }
+  .fx { --bar: 72px; } .fx.full { --bar: calc(72px + env(safe-area-inset-bottom, 0px)); } .fx.one { --bar: 0px; }
   .fx-time, .fx.full .fx-time { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: min(100% - 24px, 440px); max-width: none; padding: 6px; gap: 4px; border-radius: 999px; background: rgba(15, 21, 29, .74); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); -webkit-user-select: none; user-select: none; touch-action: pan-y; }
   .fx-time { position: sticky; z-index: 5; margin: -72px auto 12px; } .fx-play { width: 48px; height: 48px; }
   .fx-years::before, .fx-years button::before, .fx-years button small { display: none; }
@@ -154,7 +154,7 @@ body.fx-lock { overflow: hidden; }
   .fx-years button, .fx.full .fx-years button { min-height: 48px; padding: 0; color: #fff; font-size: 16px; text-shadow: none; transition: color .2s; }
   .fx-years button[aria-pressed="true"], .fx.full .fx-years button[aria-pressed="true"] { color: var(--ink); }
   .fx-time::before { content: attr(data-mark); position: absolute; right: 8px; bottom: calc(100% + 5px); font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, .88); text-shadow: 0 1px 4px rgba(0, 0, 0, .8); white-space: nowrap; pointer-events: none; }   /* 밝힘 글은 단추 줄에 붙어 다닌다(가려지지 않게). 글은 future.html의 .fx-mark */
-  .fx:not([data-view="walk"]) .fx-mark { display: none; } .fx-ctl { margin-top: 28px; } .fx-hint, .fx.full .fx-hint { bottom: 36%; }
+  .fx:not(.one) .fx-mark { display: none; } .fx-ctl { margin-top: 28px; } .fx-hint, .fx.full .fx-hint { bottom: 36%; }
   .fx-card, .fx.full .fx-card { bottom: calc(var(--bar) + 12px); max-height: calc(100% - var(--bar) - 76px); }
   .fx-handle span, .fx.full .fx-handle span { bottom: auto; top: 66px; } .fx.full .fx-handle span { top: calc(70px + env(safe-area-inset-top, 0px)); }   /* 비교 이름표는 위로. 아래에는 단추 줄과 글이 있고, 줄은 화면을 따라 올라오기도 한다 */
   .fx-now, .fx:is(.full, .cmp, .full.cmp) .fx-now { --up: 26px; } .fx-now { max-width: 100%; padding: 8px 14px; gap: 2px 13px; border-radius: 18px; font-size: 14.5px; }
@@ -168,6 +168,7 @@ body.fx-lock { overflow: hidden; }
 .sec .callout { margin-top: 18px; }
 .sec-head > p { max-width: 640px; }
 .then { margin: 22px 0 0; display: grid; gap: 2px; border-radius: var(--r-md); overflow: hidden; }
+.then + .rail { margin-top: 26px; }
 .then div { display: grid; grid-template-columns: 170px 1fr; gap: 4px 16px; padding: 16px 20px; background: var(--bg-2); }
 .then div:last-child { background: var(--moss-tint); }
 .then dt { font-weight: 700; color: var(--ink-2); font-size: 15px; } .then dt span { font-weight: 600; color: var(--ink-3); font-size: 13.5px; margin-left: 4px; font-variant-numeric: tabular-nums; }
