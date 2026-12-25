@@ -1,10 +1,10 @@
-/* 10년 뒤 예상도 보기(future.html, 2026-12-24). 보기 다섯 + 드론 영상(fly). 바로 가는 주소는 future.html#v-songjeon, #v-fly처럼 쓴다.
+/* 10년 뒤 예상도 보기(future.html, 2026-12-24). 보기 다섯 + 산책길(walk, 2036년 한 해만) + 드론 영상(fly). 바로 가는 주소는 future.html#v-songjeon, #v-fly처럼 쓴다.
    점·선 자리와 있는 그림 목록 = data/future.js (바깥 저장소 예상도/scripts/export.py가 만든다). 글은 이 파일 PINS·YEARS에서 고친다.
    글을 고치면 future.html 아래 글, news.html, data/plan.js와 숫자가 맞는지 본다. */
 (() => {
   const F = window.FUTURE, $ = (id) => document.getElementById(id), fx = $("fx");
   if (!F || !fx) return;
-  const VIEWS = [["hero", "하늘에서"], ["fly", "드론 영상"], ["songjeon", "송전리 시내"], ["fab", "반도체 산단"], ["town", "이동 신도시"], ["map", "지도처럼"]];
+  const VIEWS = [["hero", "하늘에서"], ["fly", "드론 영상"], ["songjeon", "송전리 시내"], ["walk", "물가 산책길"], ["fab", "반도체 산단"], ["town", "이동 신도시"], ["map", "지도처럼"]];
   const YEARS = [
     [2026, "지금", "국가산단 1공구 공사가 10월 28일 막 시작됐습니다. 그림은 땅을 파기 전 모습입니다. 국도 45호선은 아직 지금 자리(노란 선)로 다니고, 하늘색 점선이 옮겨 갈 자리입니다."],
     [2030, "", "팹 1호기가 돌고(가동 목표 2029년 10월) 2호기를 짓는 모습입니다. 국도 45호선 새 길(하늘색 점선)은 공사 중이라 차는 아직 지금 길로 다닙니다. 국지도 84호선은 열려 있습니다(2028년 말 목표)."],
@@ -18,6 +18,9 @@
     2033: "시내 북쪽으로 국도 45호선 새 길과 다리가 지나갑니다. 왼쪽 뒤 아파트는 송전3지구이고, 입주 시기는 발표되지 않아 어림으로 넣었습니다.",
     2036: "시내 뒤로 팹 네 기가 돌고 5호기를 짓습니다. 시내 건물은 지금 모습 그대로 둔 것이라, 실제로는 새 건물이 더 들어설 수 있습니다.",
     2040: "팹 여섯 기가 모두 선 해입니다(정부 완공 목표). 시내 건물은 지금 모습 그대로 두었습니다." };
+  // 한 해만 그린 보기: 연도 고르기·지금과 비교·이름표를 치우고, 다른 보기로 가면 보던 해로 돌아간다
+  const ONE = { walk: 2036 };
+  const WALK = "2036년 가을, 국가산단 안 물가에서 북쪽을 바라본 모습입니다. 앞의 넓은 물은 산단 도면의 저류지(빗물을 모아 두는 곳)이고 그 너머가 송전천입니다. 왼쪽 언덕 위가 팹, 높은 다리는 산단 양쪽을 잇는 횡단교량입니다. 산책길 모양과 물 높이, 나무·꽃, 언덕의 축대는 공개된 설계를 찾지 못해 어림으로 그렸습니다.";
   const FLY = "2036년 모습을 이동저수지에서 떠올라 송전리 시내, 국가산단, 이동 신도시 순서로 날아 봅니다. 실제 드론으로 찍은 것이 아니라 컴퓨터로 그린 예상도를 이어 만든 영상입니다.";
   const CHAPS = [[0, "이동저수지"], [5, "송전리 시내"], [11.5, "국가산단"], [19.5, "이동 신도시"], [33.5, "전체 모습"]];   // 영상 속 때(초), 예상도/scripts/flight.py WAY와 같다
   const LAYERS = [["fab", "팹·산단"], ["home", "아파트"], ["road", "도로"], ["rail", "철도(확정 전)"], ["park", "저수지"], ["spot", "동네 시설"]];
@@ -95,7 +98,7 @@
   /* ── 점과 선 ── */
   const lit = (p) => st.on.has(p.layer) && (!p.only || p.only === st.view) && st.y >= p.from && (!p.to || st.y < p.to);
   function overlay() {
-    const V = F.views[st.view], box = $("fx-pins"); box.textContent = "";
+    const V = F.views[st.view] || { pins: {}, lines: {} }, box = $("fx-pins"); box.textContent = "";
     for (const p of PINS) {
       const at = V.pins[p.at || p.k]; if (!at || !lit(p) || at[1] < .04 || at[0] < .015 || at[0] > .985) continue;
       const b = document.createElement("button"); b.type = "button"; b.dataset.k = p.k; b.className = "fx-pin"; b.style.cssText = `left:${at[0] * 100}%;top:${at[1] * 100}%;--c:${p.c || `var(--c-${p.layer})`}`; b.setAttribute("aria-expanded", st.card === p.k); b.setAttribute("aria-label", [p.name, p.sub(st.y), "설명 보기"].filter(Boolean).join(", "));
@@ -142,6 +145,7 @@
   let still = 0; scr.addEventListener("scroll", () => { if (st.cmp) cut(); clearTimeout(still); still = setTimeout(tidy, 140); if (scr.dataset.ready) $("fx-hint").classList.add("off"); }, { passive: true });
 
   /* ── 바꾸기 ── */
+  function look(v) { if (ONE[v]) { if (!ONE[st.view]) st.keep = st.y; st.y = ONE[v]; st.cmp = false; } else if (ONE[st.view] && st.keep) st.y = st.keep; st.view = v; }
   function draw(what = {}) {
     fx.dataset.view = st.view; film(); const i = YEARS.findIndex((v) => v[0] === st.y), Y = YEARS[i];
     if (st.night && !has(st.view, st.y, true)) st.night = false;
@@ -151,13 +155,13 @@
     if (st.view === "fly") { turn++; st.cmp = false; fx.classList.remove("cmp"); shut(); cut(); $("fx-cap").textContent = FLY; return; }
     [...$("fx-years").children].forEach((b, j) => { b.setAttribute("aria-pressed", j === i); b.classList.toggle("past", j < i); }); $("fx-years").style.setProperty("--at", i / (YEARS.length - 1));
     [...$("fx-layers").children].forEach((b) => { b.hidden = b.dataset.l === "spot" && st.view !== "songjeon"; b.setAttribute("aria-pressed", st.on.has(b.dataset.l)); });
-    $("fx-num").textContent = $("fx-cmp-r").textContent = st.y; $("fx-sub").textContent = Y[1] || `${st.y - 2026}년 뒤`; $("fx-cap").textContent = st.view === "songjeon" ? TOWN[st.y] : Y[2];
-    const N = $("fx-night"), C = $("fx-cmp"); N.hidden = !has(st.view, st.y, true); N.textContent = st.night ? "낮으로" : "밤으로"; N.setAttribute("aria-pressed", st.night); C.hidden = st.y === 2026; C.setAttribute("aria-pressed", st.cmp);
-    if (what.view) { shut(); fit(st.view === "hero" ? .5 : st.view === "town" ? .45 : .5); } else if (st.card && !lit(PINS.find((p) => p.k === st.card))) shut();
+    $("fx-num").textContent = $("fx-cmp-r").textContent = st.y; $("fx-sub").textContent = Y[1] || `${st.y - 2026}년 뒤`; $("fx-cap").textContent = st.view === "walk" ? WALK : st.view === "songjeon" ? TOWN[st.y] : Y[2];
+    const N = $("fx-night"), C = $("fx-cmp"); N.hidden = !has(st.view, st.y, true); N.textContent = st.night ? "낮으로" : "밤으로"; N.setAttribute("aria-pressed", st.night); C.hidden = st.y === 2026 || !!ONE[st.view]; C.setAttribute("aria-pressed", st.cmp);
+    if (what.view) { shut(); fit({ town: .45, walk: .66 }[st.view] || .5); } else if (st.card && !lit(PINS.find((p) => p.k === st.card))) shut();
     overlay(); cut(); if (what.img !== false) paint();
   }
   const btn = (box, cls, text, fn) => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = text; Object.assign(b.dataset, cls); b.onclick = fn; box.append(b); return b; };
-  VIEWS.forEach(([v, t]) => btn(document.querySelector(".fx-tabs"), { v }, t, () => { stop(); st.view = v; draw({ view: 1 }); }));
+  VIEWS.forEach(([v, t]) => btn(document.querySelector(".fx-tabs"), { v }, t, () => { stop(); look(v); draw({ view: 1 }); }));
   YEARS.forEach(([y, s]) => btn($("fx-years"), { y }, `${y}<small>${s || "&nbsp;"}</small>`, () => { stop(); st.y = y; draw(); }));
   LAYERS.forEach(([l, t]) => { btn($("fx-layers"), { l }, t, () => { st.on.has(l) ? st.on.delete(l) : st.on.add(l); draw({ img: false }); }).style.setProperty("--c", `var(--c-${l})`); });
   $("fx-night").onclick = () => { st.night = !st.night; draw(); };
@@ -194,6 +198,6 @@
   addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (!card.hidden) shut(); else if (fx.classList.contains("full")) history.back(); });
 
   new ResizeObserver(() => fit()).observe(stage);
-  const want = (location.hash.match(/^#v-(\w+)/) || [])[1]; if (VIEWS.some((v) => v[0] === want)) st.view = want;
+  const want = (location.hash.match(/^#v-(\w+)/) || [])[1]; if (VIEWS.some((v) => v[0] === want)) look(want);
   draw({ view: 1 }); setTimeout(() => { scr.dataset.ready = 1; }, 600); if (document.fonts) document.fonts.ready.then(tidy);
 })();

@@ -93,6 +93,8 @@
 
 /* 드론 영상(보기 'fly'): 그림 도구를 치우고 영상과 바로 가기 단추만 둔다. 연도·이름표·밝힘 글은 영상 안에 있다 */
 .fx[data-view="fly"] :is(.fx-scroll, .fx-year, .fx-tools, .fx-mark, .fx-hint, .fx-time, .fx-layers, .fx-key) { display: none; }
+/* 산책길(보기 'walk')은 2036년 한 해만 있어 연도·이름표 단추를 치운다 */
+.fx[data-view="walk"] :is(.fx-time, .fx-layers, .fx-key) { display: none; }
 .fx[data-view="fly"] .fx-stage { aspect-ratio: 16 / 9; width: min(100%, calc((100vh - 230px) * 1.7778)); }
 .fx-film { position: absolute; inset: 0; background: #0f151d; }
 .fx-film video { width: 100%; height: 100%; max-width: none; object-fit: contain; display: block; }
