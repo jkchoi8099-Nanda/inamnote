@@ -59,10 +59,15 @@ def hours_of(g):
     return out
 
 
+# 원자료에 대표전화만 있는 응급실의 직통 번호(병원 누리집에서 확인). 지금 자료의 이름과 같아야 붙는다
+ER_TEL = {"메디필드한강병원": "031-332-1119"}  # hanganghospital.com/sub/information/emergency.php, 2026-12-25
+
+
 def tidy_tel(t):
     n = re.sub(r"\D", "", t or "")
     if not n or re.search(r"0{6,}$", n):  # 이동하나로약국이 031-000-0000으로 온다
         return ""
+    n = re.sub(r"^0\d{1,2}(?=1[5-9]\d{6}$)", "", n)  # 1551-0077에 지역번호를 붙여 031-1551-0077로 준다(걸리지 않는 번호, 2026-12-25)
     if n.startswith("1") and len(n) == 8:
         return n[:4] + "-" + n[4:]
     m = re.fullmatch(r"(02|0\d{2})(\d{3,4})(\d{4})", n)
@@ -129,7 +134,7 @@ def er(key):
     """응급실: 병·의원 목록에서 응급의료기관으로 지정된 곳(dutyEmclsName이 '…응급의료센터/기관')만. 응급실은 24시간이라 시간은 안 적는다."""
     got = [g for c in CITIES for kind in "AB" for g in rows("getHsptlMdcncListInfoInqire", key, Q1=c, QZ=kind)]
     got = [g for g in got if g.get("dutyEryn") == "1" and re.search(r"응급의료(센터|기관)$", g.get("dutyEmclsName", ""))]
-    out = [{**{k: v for k, v in x.items() if k != "_g"}, "tel": tidy_tel(x["_g"].get("dutyTel3") or x["_g"].get("dutyTel1")),
+    out = [{**{k: v for k, v in x.items() if k != "_g"}, "tel": ER_TEL.get(x["name"]) or tidy_tel(x["_g"].get("dutyTel3") or x["_g"].get("dutyTel1")),
             "cls": x["_g"]["dutyEmclsName"]} for x in near(got)]
     if not out:
         raise RuntimeError("응급실 0곳")
