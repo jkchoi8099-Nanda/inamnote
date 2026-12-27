@@ -46,7 +46,7 @@ class KeyProblem(RuntimeError):
 
 
 def key():
-    env = ROOT.parent / ".env"
+    env = Path.home() / ".config" / "keys.env"
     return os.environ.get("DATA_GO_KR_KEY") or (next((l.split("=", 1)[1].strip() for l in env.read_text(encoding="utf-8").splitlines()
                                                       if l.startswith("DATA_GO_KR_KEY=")), "") if env.exists() else "")
 

@@ -22,9 +22,9 @@ OUT, PLACES = ROOT / "data" / "childcares.json", ROOT / "data" / "places.json"
 
 
 def load_env():
-    for line in (ROOT.parent / ".env").read_text(encoding="utf-8-sig").splitlines():
+    for line in (Path.home() / ".config" / "keys.env").read_text(encoding="utf-8-sig").splitlines():
         k, _, v = line.partition("=")
-        if k.strip() and not k.startswith("#"):
+        if k.strip() in ("DATA_GO_KR_KEY", "NCP_MAPS_ID", "NCP_MAPS_SECRET", "VWORLD_KEY"):  # 공통 키 파일이라 쓰는 것만
             os.environ.setdefault(k.strip(), v.strip().strip('"'))
 
 

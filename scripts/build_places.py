@@ -112,12 +112,13 @@ TO_WGS84 = Transformer.from_crs("EPSG:5174", "EPSG:4326", always_xy=True)
 
 
 def load_env():
-    env = ROOT.parent / ".env"
+    env = Path.home() / ".config" / "keys.env"
     if env.exists():
         for line in env.read_text(encoding="utf-8").splitlines():
             if "=" in line and not line.startswith("#"):
                 k, v = line.split("=", 1)
-                os.environ.setdefault(k.strip(), v.strip())
+                if k.strip() in ("DATA_GO_KR_KEY", "NCP_MAPS_ID", "NCP_MAPS_SECRET", "VWORLD_KEY"):  # 공통 키 파일이라 쓰는 것만
+                    os.environ.setdefault(k.strip(), v.strip())
 
 
 def area_conds(area):

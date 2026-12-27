@@ -35,7 +35,7 @@ calls = {}  # API 종류(정류소/노선)별 실제 호출 수 — 하루 한�
 def key():
     k = os.environ.get("DATA_GO_KR_KEY", "").strip()
     if not k:
-        for line in (ROOT.parent / ".env").read_text(encoding="utf-8-sig").splitlines():
+        for line in (Path.home() / ".config" / "keys.env").read_text(encoding="utf-8-sig").splitlines():
             if line.startswith("DATA_GO_KR_KEY="):
                 k = line.split("=", 1)[1].strip().strip('"')
     return k
