@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-28T03:45+09:00",
+ "generated_at": "2026-12-28T04:30+09:00",
  "example": false,
  "sources": {
   "weather": {
    "ok": true,
-   "at": "2026-12-28T03:45+09:00",
+   "at": "2026-12-28T04:30+09:00",
    "data": {
     "temp": "-0.3",
-    "sky": "흐림",
+    "sky": "구름많음",
     "rain_1h": "0",
     "pop_max": 60,
     "pop_at": "05시",
@@ -51,19 +51,6 @@
     },
     "fcst_base": "202612280200",
     "hourly": [
-     {
-      "d": "20261228",
-      "h": "0300",
-      "tmp": "-2",
-      "sky": "4",
-      "pty": "0",
-      "pop": "30",
-      "pcp": "강수없음",
-      "sno": "적설없음",
-      "reh": "75",
-      "wsd": "1.4",
-      "vec": "219"
-     },
      {
       "d": "20261228",
       "h": "0400",
@@ -1132,7 +1119,7 @@
   },
   "mid": {
    "ok": true,
-   "at": "2026-12-28T03:46+09:00",
+   "at": "2026-12-28T04:31+09:00",
    "data": {
     "tmfc": "202612271800",
     "days": [
@@ -1219,41 +1206,40 @@
   },
   "alerts": {
    "ok": true,
-   "at": "2026-12-28T03:46+09:00",
+   "at": "2026-12-28T04:31+09:00",
    "data": {
     "items": []
    }
   },
   "air": {
    "ok": true,
-   "at": "2026-12-28T03:46+09:00",
+   "at": "2026-12-28T04:31+09:00",
    "data": {
     "station": "이동읍",
-    "time": "2026-12-28 03:00",
-    "pm10": "27",
+    "time": "2026-12-28 04:00",
+    "pm10": "29",
     "pm25": "16",
     "pm10_grade": "좋음",
-    "pm25_grade": "보통",
-    "o3": "0.029",
+    "pm25_grade": "좋음",
+    "o3": "0.010",
     "o3_grade": "좋음",
-    "khai": "51",
-    "khai_grade": "보통"
+    "khai": "50",
+    "khai_grade": "좋음"
    }
   },
   "holiday": {
-   "ok": false,
-   "at": "2026-12-28T03:01+09:00",
+   "ok": true,
+   "at": "2026-12-28T04:31+09:00",
    "data": {
     "today": false,
     "tomorrow": false,
     "days": [
      "20261225"
     ]
-   },
-   "error": "Remote end closed connection without response"
+   }
   },
   "pharmacies": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-28T03:46+09:00",
    "data": {
     "items": [
@@ -1502,7 +1488,8 @@
       }
      }
     ]
-   }
+   },
+   "error": "Remote end closed connection without response"
   }
  }
 }
