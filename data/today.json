@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-27T18:21+09:00",
+ "generated_at": "2026-12-27T19:01+09:00",
  "example": false,
  "sources": {
   "weather": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-27T18:21+09:00",
    "data": {
     "temp": "-1.3",
@@ -1257,10 +1257,11 @@
       }
      }
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "mid": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-27T18:21+09:00",
    "data": {
     "tmfc": "202612271800",
@@ -1344,14 +1345,16 @@
       }
      }
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "alerts": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-27T18:21+09:00",
    "data": {
     "items": []
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "air": {
    "ok": false,
@@ -1368,10 +1371,10 @@
     "khai": "56",
     "khai_grade": "보통"
    },
-   "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"
+   "error": "<urlopen error timed out>"
   },
   "holiday": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-27T18:21+09:00",
    "data": {
     "today": false,
@@ -1379,10 +1382,11 @@
     "days": [
      "20261225"
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "pharmacies": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-27T18:21+09:00",
    "data": {
     "items": [
@@ -1631,7 +1635,8 @@
       }
      }
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   }
  }
 }
