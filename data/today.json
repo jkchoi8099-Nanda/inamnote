@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-29T06:00+09:00",
+ "generated_at": "2026-12-29T06:57+09:00",
  "example": false,
  "sources": {
   "weather": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-29T06:00+09:00",
    "data": {
     "temp": "-6.6",
@@ -1089,10 +1089,11 @@
       }
      }
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "mid": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-29T06:01+09:00",
    "data": {
     "tmfc": "202612281800",
@@ -1176,14 +1177,16 @@
       }
      }
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "alerts": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-29T06:01+09:00",
    "data": {
     "items": []
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "air": {
    "ok": false,
@@ -1200,10 +1203,10 @@
     "khai": "57",
     "khai_grade": "보통"
    },
-   "error": "Remote end closed connection without response"
+   "error": "<urlopen error timed out>"
   },
   "holiday": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-29T06:01+09:00",
    "data": {
     "today": false,
@@ -1211,10 +1214,11 @@
     "days": [
      "20261225"
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "pharmacies": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-29T06:01+09:00",
    "data": {
     "items": [
@@ -1463,7 +1467,8 @@
       }
      }
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   }
  }
 }
