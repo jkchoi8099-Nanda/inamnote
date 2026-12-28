@@ -1,7 +1,41 @@
 {
- "updated_at": "2026-12-28T09:57+09:00",
+ "updated_at": "2026-12-28T18:49+09:00",
  "errors": [],
  "items": [
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-28",
+   "org": "용인특례시 복지정책과",
+   "no": "",
+   "title": "제11기 용인시지역사회보장협의체(대표협의체) 위원 명단 공개",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261228115547126"
+  },
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-12-28",
+   "org": "용인특례시 도로과",
+   "no": "용인시 처인구 공고 제2026-1512호",
+   "title": "수용재결 신청서 열람공고[이동읍 상리선(리도210호) 2구간 개설공사]",
+   "scope": "town",
+   "cat": "comp",
+   "until": "2027-01-14",
+   "nos": [
+    "용인시처인구공고제2026-1512호"
+   ],
+   "parts": [
+    {
+     "mgt": "151048",
+     "title": "수용재결 신청서 열람공고[이동읍 상리선(리도210호) 2구간 개설공사]",
+     "no": "용인시 처인구 공고 제2026-1512호",
+     "dept": "도로과",
+     "date": "2026-12-28",
+     "until": "2027-01-14"
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=151048"
+  },
   {
    "src": "용인시 보도자료",
    "date": "2026-12-24",
@@ -1382,15 +1416,6 @@
    "title": "용인 그린에코파크 조성 민간투자사업 제3자 제안공고 관련 질의 및 답변",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261201153021278"
-  },
-  {
-   "src": "용인시 공지",
-   "date": "2026-12-01",
-   "org": "용인특례시 농촌테마과",
-   "no": "",
-   "title": "[농촌테마파크] 2026년 딸기 수확 및 디저트 만들기 체험",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1259&q_clCode=-1&q_bbscttSn=20261201124424270"
   },
   {
    "src": "용인시 카카오채널",
