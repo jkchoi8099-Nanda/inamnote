@@ -208,8 +208,12 @@ def fetch_stores(key, food=None):
                     cat, kind = "etc", row.get("indsLclsNm", "")  # 문은 없고 검색으로만 찾는 곳(부동산·병원·미용실 등)
                 else:
                     continue
+                # 사람 이름이 든 상호는 별표로 가려져 온다(12-29 처음 봄: '법무사***'). 별표를 떼고, 남는 글자가 없으면 싣지 않는다
+                name = re.sub(r"\*+", "", row["bizesNm"]).strip()
+                if not _norm(name):
+                    continue
                 out.append({
-                    "id": row["bizesId"], "name": row["bizesNm"].strip(), "cat": cat, "kind": kind,
+                    "id": row["bizesId"], "name": name, "cat": cat, "kind": kind,
                     "type": row.get("indsSclsNm", ""), "addr": (row.get("rdnmAdr") or row.get("lnoAdr") or "").strip(),
                     "tel": "", "since": "", "lat": round(float(row["lat"]), 6), "lng": round(float(row["lon"]), 6),
                 })
