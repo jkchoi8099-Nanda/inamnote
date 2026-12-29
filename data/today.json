@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-30T01:46+09:00",
+ "generated_at": "2026-12-30T02:31+09:00",
  "example": false,
  "sources": {
   "weather": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-30T01:46+09:00",
    "data": {
     "temp": "-5.2",
@@ -1153,10 +1153,11 @@
       }
      }
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "mid": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-30T01:46+09:00",
    "data": {
     "tmfc": "202612291800",
@@ -1240,17 +1241,19 @@
       }
      }
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "alerts": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-30T01:46+09:00",
    "data": {
     "items": []
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "air": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-30T01:46+09:00",
    "data": {
     "station": "이동읍",
@@ -1263,7 +1266,8 @@
     "o3_grade": "좋음",
     "khai": "47",
     "khai_grade": "좋음"
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "holiday": {
    "ok": false,
@@ -1275,10 +1279,10 @@
      "20261225"
     ]
    },
-   "error": "Remote end closed connection without response"
+   "error": "<urlopen error timed out>"
   },
   "pharmacies": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-30T01:46+09:00",
    "data": {
     "items": [
@@ -1527,7 +1531,8 @@
       }
      }
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   }
  }
 }
