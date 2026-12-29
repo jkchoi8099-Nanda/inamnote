@@ -81,6 +81,10 @@ MEAT_SHOPS = {
     "562000000920150007",  # 동네방네 소문난 고기백화점 — 카카오맵엔 없지만 사용자 확인(스텔라 미용실과 한 건물을 나눠 씀, 10-16)
 }
 ROW_KEEP = {"livestock_retail": MEAT_SHOPS}
+# 12-22 행안부가 19종의 주소를 바꾸고 시·군 코드를 꼭 넣게 했다(옛 주소는 2027-03-22쯤 꺼짐). 우리가 쓰는 것 중에는 이 다섯이다.
+# 12-29 옛것과 견줌: 용인 자료는 줄도 값도 같고, 포천·남해의 '이동면' 자료만 빠진다. 나머지 업종은 옛 주소 그대로다
+NEW_API = {"general_restaurants", "rest_cafes", "clinics", "beauty_salons", "livestock_retail"}
+YONGIN = "4050000"  # 개방자치단체코드(처인구가 아니라 용인시 하나로 들어 있다)
 # 위 인허가 업종과 같은 상가정보 소분류 → 그 업종. 상가정보 쪽은 버린다(같은 가게가 두 번, 그중 하나는 낡은 정보).
 # 단 그 인허가 업종을 이번에 못 받았으면(FAILED) 상가정보 쪽을 남긴다 — 10-15 미용업이 한 번 실패해 미용실이 통째로 사라졌다
 LICENSED_SCLS = {**dict.fromkeys(["약국"], "약국"), **dict.fromkeys(["일반 병원", "종합병원", "치과병원", "한방병원", "요양병원"], "병원"),
@@ -138,7 +142,10 @@ def fetch(service, key, cond):
             "serviceKey": key, "pageNo": page, "numOfRows": 100, "returnType": "json",
             **cond, "cond[SALS_STTS_CD::EQ]": "01",
         }
-        url = f"https://apis.data.go.kr/1741000/{service}/info?" + urllib.parse.urlencode(params)
+        path = f"{service}/info"
+        if service in NEW_API:
+            path, params["cond[OPN_ATMY_GRP_CD::EQ]"] = f"{service}_v2/info_v2", YONGIN
+        url = f"https://apis.data.go.kr/1741000/{path}?" + urllib.parse.urlencode(params)
         # 업종에 따라 응답이 30초를 넘기거나 한 번씩 오류 응답이 온다(10-15 의원·미용업) — 세 번까지.
         # 활용신청이 안 된 키(SERVICE_KEY_IS_NOT_REGISTERED)만 바로 포기한다
         for attempt in range(3):
