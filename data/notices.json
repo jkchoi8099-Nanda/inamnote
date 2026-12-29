@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29T12:40+09:00",
+ "updated_at": "2026-12-29T18:49+09:00",
  "errors": [],
  "items": [
   {
@@ -10,6 +10,65 @@
    "title": "용인특례시, 신규 임명 통·리장 교육 개최",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261229074632887"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-29",
+   "org": "용인특례시 농촌테마과",
+   "no": "",
+   "title": "[농촌테마파크] -농촌테마파크 1월 1째주 토요상시체험진행 : 1/2(토)",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1259&q_clCode=-1&q_bbscttSn=20261229140504936"
+  },
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-12-29",
+   "org": "용인특례시 도시정비과",
+   "no": "용인시 고시 제2026-753호",
+   "title": "[정정고시]도시계획시설(이동 소로 2-1호, 소로 2-26호, 소로 2-3호) 실시계획 작성(변경)",
+   "scope": "town",
+   "cat": "gosi",
+   "until": "",
+   "nos": [
+    "용인시고시제2026-753호"
+   ],
+   "parts": [
+    {
+     "mgt": "151095",
+     "title": "[정정고시]도시계획시설(이동 소로 2-1호, 소로 2-26호, 소로 2-3호) 실시계획 작성(변경)",
+     "no": "용인시 고시 제2026-753호",
+     "dept": "도시정비과",
+     "date": "2026-12-29",
+     "until": ""
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=151095"
+  },
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-12-29",
+   "org": "용인특례시 도시정비과",
+   "no": "용인시 고시 제2026-764호",
+   "title": "[고시]도시계획시설(이동 소로 1-19호) 실시계획 작성(변경)",
+   "scope": "town",
+   "cat": "gosi",
+   "until": "",
+   "nos": [
+    "용인시고시제2026-764호"
+   ],
+   "parts": [
+    {
+     "mgt": "151159",
+     "title": "[고시]도시계획시설(이동 소로 1-19호) 실시계획 작성(변경)",
+     "no": "용인시 고시 제2026-764호",
+     "dept": "도시정비과",
+     "date": "2026-12-29",
+     "until": ""
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=151159"
   },
   {
    "src": "용인시 공지",
@@ -1432,15 +1491,6 @@
    "title": "용인특례시, 2027학년도 정시 대비 진학 컨설팅…내달 7일 접수",
    "scope": "city",
    "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261201075440781"
-  },
-  {
-   "src": "용인시 공지",
-   "date": "2026-12-01",
-   "org": "용인특례시 자원순환과",
-   "no": "",
-   "title": "용인 그린에코파크 조성 민간투자사업 제3자 제안공고 관련 질의 및 답변",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261201153021278"
   },
   {
    "src": "용인시 카카오채널",
