@@ -1,16 +1,6 @@
 {
- "updated_at": "2026-12-30T02:13+09:00",
- "errors": [
-  "토지이음: <urlopen error timed out>",
-  "처인구 게시판: <urlopen error timed out>",
-  "LH: <urlopen error timed out>",
-  "LH 청약플러스: <urlopen error timed out>",
-  "용인시 보도자료: <urlopen error timed out>",
-  "용인시 공지: <urlopen error timed out>",
-  "처인 홍보관: <urlopen error timed out>",
-  "용인시보 고시·공고: <urlopen error timed out>",
-  "새올 고시·공고: 검색 모두 실패: 첨단시스템: <urlopen error timed out>"
- ],
+ "updated_at": "2026-12-30T06:49+09:00",
+ "errors": [],
  "items": [
   {
    "src": "용인시 보도자료",
@@ -3120,56 +3110,6 @@
    "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=139346"
   },
   {
-   "src": "용인시 고시·공고",
-   "via": "새올",
-   "date": "2025-12-29",
-   "org": "용인특례시 주택정비과",
-   "no": "용인시 고시 제2025-762호",
-   "title": "이동2구역 주거환경개선사업 사업시행계획(경미한) 변경 고시",
-   "scope": "town",
-   "cat": "gosi",
-   "until": "",
-   "nos": [
-    "용인시고시제2025-762호"
-   ],
-   "parts": [
-    {
-     "mgt": "139339",
-     "title": "이동2구역 주거환경개선사업 사업시행계획(경미한) 변경 고시",
-     "no": "용인시 고시 제2025-762호",
-     "dept": "주택정비과",
-     "date": "2025-12-29",
-     "until": ""
-    }
-   ],
-   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=139339"
-  },
-  {
-   "src": "용인시 고시·공고",
-   "via": "새올",
-   "date": "2025-12-29",
-   "org": "용인특례시 건설정책과",
-   "no": "용인시 공고 제2025-3596호",
-   "title": "농어촌도로 노선 지정 공고[이동읍 반곡선(농도310호) 2구간]",
-   "scope": "town",
-   "cat": "gosi",
-   "until": "",
-   "nos": [
-    "용인시공고제2025-3596호"
-   ],
-   "parts": [
-    {
-     "mgt": "139197",
-     "title": "농어촌도로 노선 지정 공고[이동읍 반곡선(농도310호) 2구간]",
-     "no": "용인시 공고 제2025-3596호",
-     "dept": "건설정책과",
-     "date": "2025-12-29",
-     "until": ""
-    }
-   ],
-   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=139197"
-  },
-  {
    "src": "LH 보상공고",
    "date": "2025-12-03",
    "org": "LH",
@@ -3387,6 +3327,8 @@
   "135676",
   "137958",
   "139166",
+  "139197",
+  "139339",
   "14267",
   "146408",
   "148492",
@@ -3414,16 +3356,5 @@
   "97280",
   "97759"
  ],
- "kakao_at": "2026-12-25T18:47+09:00",
- "failing": {
-  "토지이음": "2026-12-30T02:06+09:00",
-  "처인구 게시판": "2026-12-30T02:06+09:00",
-  "LH": "2026-12-30T02:06+09:00",
-  "LH 청약플러스": "2026-12-30T02:06+09:00",
-  "용인시 보도자료": "2026-12-30T02:06+09:00",
-  "용인시 공지": "2026-12-30T02:06+09:00",
-  "처인 홍보관": "2026-12-30T02:06+09:00",
-  "용인시보 고시·공고": "2026-12-30T02:06+09:00",
-  "새올 고시·공고": "2026-12-30T02:06+09:00"
- }
+ "kakao_at": "2026-12-25T18:47+09:00"
 }

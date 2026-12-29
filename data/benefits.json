@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-30T02:13+09:00",
- "total": 10855,
+ "updated_at": "2026-12-30T06:50+09:00",
+ "total": 10843,
  "who": [
   [
    "kid",
@@ -2065,24 +2065,6 @@
    ],
    "views": 1249,
    "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2143621&bnefType=all&svcId=641000000672"
-  },
-  {
-   "id": "641000000673",
-   "area": "gg",
-   "name": "경기도 재도전론(채무조정 성실상환자 대상 소액금융지원)",
-   "sum": "채무조정 성실상환자 소액금융 지원",
-   "who": "지원대상(요건) : 신청일 현재 도내 거주자로 채무조정·개인회생 후 일정기간＊ 변제 중이거나 최근 3년 이내 완제한 자 · * 채무조정 – 6개월 이상, 개인회생 – 12개월 이…",
-   "what": "지원내용(대출한도/기간) · ① (채무조정 확정자) 생활안정자금 등 최대 1,500만원 이내 / 5년 이내 분할상환 · 학자금은 최대 1,000만원 이내 · ② (개인회생 인가자…",
-   "when": "상시신청",
-   "start": null,
-   "end": null,
-   "how": "기타 온라인신청·방문신청",
-   "org": "경기도 · 복지정책과",
-   "tel": "신용회복위원회/1600-5500||경기복지재단/031-267-9354",
-   "kind": "현금(융자)",
-   "tags": [],
-   "views": 1143,
-   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2143622&bnefType=all&svcId=641000000673"
   },
   {
    "id": "641000000679",
