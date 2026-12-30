@@ -1,7 +1,68 @@
 {
- "updated_at": "2026-12-30T06:49+09:00",
+ "updated_at": "2026-12-30T10:56+09:00",
  "errors": [],
  "items": [
+  {
+   "src": "용인시 보도자료",
+   "date": "2026-12-30",
+   "org": "용인특례시",
+   "no": "",
+   "title": "용인특례시, 반도체 국가산단에 기업 이전단지 49만㎡ 조성",
+   "scope": "town",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261230080206172"
+  },
+  {
+   "src": "용인시 보도자료",
+   "date": "2026-12-30",
+   "org": "용인특례시",
+   "no": "",
+   "title": "용인특례시, 처인구 역북동 주민 편의 위해 왕복 3차로 도로 신설",
+   "scope": "town",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261230080105305"
+  },
+  {
+   "src": "용인시 보도자료",
+   "date": "2026-12-30",
+   "org": "용인특례시",
+   "no": "",
+   "title": "용인특례시, 처인구 백암면에 액화석유가스 배관망 구축 확대",
+   "scope": "town",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261230080018553"
+  },
+  {
+   "src": "용인시 공지",
+   "date": "2026-12-30",
+   "org": "용인특례시 주택정책과",
+   "no": "",
+   "title": "[경기주택도시공사] 2027년 기존주택 전세임대 입주자 모집 공고",
+   "scope": "city",
+   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1001&q_clCode=1&q_bbscttSn=20261230090906878"
+  },
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-12-30",
+   "org": "용인특례시 도시건축2과",
+   "no": "용인시 처인구 공고 제2026-1520호",
+   "title": "처분 사전통지(위반건축물 시정명령) 공시송달 공고[이동읍 묵리 691]",
+   "scope": "town",
+   "cat": "comp",
+   "until": "2027-01-13",
+   "nos": [
+    "용인시처인구공고제2026-1520호"
+   ],
+   "parts": [
+    {
+     "mgt": "151162",
+     "title": "처분 사전통지(위반건축물 시정명령) 공시송달 공고[이동읍 묵리 691]",
+     "no": "용인시 처인구 공고 제2026-1520호",
+     "dept": "도시건축2과",
+     "date": "2026-12-30",
+     "until": "2027-01-13"
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=151162"
+  },
   {
    "src": "용인시 보도자료",
    "date": "2026-12-29",
