@@ -1,7 +1,118 @@
 {
- "updated_at": "2026-12-30T18:50+09:00",
+ "updated_at": "2026-12-31T02:00+09:00",
  "errors": [],
  "items": [
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-12-31",
+   "org": "용인특례시 반도체국가산단과",
+   "no": "용인시 공고 제2026-3716호 외 4건",
+   "title": "수용재결신청서 열람공고[용인 첨단시스템반도체 클러스터 국가산업단지] 22·23·24·25·26차 (5건)",
+   "scope": "town",
+   "cat": "comp",
+   "until": "2027-01-15",
+   "nos": [
+    "용인시공고제2026-3716호",
+    "용인시공고제2026-3717호",
+    "용인시공고제2026-3718호",
+    "용인시공고제2026-3719호",
+    "용인시공고제2026-3720호"
+   ],
+   "parts": [
+    {
+     "mgt": "151113",
+     "title": "수용재결신청서 열람공고[용인 첨단시스템반도체 클러스터 국가산업단지, 22차, 26수용1150]",
+     "no": "용인시 공고 제2026-3716호",
+     "dept": "반도체국가산단과",
+     "date": "2026-12-31",
+     "until": "2027-01-15"
+    },
+    {
+     "mgt": "151114",
+     "title": "수용재결신청서 열람공고[용인 첨단시스템반도체 클러스터 국가산업단지, 23차, 26수용1172]",
+     "no": "용인시 공고 제2026-3717호",
+     "dept": "반도체국가산단과",
+     "date": "2026-12-31",
+     "until": "2027-01-15"
+    },
+    {
+     "mgt": "151115",
+     "title": "수용재결신청서 열람공고[용인 첨단시스템반도체 클러스터 국가산업단지, 24차, 26수용1173]",
+     "no": "용인시 공고 제2026-3718호",
+     "dept": "반도체국가산단과",
+     "date": "2026-12-31",
+     "until": "2027-01-15"
+    },
+    {
+     "mgt": "151116",
+     "title": "수용재결신청서 열람공고[용인 첨단시스템반도체 클러스터 국가산업단지, 25차, 26수용1174]",
+     "no": "용인시 공고 제2026-3719호",
+     "dept": "반도체국가산단과",
+     "date": "2026-12-31",
+     "until": "2027-01-15"
+    },
+    {
+     "mgt": "151117",
+     "title": "수용재결신청서 열람공고[용인 첨단시스템반도체 클러스터 국가산업단지, 26차, 26수용1175]",
+     "no": "용인시 공고 제2026-3720호",
+     "dept": "반도체국가산단과",
+     "date": "2026-12-31",
+     "until": "2027-01-15"
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=151113"
+  },
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-12-31",
+   "org": "용인특례시 이동읍",
+   "no": "용인시 처인구 이동읍 공고 제2026-88호",
+   "title": "이동읍 이장 임명대상자 명단 공고(묘봉2리 등 6개 마을)",
+   "scope": "town",
+   "cat": "gosi",
+   "until": "2027-01-22",
+   "nos": [
+    "용인시처인구이동읍공고제2026-88호"
+   ],
+   "parts": [
+    {
+     "mgt": "151206",
+     "title": "이동읍 이장 임명대상자 명단 공고(묘봉2리 등 6개 마을)",
+     "no": "용인시 처인구 이동읍 공고 제2026-88호",
+     "dept": "이동읍",
+     "date": "2026-12-31",
+     "until": "2027-01-22"
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=151206"
+  },
+  {
+   "src": "용인시 고시·공고",
+   "via": "새올",
+   "date": "2026-12-31",
+   "org": "용인특례시 이동읍",
+   "no": "용인시 처인구 이동읍 공고 제2026-89호",
+   "title": "이동읍 이장 모집 재공고(송전1리)",
+   "scope": "town",
+   "cat": "gosi",
+   "until": "2027-01-11",
+   "nos": [
+    "용인시처인구이동읍공고제2026-89호"
+   ],
+   "parts": [
+    {
+     "mgt": "151210",
+     "title": "이동읍 이장 모집 재공고(송전1리)",
+     "no": "용인시 처인구 이동읍 공고 제2026-89호",
+     "dept": "이동읍",
+     "date": "2026-12-31",
+     "until": "2027-01-11"
+    }
+   ],
+   "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=151210"
+  },
   {
    "src": "용인시 보도자료",
    "date": "2026-12-30",
@@ -1663,15 +1774,6 @@
     }
    ],
    "url": "https://eminwon.yongin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01%2C04&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=149888"
-  },
-  {
-   "src": "용인시 보도자료",
-   "date": "2026-11-30",
-   "org": "용인특례시",
-   "no": "",
-   "title": "용인특례시, ‘긴급차량 우선 신호 안내 경광등’ 시범 운영",
-   "scope": "city",
-   "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1020&q_bbscttSn=20261130082729360"
   },
   {
    "src": "용인시 카카오채널",
