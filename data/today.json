@@ -1,9 +1,9 @@
 {
- "generated_at": "2027-01-01T04:15+09:00",
+ "generated_at": "2027-01-01T05:01+09:00",
  "example": false,
  "sources": {
   "weather": {
-   "ok": true,
+   "ok": false,
    "at": "2027-01-01T04:15+09:00",
    "data": {
     "temp": "-9",
@@ -1114,10 +1114,11 @@
       }
      }
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "mid": {
-   "ok": true,
+   "ok": false,
    "at": "2027-01-01T04:16+09:00",
    "data": {
     "tmfc": "202612311800",
@@ -1201,17 +1202,19 @@
       }
      }
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "alerts": {
-   "ok": true,
+   "ok": false,
    "at": "2027-01-01T04:16+09:00",
    "data": {
     "items": []
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "air": {
-   "ok": true,
+   "ok": false,
    "at": "2027-01-01T04:16+09:00",
    "data": {
     "station": "이동읍",
@@ -1224,10 +1227,11 @@
     "o3_grade": "보통",
     "khai": "53",
     "khai_grade": "보통"
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "holiday": {
-   "ok": true,
+   "ok": false,
    "at": "2027-01-01T04:16+09:00",
    "data": {
     "today": true,
@@ -1235,10 +1239,11 @@
     "days": [
      "20270101"
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "pharmacies": {
-   "ok": true,
+   "ok": false,
    "at": "2027-01-01T04:16+09:00",
    "data": {
     "items": [
@@ -1487,7 +1492,8 @@
       }
      }
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   }
  }
 }
