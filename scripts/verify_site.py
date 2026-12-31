@@ -15,6 +15,8 @@
 
   [6] 그림과 글 — 공사 연표(data/plan.js)의 날짜마다 적어 둔 문구(say)가 공사 화면(works.html) 글에 그대로 있는지, 보상 그림 숫자가 바로 아래 글과
       같은지, 막차 자료(data/last.js)가 bus.json과 같은 날 것이고 있는 노선인지, 공유 그림(og-news.png)이 지금 연표로 찍은 것인지
+  [7] 예상도 — 그림·드론 영상 파일이 다 있는지, 공사 화면과 같은 날짜·숫자를 말하는지
+  [8] 대문 한마디 — data/hello.js가 글 원본(build_hello.py)과 같은지, 첫 화면에 이어져 있는지, 12월부터 다음 해 명절 글이 있는지
 
 브라우저에서 JS가 그린 글(템플릿에 빈 값이 끼는 것)·핀 벌리기·휴대폰 터치는 여기서 못 본다 — 미리보기·휴대폰으로 본다.
 작업 폴더 파일을 읽는다(커밋할 내용과 다르면 작업 폴더 기준).
@@ -29,6 +31,7 @@ import os
 import re
 import sys
 from collections import defaultdict
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
@@ -383,6 +386,21 @@ def check_future():
     ok(7, f"예상도 그림 {len(d['shots'])}장 · 드론 영상 2개 · 같이 쓰는 숫자 {len(FUTURE_SAY)}개")
 
 
+def check_hello():
+    """대문 한마디(2026-12-31): 화면이 읽는 자료가 글 원본과 같은지, 대문에 이어져 있는지, 명절·절기 글이 없는 해가 다가오는지"""
+    import build_hello as h
+    base, on = h.build()  # 빠진 날·20자 넘는 글·한 해에 두 번 나오는 글이 있으면 여기서 멈춘다
+    if load_js(DATA / "hello.js") != {"base": base, "on": on}:
+        fail(8, "data/hello.js가 글 원본과 다르다 — 글은 scripts/build_hello.py에서 고치고 python scripts/build_hello.py")
+    if not re.search(r'<script src="data/hello\.js[^>]*></script>\s*<h1 id="hello">', (SITE / "index.html").read_text(encoding="utf-8")):
+        fail(8, "첫 화면(index.html) 제목 글에 data/hello.js가 이어져 있지 않다 — 날마다 바뀌지 않는다")
+    now = datetime.now(timezone(timedelta(hours=9)))
+    y = now.year + (now.month == 12)  # 12월부터 다음 해를 본다
+    if y not in h.DAYS:
+        warn(8, f"{y}년 명절·절기 글이 없다(날마다 바뀌는 글은 그대로 나온다) — python scripts/build_hello.py --fetch {y}")
+    ok(8, f"대문 한마디 해마다 {len(base)}줄 · 그날만 {len(on)}줄({min(h.DAYS)}~{max(h.DAYS)}년)")
+
+
 def og_key(plan):
     """공유 그림에 나오는 값만 모은 지문(build_og.py가 찍을 때 scripts/og_news.key에 적는다)"""
     return json.dumps([[r["name"], r.get("from"), r.get("none")] + [[m["at"], m["what"], m["when"]] for m in r.get("marks", [])] for r in plan["rows"]], ensure_ascii=False)
@@ -434,7 +452,7 @@ def main():
     places = load_js(DATA / "places.js")["places"]  # 화면(map.html·첫 화면)이 읽는 쪽
     bus = load_js(DATA / "bus.js")
     for fn, args in ((check_places, (places,)), (check_twins, ()), (check_counts, (bus,)), (check_extra, (places,)), (check_open, (places,)), (check_living, (places,)),
-                     (check_pins, (places,)), (check_readers, ()), (check_bus, (bus,)), (check_graphics, (bus,)), (check_future, ()), (check_words, ())):
+                     (check_pins, (places,)), (check_readers, ()), (check_bus, (bus,)), (check_graphics, (bus,)), (check_future, ()), (check_hello, ()), (check_words, ())):
         try:
             fn(*args)
         except Exception as e:  # 자료 모양이 바뀌어 검사 자체가 깨지면 그것도 실패로 — 조용히 넘어가지 않는다
