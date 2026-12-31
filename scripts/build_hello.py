@@ -1,6 +1,6 @@
 """대문 한마디(첫 화면 제목 글): 날마다 다른 한 줄 → data/hello.js  (2026-12-31 사용자 "매일 매일 다른 멘트로 바꾸는거 어때?")
 
-  python scripts/build_hello.py               글을 검사하고 data/hello.js를 다시 쓴다
+  python scripts/build_hello.py               글을 검사하고 data/hello.js를 다시 쓴다(내 PC에서는 훑어보는 목록 기획/대문-한마디.md도 같이)
   python scripts/build_hello.py --fetch 2029  천문연 특일 정보에서 그해 날짜를 받아 아래 DAYS에 넣을 줄을 찍는다(환경 변수 DATA_GO_KR_KEY)
 
 글이 정해지는 차례: YEAR(그날 하루만) → NAMED(설·추석·절기처럼 해마다 날짜가 바뀌는 날) → BASE(월-일, 해마다 그대로)
@@ -17,6 +17,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "data" / "hello.js"
+BOOK = OUT.parents[2] / "기획" / "대문-한마디.md"  # 바깥 저장소에만 있다
 MAX = 20
 
 BASE = """
@@ -513,6 +514,24 @@ def fetch(y):
     print(f'    {y}: "' + " · ".join(f"{d[4:6]}-{d[6:]} {n}" for d, n in sorted(rows)) + '",')
 
 
+def book(base, on):
+    """사용자가 훑어보는 목록: 첫 해는 날마다, 다음 해부터는 그해에만 나오는 글만"""
+    out = ["# 대문 한마디 목록", "", "이남노트 첫 화면에 날마다 한 줄씩 나오는 글입니다. ★는 그해에만 나오고, 나머지는 해마다 같은 날 나옵니다.", "",
+           '고치려면 능이에게 "3월 5일 멘트 바꿔줘"라고 말하면 됩니다. 이 파일은 `site/scripts/build_hello.py`가 만들어서, 여기를 고쳐도 사이트는 바뀌지 않습니다.']
+    for i, y in enumerate(DAYS):
+        out += ["", f"## {y}년" + (" (그해에만 나오는 글)" if i else "")]
+        d, month = date(y, 1, 1), 0
+        while d.year == y:
+            k = d.isoformat()
+            if i == 0 or k in on:
+                if d.month != month:
+                    month = d.month
+                    out += ["", f"### {month}월", "", "| 날 | 글 |", "|---|---|"]
+                out.append(f"| {d.day}일 {'월화수목금토일'[d.weekday()]}{' ★' if k in on else ''} | {on.get(k) or base[k[5:]]} |")
+            d += timedelta(days=1)
+    BOOK.write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if len(sys.argv) == 3 and sys.argv[1] == "--fetch":
@@ -521,6 +540,8 @@ def main():
     row = lambda m: "{\n" + ",\n".join(f"{json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in m.items()) + "\n}"
     OUT.write_text("/* 대문 한마디. 여기서 고치지 말고 scripts/build_hello.py에서 고친 뒤 다시 돌린다. on은 그날 하루, base는 월-일마다 */\n"
                    f'window.HELLO = {{"base": {row(base)}, "on": {row(on)}}};\n', encoding="utf-8", newline="\n")
+    if BOOK.parent.is_dir():
+        book(base, on)
     print(f"hello.js: 해마다 {len(base)}줄 · 그날만 {len(on)}줄({', '.join(map(str, DAYS))}년) · {OUT.stat().st_size / 1000:.0f}KB")
 
 
