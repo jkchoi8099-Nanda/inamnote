@@ -151,7 +151,7 @@
   }
   function tidy() {   // 이름표끼리 겹치거나 화면 글과 겹치면 점으로 줄인다
     if (NB.classList.contains("on")) aim();
-    const W = cv.clientWidth, c0 = cv.getBoundingClientRect(), done = [...fx.querySelectorAll(".fx-tools, .fx-year, .fx-time, .fx-now.on")].filter((e) => e.offsetWidth).map((e) => { const r = e.getBoundingClientRect(); return [r.left - c0.left, r.top - c0.top - (e.dataset.mark ? 20 : 0), r.right - c0.left, r.bottom - c0.top]; });   // 위쪽 단추, 큰 연도, 그림 위에 뜬 연도 단추(와 그 위 밝힘 글) 자리도 비워 둔다
+    const W = cv.clientWidth, c0 = cv.getBoundingClientRect(), done = [...fx.querySelectorAll(".fx-tools, .fx-year, .fx-time, .fx-now.on")].filter((e) => e.offsetWidth).map((e) => { const r = e.getBoundingClientRect(); return [r.left - c0.left, r.top - c0.top - (e.dataset.mark ? 20 : 0), r.right - c0.left, r.bottom - c0.top]; });   // 위쪽 단추, 큰 연도, 화면을 따라 올라온 연도 줄(과 그 위 밝힘 글) 자리도 비워 둔다
     const yr = fx.querySelector(".fx-year").getBoundingClientRect(), y0 = yr.left - c0.left - 9, y1 = yr.top - c0.top - 9;
     for (const b of $("fx-pins").children) {
       b.classList.remove("dot", "under"); const x = b.offsetLeft - b.offsetWidth / 2, y = b.offsetTop - b.offsetHeight, r = [x - 3, y - 2, x + b.offsetWidth + 3, y + b.offsetHeight - 14];
@@ -166,7 +166,7 @@
       + (p.was || p.now ? `<dl>${p.was ? `<div><dt>처음</dt><dd>${esc(p.was)}</dd></div>` : ""}${p.now ? `<div><dt>지금 계획</dt><dd>${esc(p.now)}</dd></div>` : ""}</dl>` : "")
       + `<p class="src">출처: ${p.src.map((s) => `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(" · ")}</p>`;
     card.hidden = false; card.scrollTop = 0; card.querySelector(".x").onclick = shut; card.querySelector("h3").focus({ preventScroll: true });
-    const under = stage.getBoundingClientRect().bottom - document.documentElement.clientHeight; if (under > 0 && mine() && getComputedStyle(YB.parentNode).position === "sticky") scrollBy({ top: under, behavior: "smooth" });   // 휴대폰: 카드와 연도 단추가 화면 아래로 잘리지 않게
+    const under = stage.getBoundingClientRect().bottom + YB.parentNode.offsetHeight - document.documentElement.clientHeight; if (under > 0 && mine() && getComputedStyle(YB.parentNode).position === "sticky") scrollBy({ top: under, behavior: "smooth" });   // 휴대폰: 카드와 연도 단추가 화면 아래로 잘리지 않게
     const w = stage.clientWidth, to = { left: b.offsetLeft - w / 2, behavior: "smooth" }; if (z > 1) to.top = b.offsetTop - Math.max(120, card.offsetTop * .62);   // 키운 그림에서는 카드 위 빈자리에 오게
     if (cv.clientWidth > w + 4) { halt(); scr.scrollTo(to); }
   }
@@ -186,7 +186,7 @@
     return all.flatMap((n) => S[n] || (V.lines[n === "r45" ? "r45new" : n] || []).flat()).filter(([u, v]) => u > 0 && u < 1 && v > 0 && v < 1);
   }
   function reach(at) {   // 지금 보이는 곳에서 그 자리까지 [몇 px, 그쪽 각도(위쪽이 0)]. 보이면 0px. 휴대폰에서 위쪽 단추와 아래쪽 글에 가린 띠는 안 보이는 것으로 친다
-    const s = stage.getBoundingClientRect(), bar = YB.parentNode.getBoundingClientRect().top, on = bar < s.bottom ? 52 : 0, [a, b] = spot(0, Math.max(on, -s.top)), [c, d] = spot(s.width, Math.min(s.height, bar - s.top - on, innerHeight - s.top)), W = cv.clientWidth, T = cv.clientHeight; let best = 1e9, p;
+    const s = stage.getBoundingClientRect(), bar = YB.parentNode.getBoundingClientRect().top, on = getComputedStyle(YB.parentNode).position === "relative" ? 0 : 52, [a, b] = spot(0, Math.max(on, -s.top)), [c, d] = spot(s.width, Math.min(s.height, bar - s.top - on, innerHeight - s.top)), W = cv.clientWidth, T = cv.clientHeight; let best = 1e9, p;
     for (const q of at) { const far = Math.hypot(Math.max(a - q[0], 0, q[0] - c) * W, Math.max(b - q[1], 0, q[1] - d) * T); if (far < best) { best = far; p = q; } }
     return [best < 1 ? 0 : best, Math.round(Math.atan2((p[1] - (b + d) / 2) * T, (p[0] - (a + c) / 2) * W) * 57.3) + 90];
   }

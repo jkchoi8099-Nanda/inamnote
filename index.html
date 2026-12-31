@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <!-- ?v=: GitHub Pages가 파일마다 10분 캐시(max-age=600)를 붙여, 고친 뒤 새 home.js + 옛 style.css가 섞여 화면이 깨졌다(2026-10-29).
      v는 손으로 고치지 않는다 — scripts/bump_assets.py가 파일 내용 지문으로 붙인다(커밋 직전 훅 scripts/pre-commit) -->
-<link rel="stylesheet" href="style.css?v=d981857d">
+<link rel="stylesheet" href="style.css?v=f4e55268">
 <script src="count.js?v=d1732801" async></script>
 </head>
 <body>
@@ -47,10 +47,10 @@
   <!-- 반복 미리보기는 예상도/scripts/teaser.py가 만든다. 영상은 화면이 다 뜬 뒤 home.js가 받는다(그 전·데이터 절약·움직임 줄이기 = 표지 그림) -->
   <div class="film" id="film">
     <a href="future.html#v-fly">
-      <picture><source media="(max-width: 759px)" srcset="img/future/teaser-tall.webp"><img src="img/future/teaser-wide.webp" alt="" width="1280" height="546" fetchpriority="high"></picture>
-      <span class="film-tag">컴퓨터로 그린 예상도 · 실제 촬영 아님</span>
-      <span class="film-t"><b>2036년 이동·남사를<br>하늘에서 봅니다</b>
-        <span class="film-go"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>영상 보기<small>41초</small></span></span>
+      <span class="film-v"><picture><source media="(max-width: 759px)" srcset="img/future/teaser-tall.webp"><img src="img/future/teaser-wide.webp" alt="" width="1280" height="546" fetchpriority="high"></picture>
+        <span class="film-tag">컴퓨터로 그린 예상도 · 실제 촬영 아님</span></span>
+      <span class="film-t"><span><b>2036년 이동·남사</b><small>하늘에서 보는 41초 영상</small></span>
+        <span class="film-go"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>영상 보기</span></span>
     </a>
     <button class="film-stop" type="button" aria-label="움직이는 그림 멈추기" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg></button>
   </div>

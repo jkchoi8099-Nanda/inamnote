@@ -1,5 +1,5 @@
 /* 10년 뒤 예상도(future.html, 2026-12-24). 색·모서리는 style.css 토큰. 그림 위 색 여섯 개만 여기서 정한다(어두운 그림 위에서 갈라 보여야 해서) */
-/* 묶음 탭을 넣은 만큼 머리글을 줄였다(2026-12-31). 그림이 아래로 밀리면 휴대폰에서 연도 단추 줄이 그림 아래쪽을 덮는다 */
+/* 묶음 탭을 넣은 만큼 머리글을 줄였다(2026-12-31). 그림이 아래로 밀리면 휴대폰에서 연도 줄이 그림 아래쪽을 덮는다(그림 높이 322px 계산도 이 높이를 쓴다) */
 .page-head.fxh { padding: 26px 0 0; } .fxh .sibs { margin-bottom: 12px; } .fxh h1 { margin-top: 0; } .fxh p { max-width: none; margin-top: 6px; font-size: 15px; }
 @media (min-width: 760px) { .fxh .wrap { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 16px; } .fxh .sibs { flex: 1 0 100%; margin-top: -18px; } .fxh p { margin-top: 0; font-size: 15.5px; } }
 .fx { --c-fab: #FF8A5C; --c-home: #5BE3A0; --c-road: #FFD65A; --c-rail: #C9B2FF; --c-park: #7FD4F7; --c-spot: #FF9ECF; max-width: 1280px; margin: 18px auto 0; padding: 0 20px; }
@@ -83,7 +83,7 @@
 .fx-time { position: relative; display: flex; gap: 14px; align-items: center; max-width: 880px; margin: 18px auto 0; }
 /* 해를 바꾸면 잠깐 뜨는 '달라진 것'(future.js say). 연도 단추 줄에 붙어 그림 아래쪽에 뜬다. 점 = 지금 보이는 곳, 화살표 = 화면 밖 그쪽 */
 .fx-now { --up: 54px; position: absolute; left: 50%; bottom: calc(100% + var(--up)); transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 16px; width: max-content; max-width: min(100%, 700px); padding: 9px 18px; border-radius: 20px; background: rgba(15, 21, 29, .86); color: #fff; font-size: 16px; font-weight: 700; line-height: 1.45; letter-spacing: -.01em; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
-.fx-now.on { opacity: 1; visibility: visible; transition: opacity .15s; } .fx.full .fx-now { --up: 44px; } .fx.cmp .fx-now { --up: 102px; } .fx.full.cmp .fx-now { --up: 84px; } .fx.told .fx-hint { opacity: 0; }
+.fx-now.on { opacity: 1; visibility: visible; transition: opacity .15s; } .fx.full .fx-now { --up: 36px; } .fx.cmp .fx-now { --up: 102px; } .fx.full.cmp .fx-now { --up: 84px; } .fx.told .fx-hint { opacity: 0; }
 .fx[data-view="map"]:not(.full) .fx-now { max-width: min(100%, 520px); }   /* 지도는 세로로 길어 그림이 좁다 */
 .fx-now span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; animation: fx-now .32s ease calc(var(--i) * 70ms) backwards; }
 .fx-now i { flex: none; width: 13px; height: 13px; background: var(--c); clip-path: circle(4.5px); } .fx-now .far i { clip-path: polygon(50% 0, 100% 54%, 65% 54%, 65% 100%, 35% 100%, 35% 54%, 0 54%); }
@@ -124,12 +124,11 @@
 /* 크게 보기: 화면을 꽉 채운다(아이폰 사파리는 그림 전체 화면 기능이 없어 직접 만든다) */
 .fx.full { position: fixed; inset: 0; z-index: 60; max-width: none; margin: 0; padding: 0; background: #0f151d; }
 .fx.full .fx-tabs, .fx.full .fx-cap, .fx.full .fx-key, .fx.full .fx-layers { display: none; }
-.fx.full .fx-stage, .fx.full[data-view="map"] .fx-stage { position: absolute; inset: 0; width: auto; min-width: 0; height: auto; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+.fx { --strip: 44px; }
+.fx.full:not(.one) { --low: calc(var(--strip) + env(safe-area-inset-bottom, 0px)); }
+.fx.full .fx-stage, .fx.full[data-view="map"] .fx-stage { position: absolute; inset: 0 0 var(--low, 0px); width: auto; min-width: 0; height: auto; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
 .fx.full .fx-ctl { display: none; }
-.fx.full .fx-time { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); max-width: 760px; }
-.fx.full .fx-years button { color: rgba(255, 255, 255, .85); text-shadow: 0 1px 6px rgba(0, 0, 0, .8); } .fx.full .fx-years button small { color: rgba(255, 255, 255, .75); }
-.fx.full .fx-years::before { background: rgba(255, 255, 255, .35); }
-.fx.full .fx-mark, .fx.full .fx-hint { bottom: 100px; } .fx.full .fx-card { bottom: 112px; max-height: calc(100% - 190px); } .fx.full .fx-handle span { bottom: 124px; }
+.fx.full .fx-mark { bottom: 8px; }
 .fx.full .fx-tools { top: calc(16px + env(safe-area-inset-top, 0px)); } .fx.full .fx-year { top: calc(18px + env(safe-area-inset-top, 0px)); }
 .fx.cmp .fx-pins, .fx.cmp .fx-lines, .fx.cmp .fx-year, .fx.cmp .fx-hint { visibility: hidden; }
 body.fx-lock { overflow: hidden; }
@@ -137,7 +136,7 @@ body.fx-lock { overflow: hidden; }
 @media (max-width: 759px) {
   .fx { padding: 0; }
   .fx-tabs { gap: 6px; padding: 0 12px; } .fx-tabs button { padding: 0 12px; font-size: 14.5px; }
-  .fx-stage, .fx[data-view="map"] .fx-stage { width: 100%; min-width: 0; aspect-ratio: auto; height: min(68vh, 600px); height: min(68svh, 600px); border-radius: 0; }
+  .fx-stage, .fx[data-view="map"] .fx-stage { width: 100%; min-width: 0; aspect-ratio: auto; height: min(600px, max(340px, 100vh - 322px)); height: min(600px, max(340px, 100svh - 322px)); border-radius: 0; }   /* 322 = 그림 위 276 + 연도 줄 44 + 2. 첫 화면에 그림과 연도 줄이 겹치지 않고 다 들어온다 */
   .fx[data-view="fly"] .fx-stage { width: 100%; height: auto; max-height: 82vh; max-height: 82svh; aspect-ratio: 3 / 4; }
   .fx-ctl { padding: 0 16px; } .fx-chaps { gap: 6px; justify-content: flex-start; } .fx-chaps button { padding: 0 13px; font-size: 14.5px; }
   .fx-year { left: 16px; top: 64px; } .fx-tools { left: 12px; right: 12px; top: 12px; } .fx-tools button { padding: 0 13px; }
@@ -145,22 +144,32 @@ body.fx-lock { overflow: hidden; }
   .fx-card { left: 12px; right: 12px; bottom: 12px; width: auto; max-height: calc(100% - 76px); }
   .fx-mark { font-size: 11px; right: 12px; }
 }
-/* 휴대폰: 연도 단추를 그림 안 아래쪽에 띄운다(2026-12-25). 키운 그림에서는 손가락이 그림을 움직이므로, 단추가 그림 밖에 있으면 누르러 가기 어렵다.
-   그림 아래쪽이 아직 화면 밖이면 보이는 데까지 따라 올라온다(sticky). 누른 채 옆으로 쓸어도 해가 바뀐다(future.js) */
+/* 연도 줄(2026-12-31 사용자 "년도 나온 칸이 너무 커서 봐야 할 화면을 너무 많이 가려"): 영상 재생기처럼 그림 바로 아래 44px 검은 줄. 그림을 덮지 않는다.
+   12-25부터는 그림 안에 60px 알약으로 띄웠고 보이는 그림의 10~15%를 덮었다. 휴대폰(늘)과 크게 보기(모든 폭)가 같은 모양.
+   휴대폰에서 그림 아래쪽이 아직 화면 밖이면 보이는 데까지 따라 올라온다(sticky) — 키운 그림에서는 손가락이 그림을 움직여서, 줄이 화면 밖에 있으면 누르러 가기 어렵다. 누른 채 옆으로 쓸어도 해가 바뀐다(future.js) */
+.fx.full .fx-time { position: absolute; left: 0; bottom: 0; width: 100%; max-width: none; height: var(--low); margin: 0; padding: 0 6px env(safe-area-inset-bottom, 0px); gap: 0; justify-content: center; background: #121A23; -webkit-user-select: none; user-select: none; touch-action: pan-y; }
+.fx.full .fx-play { width: 44px; height: 44px; background: none; }
+.fx.full .fx-years { flex: 0 1 460px; } .fx.full .fx-years::before, .fx.full .fx-years button::before, .fx.full .fx-years button small { display: none; }
+.fx.full .fx-years::after { left: calc(80% * var(--at, .75)); top: 8px; width: 20%; height: 28px; border-radius: 999px; background: #fff; transition: left .28s ease; }
+.fx.full .fx-years button { min-height: 44px; padding: 0; color: rgba(255, 255, 255, .8); font-size: 14.5px; transition: color .2s; }
+.fx.full .fx-years button[aria-pressed="true"] { color: var(--ink); }
 @media (max-width: 759px), (max-height: 540px) {
-  .fx { --bar: 72px; } .fx.full { --bar: calc(72px + env(safe-area-inset-bottom, 0px)); } .fx.one { --bar: 0px; }
-  .fx-time, .fx.full .fx-time { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: min(100% - 24px, 440px); max-width: none; padding: 6px; gap: 4px; border-radius: 999px; background: rgba(15, 21, 29, .74); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); -webkit-user-select: none; user-select: none; touch-action: pan-y; }
-  .fx-time { position: sticky; z-index: 5; margin: -72px auto 12px; } .fx-play { width: 48px; height: 48px; }
-  .fx-years::before, .fx-years button::before, .fx-years button small { display: none; }
-  .fx-years::after { left: calc(80% * var(--at, .75)); top: 0; width: 20%; height: 100%; border-radius: 999px; background: #fff; transition: left .28s ease; }
-  .fx-years button, .fx.full .fx-years button { min-height: 48px; padding: 0; color: #fff; font-size: 16px; text-shadow: none; transition: color .2s; }
-  .fx-years button[aria-pressed="true"], .fx.full .fx-years button[aria-pressed="true"] { color: var(--ink); }
-  .fx-time::before { content: attr(data-mark); position: absolute; right: 8px; bottom: calc(100% + 5px); font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, .88); text-shadow: 0 1px 4px rgba(0, 0, 0, .8); white-space: nowrap; pointer-events: none; }   /* 밝힘 글은 단추 줄에 붙어 다닌다(가려지지 않게). 글은 future.html의 .fx-mark */
-  .fx:not(.one) .fx-mark { display: none; } .fx-ctl { margin-top: 28px; } .fx-hint, .fx.full .fx-hint { bottom: 36%; }
-  .fx-card, .fx.full .fx-card { bottom: calc(var(--bar) + 12px); max-height: calc(100% - var(--bar) - 76px); }
+  .fx-time { position: sticky; bottom: env(safe-area-inset-bottom, 0px); z-index: 5; width: 100%; max-width: none; height: var(--strip); margin: 0; padding: 0 6px; gap: 0; justify-content: center; background: #121A23; -webkit-user-select: none; user-select: none; touch-action: pan-y; }
+  .fx-play { width: 44px; height: 44px; background: none; } .fx-play:hover { background: none; }
+  .fx-years { flex: 0 1 460px; } .fx-years::before, .fx-years button::before, .fx-years button small { display: none; }
+  .fx-years::after { left: calc(80% * var(--at, .75)); top: 8px; width: 20%; height: 28px; border-radius: 999px; background: #fff; transition: left .28s ease; }
+  .fx-years button { min-height: 44px; padding: 0; color: rgba(255, 255, 255, .8); font-size: 14.5px; transition: color .2s; }
+  .fx-years button[aria-pressed="true"] { color: var(--ink); }
+  .fx-time::before { content: attr(data-mark); position: absolute; right: 12px; bottom: calc(100% + 5px); font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, .88); text-shadow: 0 1px 4px rgba(0, 0, 0, .8); white-space: nowrap; pointer-events: none; }   /* 밝힘 글은 연도 줄에 붙어 다닌다(줄이 따라 올라와도 안 가려지게). 글은 future.html의 .fx-mark */
+  .fx:not(.one) .fx-mark { display: none; } .fx-ctl { margin-top: 16px; } .fx-hint, .fx.full .fx-hint { bottom: 36%; }
+  .fx-card { bottom: 24px; max-height: calc(100% - 88px); }   /* 아래 24 = 밝힘 글 자리 */
   .fx-handle span, .fx.full .fx-handle span { bottom: auto; top: 66px; } .fx.full .fx-handle span { top: calc(70px + env(safe-area-inset-top, 0px)); }   /* 비교 이름표는 위로. 아래에는 단추 줄과 글이 있고, 줄은 화면을 따라 올라오기도 한다 */
-  .fx-now, .fx:is(.full, .cmp, .full.cmp) .fx-now { --up: 26px; } .fx-now { max-width: 100%; padding: 8px 14px; gap: 2px 13px; border-radius: 18px; font-size: 14.5px; }
+  .fx-now, .fx:is(.full, .cmp, .full.cmp) .fx-now { --up: 26px; } .fx-now, .fx[data-view="map"]:not(.full) .fx-now { max-width: calc(100% - 24px); padding: 8px 14px; gap: 2px 13px; border-radius: 18px; font-size: 14.5px; }
   .fx.pz .fx-time, .fx.pz .fx-years { touch-action: auto; }   /* 쪽 전체가 커져 있으면 이 줄 위에서도 쪽을 움직이고 줄일 수 있게 */
+}
+@media (min-width: 760px) and (max-height: 540px) {   /* 눕힌 휴대폰: 그림이 화면보다 좁으니 연도 줄도 그림 폭에 맞춰 한 덩어리로 */
+  .fx:not(.full) .fx-time { width: min(100%, 720px); margin: 0 auto; border-radius: 0 0 20px 20px; } .fx[data-view="map"]:not(.full) .fx-time { width: min(100%, 560px); }
+  .fx:not(.full, .one, [data-view="fly"]) .fx-stage { border-radius: 20px 20px 0 0; }
 }
 @media (prefers-reduced-motion: reduce) { .fx-img, .fx-img.on, .fx-years::after, .fx-now, .fx-now.on { transition: none; } .fx-lines .flow, .fx-now span { animation: none; } }
 

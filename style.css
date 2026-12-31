@@ -253,18 +253,21 @@ p { margin: 0; }
 .home { max-width: 1080px; padding-top: 12px; padding-bottom: 44px; }
 .home h1 { margin: 28px 2px 0; font-size: clamp(23px, 6.3vw, 26px); letter-spacing: -.05em; }
 
-/* 영상: 그림 위에서 눌러야 할 것이 하나로 보이게 흰 단추를 크게 둔다. 글자 뒤는 어둡게 깔아 어느 장면에서도 읽힌다 */
-.film { position: relative; border-radius: 26px; overflow: hidden; background: #223447; isolation: isolate; }
-.film a { position: relative; display: block; aspect-ratio: 35 / 36; color: #fff; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+/* 영상: 글과 단추는 영상 아래 흰 칸에 둔다. 처음에는 영상 위에 얹어 아래쪽 39%를 덮었다(2026-12-31 사용자 "칸이 너무 커서 봐야 할 화면을 너무 많이 가려").
+   누를 곳은 첫 화면에 하나뿐인 초록 단추로 알린다. 카드 어디를 눌러도 열린다. 휴대폰 영상 원본이 7:6이라 잘리는 곳이 없다 */
+.film { position: relative; border-radius: 26px; overflow: hidden; background: var(--surface); isolation: isolate; }
+.film a { display: block; color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.film-v { position: relative; display: block; aspect-ratio: 7 / 6; background: #223447; }
 .film img, .film video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 .film video { opacity: 0; transition: opacity .5s; } .film.on video { opacity: 1; }
-.film a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(12, 20, 30, .46) 0, rgba(12, 20, 30, 0) 22%, rgba(12, 20, 30, 0) 40%, rgba(12, 20, 30, .78) 100%); }
-.film-tag { position: absolute; z-index: 1; left: 20px; top: 20px; font-size: 13px; font-weight: 600; line-height: 1.4; }
-.film-t { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 18px; display: grid; gap: 14px; }
-.film-t b { padding: 0 2px; font-size: 28px; font-weight: 800; line-height: 1.2; letter-spacing: -.05em; }
-.film-go { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 58px; padding: 0 26px 0 20px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 18px; font-weight: 800; letter-spacing: -.02em; transition: transform .2s, background .2s; }
-.film-go svg { color: var(--moss); } .film-go small { margin-left: 3px; font-size: 15px; font-weight: 600; color: var(--ink-2); }
-.film a:hover .film-go { background: var(--moss-tint); } .film a:active .film-go { transform: scale(.97); }
+.film-v::after { content: ""; position: absolute; inset: 0 0 auto; height: 88px; background: linear-gradient(rgba(12, 20, 30, .46), rgba(12, 20, 30, 0)); }   /* 밝힘 글이 구름 위에서도 읽히게 위쪽만 */
+.film-tag { position: absolute; z-index: 1; left: 18px; top: 18px; color: #fff; font-size: 13px; font-weight: 600; line-height: 1.4; }
+.film-t { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 14px 13px 18px; }
+.film-t b, .film-t small { display: block; } .film-t b { font-size: 18px; font-weight: 800; line-height: 1.3; letter-spacing: -.045em; }
+.film-t small { margin-top: 1px; font-size: 14px; line-height: 1.45; letter-spacing: -.02em; color: var(--ink-3); }
+.film-go { flex: none; display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 48px; padding: 0 19px 0 13px; border-radius: 999px; background: var(--moss); color: #fff; font-size: 16px; font-weight: 800; letter-spacing: -.02em; transition: transform .2s, background .2s; }
+@media (max-width: 345px) { .film-t { flex-wrap: wrap; } .film-go { flex: 1 0 100%; } }
+.film a:hover .film-go { background: var(--moss-dark); } .film a:active .film-go { transform: scale(.97); }
 .film a:focus-visible { outline: none; } .film a:focus-visible .film-go { outline: 3px solid var(--clay); outline-offset: 3px; }
 .film-stop { position: absolute; z-index: 2; right: 10px; top: 8px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: #fff; display: grid; place-items: center; cursor: pointer; }
 .film-stop svg { padding: 6px; width: 32px; height: 32px; border-radius: 50%; background: rgba(12, 20, 30, .5); }
@@ -283,8 +286,8 @@ p { margin: 0; }
 .extras a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 15px 0 11px; border-radius: 999px; background: var(--bg-2); color: var(--ink-2); font-size: 15px; font-weight: 700; letter-spacing: -.02em; text-decoration: none; }
 .extras a:hover { color: var(--moss-dark); } .extras img { width: 24px; height: 24px; }
 @media (min-width: 760px) {
-  .film a { aspect-ratio: 1280 / 546; } .film-tag { left: 30px; top: 26px; } .film-stop { right: 18px; top: 16px; }
-  .film-t { left: 28px; right: 28px; bottom: 28px; display: flex; align-items: end; justify-content: space-between; } .film-t b { font-size: 38px; }
+  .film-v { aspect-ratio: 1280 / 500; } .film-tag { left: 26px; top: 24px; } .film-stop { right: 16px; top: 14px; }
+  .film-t { padding: 16px 20px 16px 28px; } .film-t b { font-size: 22px; } .film-t small { font-size: 16px; } .film-go { min-height: 54px; padding: 0 26px 0 18px; font-size: 18px; }
 }
 @media (min-width: 900px) {
   .home { padding-top: 26px; padding-bottom: 72px; } .home h1 { margin-top: 44px; font-size: 34px; }
