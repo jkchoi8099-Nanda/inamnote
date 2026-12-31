@@ -7,6 +7,8 @@
     var n = new Date();
     return new Date(n.getTime() + (n.getTimezoneOffset() + 540) * 60000);
   }
+  // 한국 날짜 'YYYY-MM-DD'. kstNow().toISOString()은 0시~9시에 어제가 나온다(2026-12-31 고침)
+  function kstDay() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
   function $(id) { return document.getElementById(id); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -50,12 +52,6 @@
         el.innerHTML = '<a href="' + esc(c.kakao_channel_url) + '" rel="noopener" target="_blank">카카오톡 채널 ' + esc(c.kakao_search_id || '이남노트') + '</a> 1:1 채팅';
       }
     });
-    // 일요 브리핑 상자(첫 화면 #brief)는 채널 주소가 있을 때만 보인다(2026-11-11: 채널이 없을 때 누르면 "준비 중"만 나왔다)
-    if (c.kakao_channel_url && $('brief')) {
-      $('brief-go').href = c.kakao_channel_url;
-      $('brief-go').target = '_blank';
-      $('brief').hidden = false;
-    }
   }).catch(function () {});
 
   /* 오늘 한 줄(첫 화면). today.json은 자동 수집(scripts/update_today.py) 결과다 */
@@ -83,11 +79,6 @@
     } catch (e) { return []; }
   })();
 
-  // '오늘' 상자 아래 소식 한 줄(newestNotice)은 2026-11-11에 뺐다: 같은 글이 오늘 상자·소식 문·새 소식 목록에 세 번 나왔다.
-  // 오늘 상자는 날씨만, 새 글 수와 머리 소식은 소식 문(home.js news 타일)이 맡는다. 예전 코드는 커밋 3d05a94의 app.js
-
-  // 첫 화면 약국 목록은 2026-10-20에 뺐다(사용자 "약국 정보가 나와 있는데 이건 필요 없어. 대신 여기에 커뮤니티").
-  // '지금 여는 곳·가장 먼저 여는 곳' 계산(openNow·nextOpen)은 커밋 6e75fd4의 app.js에 있다. 약국은 장소 찾기 검색으로 찾는다.
   var row = $('today-row');
   if (row) {
     var k = kstNow();
@@ -129,7 +120,7 @@
     });
   }
 
-  /* 새로 나온 소식(첫 화면 #feed). 2026-10-20 사용자 "이남 소식에 포함된 모든 뉴스 및 혜택들 중에서 어떤 정보든 좋으니 가장 최근 순으로 …
+  /* 새 소식(news.html #feed, 2026-12-31까지는 첫 화면에 있었다). 2026-10-20 사용자 "이남 소식에 포함된 모든 뉴스 및 혜택들 중에서 어떤 정보든 좋으니 가장 최근 순으로 …
      헤더를 만들어야겠지. 용인시 혜택인지 보상인지 청약인지" → 공식 소식 전부(용인시 전체 글 포함)·기사(feed.json)·혜택(data/benefits_recent.js)·
      용인 사장님 지원사업(data/programs.js)을 날짜 하나로 줄 세우고, 줄마다 머리에 무슨 소식인지 꼬리표를 단다.
      혜택·지원사업은 원본에 게시일이 없어 접수 시작일을 날짜로 친다 → 아직 접수 전이거나 접수가 끝난 것은 뺀다(나온 날을 지어내지 않는다).
@@ -149,7 +140,7 @@
   var benHref = function (x) { return 'benefits.html?area=' + x.area + '&q=' + encodeURIComponent(x.name) + (x.id ? '#b=' + x.id : ''); };
 
   function feedRows(articles) {
-    var today = kstNow().toISOString().slice(0, 10);
+    var today = kstDay();
     var isNew = {}; NEW.forEach(function (u) { isNew[u] = 1; });
     var open = function (x) { return x.start && x.start <= today && (!x.end || x.end >= today); };
     // 날짜가 빈 항목이 하나만 있어도 칸 전체가 멈췄다(10-26 레이더 공고 end=null) → 빈 값은 빈 글자로
@@ -174,58 +165,49 @@
     // 기사도 원문 사이트를 새 창으로 열지 않고 소식 화면 읽기 창(news.html#a=키)에서 본다(2026-12-16 사용자)
     articles.forEach(function (i) {
       var t = TYPE[i.type] || TYPE.news, b = BADGE[i.badge] || BADGE.warn;
-      rows.push({ date: i.date, rank: 2, tag: t[1], cls: t[0], title: i.title, href: 'news.html#a=' + akey(i),
+      rows.push({ date: i.date, rank: 2, tag: t[1], cls: t[0], title: i.title, href: 'news.html#a=' + akey(i), akey: akey(i),
         meta: '<span class="badge ' + b[0] + '">' + b[1] + '</span>' + esc(i.source) });
     });
     return rows.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : a.rank - b.rank; });
   }
+  function rowHtml(r) {
+    return '<li><a href="' + esc(r.href) + '"' + (r.akey ? ' data-akey="' + r.akey + '"' : '') + '><span class="fh"><span class="t ' + r.cls + '">' + esc(r.tag) + '</span><span class="num">' + esc(dotDate(r.date.slice(5))) + '</span></span>' +
+      '<b>' + esc(r.title) + '</b><span class="s">' + r.meta + '</span></a></li>';
+  }
   function drawFeed(el, rows, n) {
-    el.innerHTML = rows.slice(0, n).map(function (r) {
-      return '<li><span class="fh"><span class="t ' + r.cls + '">' + esc(r.tag) + '</span><span class="num">' + esc(dotDate(r.date.slice(5))) + '</span></span>' +
-        '<b><a class="ft" href="' + esc(r.href) + '"' + (r.ext ? ' rel="noopener" target="_blank"' : '') + '>' + esc(r.title) + '</a></b>' +
-        '<span class="s">' + r.meta + '</span></li>';
-    }).join('') || '<li><span class="fh"><span class="t t-news">안내</span></span><b>아직 모은 소식이 없어요.</b></li>';
+    el.innerHTML = rows.slice(0, n).map(rowHtml).join('') || '<li><b>아직 모은 소식이 없어요.</b></li>';
     var more = $('feed-more');
     if (more) {
       more.hidden = rows.length <= n;
       more.textContent = '더 보기 (' + (rows.length - n) + '건 더)';
-      more.onclick = function () { drawFeed(el, rows, n + 8); };
+      more.onclick = function () { drawFeed(el, rows, n + 10); history.replaceState(Object.assign({}, history.state || {}, { rows: n + 10 }), ''); var a = el.children[n] && el.children[n].querySelector('a'); if (a) a.focus({ preventScroll: true }); };
     }
   }
 
-  /* 지금 접수 중인 혜택(첫 화면 #open-ben, 2026-10-23). 용인·경기·전국·대상 구분 없이 benefits_recent.js에서
-     오늘 접수 중인 것만(혜택 화면 '지금 접수 중'과 같은 기준: 마감일이 있고 오늘이 기간 안) 마감 가까운 순. */
-  var openEl = $('open-ben');
-  if (openEl) {
-    var B = window.BENEFITS_RECENT, today = kstNow().toISOString().slice(0, 10);
-    var left = function (d) { return Math.round((Date.parse(d) - Date.parse(today)) / 86400000); };
-    var openRows = ((B && B.items) || []).filter(function (x) { return x.end && x.end >= today && (!x.start || x.start <= today); })
-      .sort(function (a, b) { return a.end < b.end ? -1 : a.end > b.end ? 1 : 0; });
-    var drawOpen = function (n) {
-      openEl.innerHTML = openRows.slice(0, n).map(function (x) {
-        var l = left(x.end);
-        return '<li><span class="fh"><span class="t t-ben">' + esc(AREA_TAG[x.area] || '혜택') + '</span><span class="num">~' + esc(dotDate(x.end.slice(5))) + '</span></span>' +
-          '<b><a class="ft" href="' + esc(benHref(x)) + '">' + esc(x.name) + '</a></b>' +
-          '<span class="s">' + (l <= 14 ? '<span class="badge b-warn">' + (l ? '마감 ' + l + '일 남음' : '오늘 마감') + '</span>' : '<span class="badge b-ok">접수 중</span>') +
-          esc(x.kind || '') + '</span></li>';
-      }).join('') || '<li><span class="fh"><span class="t t-ben">혜택</span></span><b>' +
-        (B ? '오늘 접수 중인 혜택이 없어요. 상시 신청 혜택은 혜택 화면에서 찾아 보세요.' : '혜택 목록을 불러오지 못했어요.') + '</b></li>';
-      var more = $('open-more');
-      more.hidden = openRows.length <= n;
-      more.textContent = '더 보기 (' + (openRows.length - n) + '건 더)';
-      more.onclick = function () { drawOpen(n + 6); };
-    };
-    // 넓은 화면에서는 옆 '새로 나온 소식' 카드(5줄)와 나란히 서므로 같은 5줄 — 3줄이면 카드 아래가 비었다(2026-11-11)
-    var openLimit = parseInt(openEl.getAttribute('data-limit') || '6', 10);
-    if (window.matchMedia && window.matchMedia('(min-width: 900px)').matches) openLimit = Math.max(openLimit, 5);
-    drawOpen(openLimit);
-    if (B && B.updated_at && $('open-src')) $('open-src').textContent = '정부24 원본 ' + dotDate(B.updated_at.slice(5, 10)) + ' 받음';
+  /* 보상 공고(land.html, 2026-12-31): 열람·의견 기한이 남은 것(가까운 순) → 최근 것. 기한 기준은 notices.html until()과 같다(공고일에서 90일 안).
+     '보상' 갈래에 함께 들어오는 위반건축물·무단점유 처분 글은 제목으로 거른다 */
+  var compEl = $('comp-feed');
+  if (compEl) {
+    var day = kstDay();
+    var live = function (x) { return !!x.until && x.until >= day && (Date.parse(x.until) - Date.parse(x.date)) / 864e5 <= 90; };
+    compEl.innerHTML = ((window.NOTICES && window.NOTICES.items) || []).filter(function (x) { return (x.src === 'LH 보상공고' || x.cat === 'comp') && /보상|재결|협의|사업인정/.test(x.title); })
+      .sort(function (a, b) { var p = live(a), q = live(b); return p !== q ? (p ? -1 : 1) : p ? (a.until < b.until ? -1 : a.until > b.until ? 1 : 0) : a.date < b.date ? 1 : a.date > b.date ? -1 : 0; })
+      .slice(0, 6).map(function (x) {
+        return rowHtml({ href: 'notices.html?tab=comp#r=' + nkey(x.url), cls: 't-site', tag: x.src === 'LH 보상공고' ? 'LH' : '용인시', date: x.date, title: clean(x.title),
+          meta: (live(x) ? '<span class="badge b-warn">' + esc(dotDate(x.until.slice(5))) + '까지</span>' : '') + esc(x.org || x.src) });
+      }).join('') || '<li><b>보상 공고를 불러오지 못했어요. 아래 ‘전체 보기’에서 찾아 주세요.</b></li>';
   }
 
-  // 언제든 신청할 수 있는 혜택(상시 신청, 10-25) 목록은 2026-11-11 첫 화면에서 빼고 혜택 화면 링크(benefits.html?always=1) 한 줄로 줄였다.
-  // 지역 칩으로 나눠 그리던 코드는 커밋 3d05a94의 app.js. benefits_recent.js의 always(상시 신청 목록)는 여기서 건수만 쓴다
-  var alwaysN = $('always-n'), AL = (window.BENEFITS_RECENT && window.BENEFITS_RECENT.always) || [];
-  if (alwaysN && AL.length) alwaysN.textContent = ' ' + AL.length + '건';
+  /* 긴 목록은 앞의 몇 줄만 보이고 단추로 편다: <ol data-more="3">. 이 파일이 없으면 모두 보인다 */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-more]'), function (el) {
+    var n = parseInt(el.getAttribute('data-more'), 10), rest = Array.prototype.slice.call(el.children, n);
+    if (rest.length < 2) return;
+    rest.forEach(function (x) { x.hidden = true; });
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn btn-light feed-more'; b.textContent = '이전 기록 ' + rest.length + '건 더 보기';
+    b.onclick = function () { rest.forEach(function (x) { x.hidden = false; }); b.remove(); rest[0].tabIndex = -1; rest[0].focus({ preventScroll: true }); };
+    el.insertAdjacentElement('afterend', b);
+  });
 
   /* 기사 읽기 창(news.html, 2026-12-16 사용자 "글 누르면 새 창으로 열지 말고 이남노트 안에서 볼 수 있게").
      notices.html 읽기 창과 같은 흐름: 주소 끝 #a=키로 열고, 휴대폰 뒤로가기·'소식' 버튼·Esc로 닫는다.
@@ -233,7 +215,7 @@
   function articleReader(items) {
     var rd = $('rd'), rdIn = $('rd-in'), main = document.querySelector('main');
     if (!rd || !rdIn) return;
-    var openKey = null, closing = false, lastY = 0;
+    var openKey = null, closing = false, lastY = 0, from = null;
     var fill = function (i) {
       var t = TYPE[i.type] || TYPE.news, b = BADGE[i.badge] || BADGE.warn;
       rdIn.innerHTML = '<span class="top"><span class="t ' + t[0] + '">' + esc(t[1]) + '</span><span class="badge ' + b[0] + '">' + b[1] + '</span><span class="num">' + esc(i.date_label || dotDate(i.date)) + '</span></span>' +
@@ -252,6 +234,7 @@
           rd.hidden = true; if (main) main.inert = false; document.body.style.overflow = '';
           var st = history.state;
           scrollTo(0, st && st.y != null ? st.y : lastY);
+          if (from && from.isConnected) from.focus({ preventScroll: true });
         }
         openKey = null;
         return;
@@ -263,12 +246,13 @@
       fill(x);
       $('rd-back').focus({ preventScroll: true });
     };
-    $('news-cards').addEventListener('click', function (e) {
+    main.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[data-akey]');
       if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
+      from = a;
       history.replaceState(Object.assign({}, history.state || {}, { y: scrollY }), '');
-      history.pushState({ reader: true }, '', '#a=' + a.getAttribute('data-akey'));
+      history.pushState({ reader: true, view: view, rows: (history.state && history.state.rows) || 0 }, '', '#a=' + a.getAttribute('data-akey'));
       route();
     });
     // 카드에서 열었으면 뒤로가기와 똑같이, 첫 화면·공유 주소로 바로 들어왔으면 #a=만 지운다
@@ -285,11 +269,30 @@
     route();
   }
 
+  /* 새 소식 쪽의 두 보기: 모두(날짜순 목록) / 기사 요약(카드). 옛 주소 news.html#news와 기사 공유 주소(#a=키)는 기사 요약으로 연다.
+     목록에서 기사를 열고 새로 고치면 history.state.view로 목록 보기에 돌아온다 */
+  var pick = $('pick'), view = (history.state && history.state.view) || (/^#(news$|a=)/.test(location.hash) ? 'news' : 'feed');
+  function show(v) {
+    view = v;
+    Array.prototype.forEach.call(pick.children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === v); });
+    $('v-feed').hidden = v !== 'feed'; $('v-news').hidden = v !== 'news';
+  }
+  if (pick) {
+    show(view);
+    pick.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-view]'); if (!b) return;
+      show(b.getAttribute('data-view'));
+      history.replaceState({ view: view }, '', location.pathname + location.search + (view === 'news' ? '#news' : ''));
+    });
+  }
+
   var feedEl = $('feed'), cardsEl = $('news-cards');
+  // 공식 글을 보러 다른 쪽에 갔다 돌아와도 펼친 만큼 그대로
+  var feedN = function () { return (history.state && history.state.rows) || parseInt(feedEl.getAttribute('data-limit') || '10', 10); };
   if (feedEl || cardsEl) {
     load('data/feed.json').then(function (f) {
       var items = (f.items || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });  // 같은 날은 feed.json 순서(위가 먼저)
-      if (feedEl) drawFeed(feedEl, feedRows(items), parseInt(feedEl.getAttribute('data-limit') || '8', 10));
+      if (feedEl) drawFeed(feedEl, feedRows(items), feedN());
       if (cardsEl) {
         cardsEl.innerHTML = items.map(function (i) {
           var b = BADGE[i.badge] || BADGE.warn;
@@ -304,11 +307,11 @@
         };
         if (cm) cm.onclick = function () { var first = li[shown]; shown += 8; cut(); var a = first && first.querySelector('a'); if (a) a.focus({ preventScroll: true }); };
         cut();
-        articleReader(items);
+        articleReader(items);  // 목록을 다 그린 뒤에
       }
     }).catch(function () {
       // 기사(feed.json)를 못 받아도 공식 소식·혜택은 이미 이 화면에 있다 → 그것만으로 그린다
-      if (feedEl) drawFeed(feedEl, feedRows([]), parseInt(feedEl.getAttribute('data-limit') || '8', 10));
+      if (feedEl) drawFeed(feedEl, feedRows([]), feedN());
       // 소식 화면은 '불러오는 중…'에 멈추지 않게 알린다(읽기 창도 기사 내용이 있어야 열린다 — 2026-12-16 Codex 검수)
       if (cardsEl) cardsEl.innerHTML = '<li class="card"><p>소식을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p></li>';
     });

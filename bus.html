@@ -18,8 +18,8 @@
 <meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=f3f0a5e3">
-<link rel="stylesheet" href="gfx.css?v=04608f78">
+<link rel="stylesheet" href="style.css?v=d981857d">
+<link rel="stylesheet" href="gfx.css?v=41227468">
 <!-- 2026-10-14 시제품(사용자 "지도에 버스가 다니는 걸 실시간으로"). 노선·정류소·경로는 data/bus.js(scripts/build_bus.py),
      실시간 위치는 BUS_API가 25초마다. 위치는 GPS가 아니라 '몇 번째 정류소에 도착·출발·교차로 통과'다(경기도·TAGO 모두, 결정 로그 10-14). -->
 <style>
@@ -179,7 +179,7 @@ window.mapReady = new Promise(ok => {
 <body>
 <div class="bp wrap">
   <header class="bp-head">
-    <a class="back" href="map.html" aria-label="동네 지도로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <a class="back" href="./" aria-label="이남노트 첫 화면으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
     <h1>버스 지금 어디</h1>
     <button class="golast" id="golast" type="button">집에 오는 막차</button>
     <form class="ff" id="ff" role="search"><input class="search" id="ffq" type="search" enterkeyhint="search" autocomplete="off" placeholder="어디 가세요? 서울역, 동탄역…" aria-label="가는 곳으로 버스 찾기"><button class="ff-x" id="ffx" type="button" hidden>닫기</button></form>
@@ -202,7 +202,7 @@ window.mapReady = new Promise(ok => {
 <script>window.navermap_authFailure = () => { const m = document.getElementById("map"); m.parentElement.classList.add("nomap"); m.innerHTML = '<p>지도를 불러오지 못했어요.<br>번호와 아래 버스 위치는 그대로 볼 수 있어요.<br><a href="">지도 다시 불러오기</a></p>'; };</script>
 <script src="data/bus.js"></script>
 <script src="data/last.js"></script>
-<script src="gfx.js?v=a0b122f2"></script>
+<script src="gfx.js?v=0dcf3ba8"></script>
 <script src="bus-find.js?v=dc1e5f9f"></script>
 <script src="arrive.js?v=155c1353"></script>
 <script src="locate.js?v=9bd076d4"></script>
@@ -233,7 +233,7 @@ window.mapReady = new Promise(ok => {
   // 처음 고르는 노선: 동네 정류소가 많고 자주 오는 것(정류소 수 ÷ 배차)
   const score = r => r.stops_local / Math.max(r.gap || 60, 10);
   const qs = new URLSearchParams(location.search);
-  // 첫 화면 '버스 현황' 문의 가지: bus.html?g=town|far|edge|ttak 이면 그 묶음에서 가장 쓸모 있는 노선을 먼저 연다
+  // 주소에 묶음이 붙어 오면(bus.html?g=town|far|edge|ttak) 그 묶음에서 가장 쓸모 있는 노선을 먼저 연다
   const g0 = ["town", "far", "edge", "ttak"].includes(qs.get("g")) ? qs.get("g") : "town";
   let cur = routes.find(r => r.no === qs.get("route")) || routes.filter(r => group(r) === g0).sort((a, b) => score(b) - score(a))[0]
     || routes.filter(r => group(r) === "town").sort((a, b) => score(b) - score(a))[0];
@@ -684,7 +684,7 @@ window.mapReady = new Promise(ok => {
     if ((e.key === "Enter" || e.key === " ") && e.target.matches('[role="button"]')) { e.preventDefault(); e.target.click(); }
   });
   const sheet = addSheet(document.querySelector(".body"), document.getElementById("grip"));
-  // 집에 오는 막차 그림(12-23): 위 단추나 첫 화면 '버스 현황' 문(bus.html#last)에서 바로 간다. 휴대폰은 목록 칸을 크게
+  // 집에 오는 막차 그림(12-23): 위 단추나 주소 bus.html#last로 바로 간다. 휴대폰은 목록 칸을 크게
   const goLast = () => { sheet.snap("list"); requestAnimationFrame(() => { const s = document.getElementById("side"); s.scrollTop += document.getElementById("last").getBoundingClientRect().top - s.getBoundingClientRect().top - 8; }); };
   document.getElementById("golast").addEventListener("click", goLast);
   // 노선 버튼 줄이 그려지면 지도 칸 높이가 바뀐다 — 네이버 지도는 처음 크기를 기억해서 중심이 34px 아래로 어긋났다(10-15)

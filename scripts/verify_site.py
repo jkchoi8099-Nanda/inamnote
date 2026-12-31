@@ -13,7 +13,7 @@
       경로 선이 한 줄이고 양 끝·회차·정류소가 선에서 떨어지지 않았는지(build_bus.py check()와 같은 60m 기준)
   [5] 화면 글에 undefined·NaN·null·None·[object Object] — html 본문 글·alt 등, 자료 파일의 글 값. JSON 숫자 자리 NaN(JSON.parse가 깨진다)
 
-  [6] 그림과 글 — 공사 연표(data/plan.js)의 날짜마다 적어 둔 문구(say)가 소식 화면 글에 그대로 있는지, 보상 그림 숫자가 바로 아래 글과
+  [6] 그림과 글 — 공사 연표(data/plan.js)의 날짜마다 적어 둔 문구(say)가 공사 화면(works.html) 글에 그대로 있는지, 보상 그림 숫자가 바로 아래 글과
       같은지, 막차 자료(data/last.js)가 bus.json과 같은 날 것이고 있는 노선인지, 공유 그림(og-news.png)이 지금 연표로 찍은 것인지
 
 브라우저에서 JS가 그린 글(템플릿에 빈 값이 끼는 것)·핀 벌리기·휴대폰 터치는 여기서 못 본다 — 미리보기·휴대폰으로 본다.
@@ -41,7 +41,7 @@ import build_bus  # noqa: E402  (as_list·dist_to_line·CACHE를 같이 쓴다)
 DUP_NEAR_M = 100  # 같은 이름이 이 안이면 중복으로 본다(build_places.py는 40m·같은 도로명에서 합친다 — 그보다 넓게 잡아 남은 것을 본다)
 # 같은 이름·가까운 자리지만 사용자가 실제로 다른 곳이라고 확인한 쌍: {(id, id)} — 날짜·근거를 같이 적는다
 DUP_OK = set()
-AREA = (37.07, 37.24, 127.09, 127.28)  # 장소 좌표 둘레(home.js AREA와 같다 — 이동·남사보다 조금 넓게)
+AREA = (37.07, 37.24, 127.09, 127.28)  # 장소 좌표 둘레(near.js AREA와 같다 — 이동·남사보다 조금 넓게)
 LINE_M = 60  # 정류소 ↔ 경로 선(build_bus.py check(), bus.html이 버스를 선 위에 놓는 기준)
 END_M = 150  # 경로 선의 양 끝 ↔ 첫·마지막 정류소
 BAD_WORD = re.compile(r"\b(undefined|NaN|null|None)\b|\[object Object\]")
@@ -132,9 +132,9 @@ def check_twins():
 def check_counts(bus):
     intro = load_js(DATA / "intro.js")
     if intro.get("routes") != len(bus["routes"]):
-        fail(2, f"첫 화면 버스 타일 노선 수 intro.js routes={intro.get('routes')} ≠ bus.js {len(bus['routes'])}개 — python scripts/build_intro.py")
+        fail(2, f"노선 수 intro.js routes={intro.get('routes')} ≠ bus.js {len(bus['routes'])}개 — python scripts/build_intro.py")
     else:
-        ok(2, f"버스 타일 노선 수 {len(bus['routes'])} = bus.js")
+        ok(2, f"노선 수 intro.js {len(bus['routes'])} = bus.js")
     if RELAY_ALLOW.exists():
         s = RELAY_ALLOW.read_text(encoding="utf-8")
         got = {k: set(json.loads(m.group(1))) for k, m in ((k, re.search(rf"{k} = new Set\((\[.*?\])\)", s)) for k in ("ROUTES", "STATIONS")) if m}
@@ -325,22 +325,28 @@ def check_bus(bus):
 # ── [5] 화면 글에 undefined·NaN·null ──
 def check_graphics(bus):
     """그림만 고치고 글을 안 고치면(또는 반대) 한 화면에 다른 날짜가 뜬다(2026-12-23)."""
-    plan, html = load_js(DATA / "plan.js"), (SITE / "news.html").read_text(encoding="utf-8")
+    # 2026-12-31 소식 화면을 나눴다: 공사 글은 works.html, 보상 그림(#comp)은 land.html
+    plan, html, land = load_js(DATA / "plan.js"), (SITE / "works.html").read_text(encoding="utf-8"), (SITE / "land.html").read_text(encoding="utf-8")
     flat = lambda h: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h))
     text = flat(html)
     for r in plan["rows"]:
         for s in r["say"]:
             if s not in text:
-                fail(6, f"공사 연표 '{r['name']}': 소식 화면 글에 '{s}'가 없다 — 글이 바뀌었으면 data/plan.js도 고치고 python scripts/build_og.py")
+                fail(6, f"공사 연표 '{r['name']}': 공사 화면(works.html) 글에 '{s}'가 없다 — 글이 바뀌었으면 data/plan.js도 고치고 python scripts/build_og.py")
         for m in r.get("marks", []):  # 적힌 날짜와 점의 자리가 같은 해·달인지('2028 말'은 그 해 안)
             y, _, mo = m["when"].split(" ")[0].partition(".")
             want = int(y) + ((int(mo) - .5) / 12 if mo else .5)
             if abs(m["at"] - want) > (.1 if mo else .5) or not any(y in s for s in r["say"]):
                 fail(6, f"공사 연표 '{r['name']}': '{m['when']}'와 점 자리 {m['at']}·근거 문구의 해가 다르다")
-    m = re.search(r'id="comp".*?</div></div></div>\s*</div>(.*?)<p class="src">(.*?)</p>', html, re.S)
+    # 소식 초안 도구(바깥 저장소 scripts/news_drafts.py clock_lines)가 사업 글을 이 모양으로 읽는다. 12-23에 자리가 바뀐 뒤 조용히 빈 목록이 되어 있었다
+    jobs = re.search(r'id="jobs".*?</section>', html, re.S)
+    got = [d for d in re.findall(r"<details>(.*?)</details>", jobs.group(0) if jobs else "", re.S) if "<h3>" in d and '<p class="now-t">' in d]
+    if len(got) < 5:
+        fail(6, f"공사 화면(works.html #jobs)에서 사업 글을 {len(got)}개만 찾음(5개여야 함) — 모양을 바꿨으면 scripts/news_drafts.py clock_lines()도 고친다")
+    m = re.search(r'id="comp".*?</div></div></div>\s*</div>(.*?)<p class="src">(.*?)</p>', land, re.S)
     nums = re.findall(r'style="flex:(\d+)">(\d+)%', m.group(0)) if m else []
     if len(nums) != 2 or any(a != b or f"{b}%" not in flat(m.group(1)) for a, b in nums):
-        fail(6, f"보상 그림 숫자 {nums}가 바로 아래 글과 다르다(news.html #comp)")
+        fail(6, f"보상 그림 숫자 {nums}가 바로 아래 글과 다르다(land.html #comp)")
     last, nos = load_js(DATA / "last.js"), {r["no"].split("(")[0] for r in bus["routes"]}
     if last["updated_at"] != bus["updated_at"][:10]:
         fail(6, f"막차 자료 {last['updated_at']} ≠ 노선 자료 {bus['updated_at'][:10]} — python scripts/build_last.py")
@@ -353,17 +359,17 @@ def check_graphics(bus):
     ok(6, f"공사 연표 {len(plan['rows'])}줄 · 막차 {sum(len(v) for v in last['wd'].values())}곳 · 보상 {nums}")
 
 
-# 예상도 쪽(future.html·future.js)과 소식 화면이 같이 쓰는 날짜·숫자. 소식에서 바뀌면 여기 걸린다 → 예상도 글과 이 목록을 같이 고친다
+# 예상도 쪽(future.html·future.js)과 공사 화면(works.html)이 같이 쓰는 날짜·숫자. 소식에서 바뀌면 여기 걸린다 → 예상도 글과 이 목록을 같이 고친다
 FUTURE_SAY = ["2029년 10월", "2040년", "2033년 말", "2027년 12월", "1,800일", "12.53km", "8,911억 원", "3.4km", "2028년 말", "45.3km", "추가 검토 사업", "777만㎡", "2027년 상반기"]
 
 
 def check_future():
-    """예상도(2026-12-24): 그림 파일이 다 있는지, 소식 화면과 다른 날짜를 말하지 않는지"""
+    """예상도(2026-12-24): 그림 파일이 다 있는지, 공사 화면과 다른 날짜를 말하지 않는지"""
     flat = lambda h: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h))
-    news = flat((SITE / "news.html").read_text(encoding="utf-8"))
+    news = flat((SITE / "works.html").read_text(encoding="utf-8"))
     fut = flat((SITE / "future.html").read_text(encoding="utf-8")) + (SITE / "future.js").read_text(encoding="utf-8")
     for s in FUTURE_SAY:
-        for name, t in (("소식 화면", news), ("예상도 쪽", fut)):
+        for name, t in (("공사 화면(works.html)", news), ("예상도 쪽", fut)):
             if s not in t:
                 fail(7, f"{name}에 '{s}'가 없다 — 날짜가 바뀌었으면 future.html·future.js(PINS·YEARS)와 이 검사의 FUTURE_SAY를 같이 고친다")
     d = load_js(DATA / "future.js")

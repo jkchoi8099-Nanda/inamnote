@@ -1,6 +1,6 @@
 /* 10년 뒤 예상도 보기(future.html, 2026-12-24). 보기 다섯 + 2036년 한 해만 그린 보기 셋(walk 물가 산책길, lake 이동호수공원, loop 호수 둘레길) + 드론 영상(fly). 바로 가는 주소는 future.html#v-songjeon, #v-fly처럼 쓴다.
    점·선 자리와 있는 그림 목록 = data/future.js (바깥 저장소 예상도/scripts/export.py가 만든다). 글은 이 파일 PINS·YEARS·NEWS에서 고친다.
-   글을 고치면 future.html 아래 글, news.html, data/plan.js와 숫자가 맞는지 본다. */
+   글을 고치면 future.html 아래 글, works.html, data/plan.js와 숫자가 맞는지 본다. */
 (() => {
   const F = window.FUTURE, $ = (id) => document.getElementById(id), fx = $("fx");
   if (!F || !fx) return;
@@ -339,5 +339,7 @@
 
   new ResizeObserver(() => fit()).observe(stage);
   const want = (location.hash.match(/^#v-(\w+)/) || [])[1]; if (VIEWS.some((v) => v[0] === want)) look(want);
-  draw({ view: 1 }); setTimeout(() => { scr.dataset.ready = 1; }, 600); if (document.fonts) document.fonts.ready.then(tidy);
+  draw({ view: 1 });
+  if (want === "fly") { const go = $("fx-film").querySelector(".go"); fx.querySelector(".fx-view").scrollIntoView({ block: "center", behavior: "instant" }); if (go) go.click(); }   // 첫 화면 '영상 보기'를 눌러 온 사람은 한 번 더 누르지 않게(2026-12-31). 브라우저가 막으면 '영상 보기' 단추가 그대로 남는다
+  setTimeout(() => { scr.dataset.ready = 1; }, 600); if (document.fonts) document.fonts.ready.then(tidy);
 })();

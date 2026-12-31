@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>이남노트 · 혜택·생활 제도</title>
-<meta name="description" content="이동·남사 주민이 받을 수 있는 용인시·경기도·정부 혜택과 잘 모르는 생활 제도, 다자녀 혜택을 모았습니다.">
+<title>지원금·혜택 — 이남노트</title>
+<meta name="description" content="이동·남사 주민이 받을 수 있는 용인시·경기도·정부 지원금과 혜택을 모았습니다. 놓치기 쉬운 것, 지금 접수 중인 것, 다자녀, 사장님 지원사업.">
 <meta name="theme-color" content="#F2F4F6">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
@@ -18,33 +18,18 @@
 <meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=f3f0a5e3">
+<link rel="stylesheet" href="style.css?v=d981857d">
 <!-- 2026-10-16. 혜택 목록: scripts/build_benefits.py → data/benefits.js(행안부 공공서비스(혜택) 정보, 자동).
      생활 제도 카드: data/tips.js(사람이 손으로, 확인일 표시). 금액·자격은 원문(정부24)에서 확인하게 한다. -->
 <style>
   .bf { padding-bottom: 48px; max-width: 880px; }
   .bf h2 { font-size: 19px; margin: 28px 0 4px; }
+  .bf .tip-h h2 { font-size: 17px; margin: 0; }
   .bf h2 + .sub { color: var(--ink-3); font-size: 14px; margin: 0 0 10px; }
 
   .tips { display: grid; gap: 12px; }
-  .tip { background: var(--surface); border-radius: var(--r-md); padding: 16px 18px; }
-  .tip-h { display: flex; gap: 12px; align-items: center; }
-  .tip-h img { width: 44px; height: 44px; flex: none; }
-  .tip-h b { font-size: 17px; }
-  .tip .lead { margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: var(--ink); }
-  .tip details { margin-top: 8px; }
-  .tip summary { cursor: pointer; color: var(--moss); font-weight: 700; font-size: 14px; padding: 6px 0; list-style-position: inside; }
-  .tip ul { margin: 4px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 14px; line-height: 1.6; }
-  .tip li + li { margin-top: 4px; }
-  .tip .how { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .tip .how a { background: var(--moss-dark); color: #fff; border-radius: 999px; padding: 9px 16px; font-size: 14px; font-weight: 700; text-decoration: none; min-height: 40px; display: inline-flex; align-items: center; }
-  .tip .how a + a { background: var(--moss-tint); color: var(--moss-dark); }
-  .tip .meta { margin-top: 10px; font-size: 12.5px; color: var(--ink-3); line-height: 1.5; }
-  .tip .meta a { color: var(--clay-ink); }
-  .tip .stale { color: var(--warn); font-weight: 700; }
-
   /* 모르고 지나치는 혜택·다자녀 혜택(2026-12-24): 한 줄 = 혜택 하나. 오른쪽에 받는 것, 누르면 조건·신청·출처 */
-  .kd-list h3 { font-size: 14px; color: var(--ink-3); margin: 16px 0 6px; }
+  .kd-list h3 { font-size: 14px; color: var(--ink-3); margin: 16px 0 6px; } .kd-list h3:first-child { margin-top: 4px; }
   .kd-list ul.kd { list-style: none; margin: 0; padding: 0; background: var(--surface); border-radius: var(--r-md); overflow: hidden; }
   .kd > li + li { border-top: 1px solid var(--line); }
   .kd summary { display: flex; align-items: center; gap: 12px; padding: 14px 16px; min-height: 56px; cursor: pointer; list-style: none; }
@@ -63,12 +48,15 @@
   .kd .calls a b { color: var(--moss-dark); white-space: nowrap; font-variant-numeric: tabular-nums; }
   @media (prefers-reduced-motion: reduce) { .kd summary svg { transition: none; } }
 
-  .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 6px 0; scrollbar-width: none; }
+  .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 6px 0 12px; scrollbar-width: none; }
   .tabs + .tabs { padding-top: 0; }
-  .find { display: flex; gap: 8px; align-items: center; margin: 8px 0 4px; }
-  .find input { flex: 1; min-width: 0; border: 0; background: var(--surface); border-radius: var(--r-sm); padding: 12px 16px; font: inherit; font-size: 15px; color: var(--ink); }
-  .find input:focus { outline: 2px solid var(--moss); outline-offset: 0; border-color: var(--moss); }
-  .find label { display: flex; gap: 6px; align-items: center; font-size: 14px; color: var(--ink-2); white-space: nowrap; cursor: pointer; }
+  .find { flex-wrap: wrap; gap: 6px 18px; align-items: center; margin: 2px 0 4px; }
+  .find input[type="search"] { flex: 1 1 100%; }
+  .find label { display: flex; gap: 8px; align-items: center; min-height: 44px; font-size: 15px; color: var(--ink-2); white-space: nowrap; cursor: pointer; }
+  .find label input { width: 22px; height: 22px; margin: 0; accent-color: var(--moss); }
+  #parts { margin: 14px 0 0; gap: 17px; }
+  @media (min-width: 900px) { #parts { margin-top: 20px; gap: 24px; } }
+  .bf > section > h2 { font-size: 22px; } .bf > section .tips { margin-top: 22px; }
   .count { font-size: 13px; color: var(--ink-3); margin: 8px 0 0; }
 
   .list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
@@ -81,12 +69,13 @@
   .it .badge.done { background: var(--bg-2); color: var(--ink-3); }
   .it .badge.kind { background: transparent; border: 1px solid var(--line); color: var(--ink-3); font-weight: 600; }
   .it b { display: block; font-size: 16px; line-height: 1.45; margin: 6px 0 2px; }
+  .it .sum, .it .who, .it .org { display: block; }
   .it .sum { font-size: 14px; color: var(--ink-2); line-height: 1.5; }
   .it .who { font-size: 13.5px; color: var(--ink-2); line-height: 1.5; margin-top: 6px; }
   .it .who em { font-style: normal; font-weight: 700; color: var(--ink-3); margin-right: 4px; }
   .it .org { font-size: 12.5px; color: var(--ink-3); margin-top: 6px; }
   .more { display: block; width: 100%; margin-top: 12px; }
-  .empty { color: var(--ink-3); font-size: 14px; padding: 18px 4px; }
+  .empty { font-size: 14px; }
   .note { color: var(--clay-ink); font-size: 13px; margin-top: 18px; line-height: 1.55; }
   .note a { color: inherit; }
   .gov { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; background: var(--moss-tint); border-radius: var(--r-sm); padding: 14px 16px; color: var(--moss-dark); text-decoration: none; font-size: 14px; line-height: 1.5; }
@@ -125,31 +114,37 @@
 <body>
 <header class="nav"><div class="wrap">
   <a class="logo" href="./"><b>이남노트</b><span>이동·남사 길잡이</span></a>
-  <nav class="nav-links" aria-label="주 메뉴"><a href="./">홈</a><a href="map.html">지도</a><a href="news.html" aria-current="true">소식</a><a href="about.html">소개</a></nav>
+  <nav class="nav-links" aria-label="주 메뉴"><a href="./">홈</a><a href="map.html">지도</a><a href="bus.html">버스</a><a href="news.html">소식</a><a href="benefits.html" aria-current="page">혜택</a></nav>
 </div></header>
 
 <main class="bf wrap">
   <header class="page-head">
-    <nav class="sibs" aria-label="소식 묶음"><a href="news.html">공사·기사</a><a href="notices.html">공식 소식</a><a href="benefits.html" aria-current="page">혜택</a></nav>
-    <h1>혜택·생활 제도</h1>
-    <p>몰라서 못 받는 게 없게. 우리 동네 사람이 받을 수 있는 용인시·경기도·정부 지원과, 잘 모르는 생활 제도를 모았어요.</p>
+    <h1>지원금·혜택</h1>
+    <p>몰라서 못 받는 게 없게. 우리 동네 사람이 받을 수 있는 용인시·경기도·정부 지원을 모았어요.</p>
   </header>
+  <!-- 한 번에 하나만 보인다(2026-12-31 사용자 "페이지마다 주제에 안 맞는 내용이 아래에 붙더라"). 주소는 옛것 그대로 #miss-sec·#open-sec·#kids-sec·#list-sec·#biz-sec.
+       칸 id를 s-*로 둔 것은 브라우저가 그 자리로 저절로 내려가 위 탭이 가려지지 않게 하려는 것 -->
+  <nav class="sibs" id="parts" aria-label="혜택 갈래"><a href="#miss-sec">놓치기 쉬운 것</a><a href="#open-sec">접수 중</a><a href="#kids-sec">다자녀</a><a href="#list-sec">전체 찾기</a><a href="#biz-sec">사장님</a></nav>
 
-  <section id="miss-sec">
-    <h2>모르고 지나치는 혜택</h2>
+  <section id="s-miss">
+    <h2>놓치기 쉬운 혜택</h2>
     <p class="sub">신청해야 받거나, 있는 줄 몰라서 놓치기 쉬운 것만 골랐어요. 누르면 조건과 신청하는 곳이 나와요.</p>
     <nav class="tabs" id="miss-n" aria-label="어떤 혜택"></nav>
     <div class="kd-list" id="miss"></div>
     <p class="note" id="miss-note"></p>
+    <!-- 생활 제도 카드(data/tips.js TIPS)에서 농어민 기회소득만. 폐가전·큰 쓰레기는 trash.html -->
+    <div class="tips" id="farm" data-tips="farm-income" hidden></div>
   </section>
 
-  <section id="tips-sec">
-    <h2>알아 두면 좋은 생활 제도</h2>
-    <p class="sub">이남노트가 공식 안내를 직접 읽고 정리했어요.</p>
-    <div class="tips" id="tips"></div>
+  <!-- 지금 접수 중인 혜택(2026-10-23 사용자: 지원금·혜택 찾기 중 카테고리 상관없이 접수 중인 목록). 첫 화면에서 옮김 -->
+  <section id="s-open" hidden>
+    <h2>지금 접수 중인 혜택</h2>
+    <p class="sub">오늘 신청할 수 있는 것만, 마감 가까운 순이에요. 금액·자격은 원문에서 확인하세요.</p>
+    <ul class="list" id="open-ben"></ul>
+    <a class="gov" href="benefits.html?always=1#list-sec"><span><b>언제든 신청할 수 있는 혜택<span id="always-n"></span></b>마감 없이 늘 받는 것만 모아 봐요.</span><span aria-hidden="true">›</span></a>
   </section>
 
-  <section id="kids-sec">
+  <section id="s-kids" hidden>
     <h2>다자녀 혜택</h2>
     <p class="sub">아이가 둘이면 '다자녀'인 제도가 많아요. 누르면 조건과 신청하는 곳이 나와요.</p>
     <nav class="tabs" id="kids-n" aria-label="아이가 몇 명인가요"></nav>
@@ -157,7 +152,7 @@
     <p class="note" id="kids-note"></p>
   </section>
 
-  <section id="list-sec">
+  <section id="s-list" hidden>
     <h2>지원금·혜택 찾기</h2>
     <p class="sub">누르면 대상·지원 내용·신청 방법·서류를 바로 볼 수 있어요. 신청 전에 원문에서 한 번 더 확인하세요.</p>
     <nav class="tabs" id="areas" aria-label="어디 혜택"></nav>
@@ -172,10 +167,10 @@
     <button class="chip more" id="more" hidden>더 보기</button>
     <a class="gov" href="https://www.gov.kr/portal/rcvfvrSvc/main" target="_blank" rel="noopener">
       <span><b>내 조건에 맞는 혜택 한 번에 찾기</b>정부24 '보조금24'에 로그인하면 나이·가구·소득에 맞는 것만 골라 줘요.</span><span aria-hidden="true">›</span></a>
+    <p class="note" id="note"></p>
   </section>
-  <p class="note" id="note"></p>
 
-  <section id="biz-sec">
+  <section id="s-biz" hidden>
     <h2>용인 사장님·창업 지원사업</h2>
     <p class="sub">용인시산업진흥원 등이 지금 모집 중인 지원사업과 교육이에요. 매일 아침 새로 받아요.</p>
     <ul class="list" id="biz"></ul>
@@ -184,12 +179,19 @@
     <p class="note" id="biz-note"></p>
   </section>
 </main>
+<footer class="foot"><div class="wrap">
+  <b>이 사이트는 용인시·LH·삼성전자와 무관한 민간 지역 정보 사이트입니다.</b>
+  <div class="grid">
+    <span>문의·제보: <a href="about.html#contact">알려 주세요</a> · <a href="about.html#corrections">정정 기록</a> · <a href="about.html">소개·원칙</a></span>
+  </div>
+</div></footer>
 <section class="rd" id="rd" hidden aria-modal="true" role="dialog" aria-labelledby="rd-title">
   <div class="rd-bar"><div class="in"><button class="rd-back" id="rd-back" type="button" aria-label="목록으로">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>목록</button></div></div>
   <article class="rd-in" id="rd-in"></article>
 </section>
-<script src="data/tips.js?v=cce432a4"></script>
+<script src="data/tips.js?v=bee431c1"></script>
+<script src="tip-cards.js?v=95a4ff32"></script>
 <script src="data/benefits.js"></script>
 <script src="data/programs.js"></script>
 <script>
@@ -226,7 +228,7 @@
 </script>
 <script>
 (() => {
-  const D = window.BENEFITS, T = window.TIPS || [];
+  const D = window.BENEFITS;
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   // 바깥 자료의 주소는 http(s)만 링크로 만든다(javascript: 같은 것 막기). 'www.klac.or.kr'처럼 앞이 빠진 것은 붙여 준다(2026-12-24)
   const web = u => { u = String(u ?? "").trim(); if (/^[\w-]+(\.[\w-]+)+(\/|$)/.test(u)) u = "http://" + u; return /^https?:\/\//i.test(u) ? esc(u) : "#"; };
@@ -234,18 +236,21 @@
   const days = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
   const md = s => s.slice(5).replace("-", ".").replace(/^0/, "").replace(/\.0/, ".");
 
-  // ── 생활 제도 카드 ──
-  document.getElementById("tips").innerHTML = T.map(t => {
-    const stale = days(t.checked, today) > 120;
-    return `<article class="tip" id="tip-${esc(t.id)}">
-      <div class="tip-h"><img src="img/emoji/${esc(t.emoji)}.webp" alt="" width="44" height="44"><b>${esc(t.title)}</b></div>
-      <p class="lead">${esc(t.lead)}</p>
-      <details><summary>자세히 보기</summary><ul>${t.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>
-      <div class="how">${t.how.map(([l, u]) => `<a href="${/^(tel:|#)/.test(u) ? esc(u) : web(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(l)}</a>`).join("")}</div>
-      <p class="meta">${t.hours ? esc(t.hours) + "<br>" : ""}출처: ${t.src.map(([l, u]) => `<a href="${web(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join(", ")}
-        · ${esc(t.checked.replaceAll("-", "."))} 확인${stale ? ' · <span class="stale">확인한 지 오래됐어요, 원문을 먼저 보세요</span>' : ""}</p></article>`;
-  }).join("");
-  if (!T.length) document.getElementById("tips-sec").hidden = true;
+  // ── 갈래 탭 ── 고른 칸만 보인다. 찾는 말·지역이 붙은 주소(?q= ?area= ?open=1 …)와 혜택 하나(#b=ID)는 '전체 찾기'
+  const PARTS = ["miss", "open", "kids", "list", "biz"], parts = document.getElementById("parts");
+  const partOf = () => (location.hash.match(/^#(miss|open|kids|list|biz)-sec$/) || [])[1] || (location.search.length > 1 || /^#b=/.test(location.hash) ? "list" : null);
+  function part(id) {
+    for (const p of PARTS) document.getElementById("s-" + p).hidden = p !== id;
+    [...parts.children].forEach((a, i) => { PARTS[i] === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
+    const a = parts.children[PARTS.indexOf(id)]; parts.scrollLeft = a.offsetLeft - parts.offsetLeft - (parts.clientWidth - a.offsetWidth) / 2;
+  }
+  parts.addEventListener("click", e => {
+    const a = e.target.closest("a"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    e.preventDefault(); history.replaceState(null, "", a.getAttribute("href")); part(partOf());   // 뒤로 가기는 갈래가 아니라 앞 쪽으로
+  });
+  part(partOf() || "miss");
+  addEventListener("popstate", () => { if (/-sec$/.test(location.hash)) part(partOf()); });
+  if (location.hash === "#tips-sec") location.replace("trash.html");   // 옛 '생활 제도' 칸
 
   // ── 모르고 지나치는 혜택(data/tips.js MISS)·다자녀 혜택(KIDS) ── 줄 모양과 확인일 문구는 같이 쓴다
   const links = (a, sep) => a.map(([l, u]) => `<a href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(l)}</a>`).join(sep);
@@ -268,8 +273,7 @@
     (days(d, today) > 120 ? ' <b>확인한 지 오래됐어요. 원문을 먼저 보세요.</b>' : "");
 
   const M = window.MISS;
-  if (!M) document.getElementById("miss-sec").hidden = true;
-  else {
+  if (M) {
     const nav = document.getElementById("miss-n"), box = document.getElementById("miss");
     const items = M.items.filter(x => !x.until || x.until >= today);  // 접수가 끝난 줄은 저절로 빠진다
     const groups = [...new Set(items.map(x => x.group))];
@@ -277,6 +281,7 @@
     const draw = () => {
       chips(nav, groups.map(g => [g, g, items.filter(x => x.group === g).length]), now);
       box.innerHTML = kdRows(items.filter(x => x.group === now), x => x.val, opened(box));
+      document.getElementById("farm").hidden = now !== "우리 동네";
     };
     onChip(nav, g => { now = g; draw(); });
     draw();
@@ -284,9 +289,8 @@
   }
 
   // 아이 2명이면 two가 있는 줄만, 3명 이상이면 모두
-  const K = window.KIDS, kidsSec = document.getElementById("kids-sec");
-  if (!K) kidsSec.hidden = true;
-  else {
+  const K = window.KIDS;
+  if (K) {
     let kn = "two";
     const nav = document.getElementById("kids-n"), box = document.getElementById("kids");
     const draw = () => {
@@ -299,7 +303,11 @@
     document.getElementById("kids-note").innerHTML = checkedNote(K.checked);
   }
 
-  if (!D) { document.getElementById("list").innerHTML = '<li class="empty">혜택 목록을 불러오지 못했어요. 아래 보조금24에서 찾아 주세요.</li>'; return; }
+  if (!D) {
+    document.getElementById("list").innerHTML = '<li class="empty">혜택 목록을 불러오지 못했어요. 아래 보조금24에서 찾아 주세요.</li>';
+    document.getElementById("open-ben").innerHTML = '<li class="empty">혜택 목록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</li>';
+    return;
+  }
 
   // ── 혜택 목록 ──
   const AREAS = [["yongin", "용인시"], ["gg", "경기도"], ["nation", "전국 · 많이 찾는"]];
@@ -309,7 +317,7 @@
     if (x.end < today) return ["done", `${x.end.slice(0, 4)}년 접수 끝`];
     if (x.start > today) return ["", `${md(x.start)}부터 접수`];
     const left = days(today, x.end);
-    return [left <= 14 ? "soon" : "open", left <= 14 ? `마감 ${md(x.end)} · ${left}일 남음` : `접수 중 · ${md(x.end)}까지`];
+    return [left <= 14 ? "soon" : "open", left <= 14 ? (left ? `마감 ${md(x.end)} · ${left}일 남음` : "오늘 마감") : `접수 중 · ${md(x.end)}까지`];
   };
   const isOpen = x => { const s = state(x); return s && (s[0] === "open" || s[0] === "soon"); };
   const p = new URLSearchParams(location.search);
@@ -343,19 +351,24 @@
     }).join("");
     const rows = inArea.filter(match).sort(order);
     document.getElementById("count").textContent = `${rows.length}건` + (area === "nation" ? " · 전국 사업 중 정부24에서 많이 찾는 것만 추렸어요" : "");
-    document.getElementById("list").innerHTML = rows.slice(0, shown).map(x => {
-      const s = state(x);
-      return `<li class="it"><a href="${web(x.url)}" data-id="${esc(x.id)}" target="_blank" rel="noopener">
-        <span class="top">${s ?`<span class="badge ${s[0]}">${esc(s[1])}</span>` : x.when ? `<span class="badge">${esc(x.when.length > 22 ? "신청: 원문 확인" : x.when)}</span>` : ""}${x.kind ? `<span class="badge kind">${esc(x.kind)}</span>` : ""}</span>
-        <b>${esc(x.name)}</b>
-        ${x.sum ? `<span class="sum">${esc(x.sum)}</span>` : ""}
-        ${x.who ? `<span class="who"><em>대상</em>${esc(x.who)}</span>` : ""}
-        <span class="org">${esc(x.org)}${x.tel ? " · " + esc(x.tel) : ""}</span></a></li>`;
-    }).join("") || '<li class="empty">맞는 혜택이 없어요. 다른 말로 찾거나 위에서 다른 곳을 골라 보세요.</li>';
+    document.getElementById("list").innerHTML = rows.slice(0, shown).map(x => item(x)).join("") || '<li class="empty">맞는 혜택이 없어요. 다른 말로 찾거나 위에서 다른 곳을 골라 보세요.</li>';
     const more = document.getElementById("more");
     more.hidden = rows.length <= shown;
     more.textContent = `더 보기 (${rows.length - shown}건 더)`;
   }
+  function item(x, area) {
+    const s = state(x);
+    return `<li class="it"><a href="${web(x.url)}" data-id="${esc(x.id)}" target="_blank" rel="noopener">
+        <span class="top">${area ? `<span class="badge">${esc(area)}</span>` : ""}${s ? `<span class="badge ${s[0]}">${esc(s[1])}</span>` : x.when ? `<span class="badge">${esc(x.when.length > 22 ? "신청: 원문 확인" : x.when)}</span>` : ""}${x.kind ? `<span class="badge kind">${esc(x.kind)}</span>` : ""}</span>
+        <b>${esc(x.name)}</b>
+        ${x.sum ? `<span class="sum">${esc(x.sum)}</span>` : ""}
+        ${x.who ? `<span class="who"><em>대상</em>${esc(x.who)}</span>` : ""}
+        <span class="org">${esc(x.org)}${x.tel ? " · " + esc(x.tel) : ""}</span></a></li>`;
+  }
+  // 접수 중: 용인·경기·전국을 한 줄로, 마감 가까운 순(첫 화면 카드의 '접수 중 N건'과 같은 기준)
+  const openNow = D.items.filter(isOpen).sort((a, b) => a.end.localeCompare(b.end)), AREA = Object.fromEntries(AREAS.map(a => [a[0], a[0] === "nation" ? "전국" : a[1]]));
+  document.getElementById("open-ben").innerHTML = openNow.map(x => item(x, AREA[x.area])).join("") || '<li class="empty">오늘 접수 중인 혜택이 없어요. 아래에서 늘 신청할 수 있는 것을 찾아 보세요.</li>';
+  document.getElementById("always-n").textContent = ` ${D.items.filter(isAlways).length}건`;
   document.getElementById("areas").addEventListener("click", e => { const b = e.target.closest("[data-area]"); if (b) { area = b.dataset.area; who = "all"; shown = 30; render(); } });
   document.getElementById("whos").addEventListener("click", e => { const b = e.target.closest("[data-who]"); if (b) { who = b.dataset.who; shown = 30; render(); } });
   document.getElementById("more").addEventListener("click", () => { shown += 30; render(); });
@@ -403,7 +416,7 @@
         rd.hidden = true; main.inert = false; document.body.style.overflow = "";
         const st = history.state;
         scrollTo(0, st && st.y != null ? st.y : lastY);
-        document.querySelector(`#list a[data-id="${openId}"]`)?.focus({ preventScroll: true });
+        [...document.querySelectorAll(`a[data-id="${openId}"]`)].find(a => a.offsetParent)?.focus({ preventScroll: true });
       }
       openId = null;
       return;
@@ -416,7 +429,7 @@
     document.getElementById("rd-back").focus({ preventScroll: true });
     getBodies().then(all => { if (openId === id) fill(x, all ? all[id] || null : false); });
   }
-  document.getElementById("list").addEventListener("click", e => {
+  main.addEventListener("click", e => {
     const a = e.target.closest("a[data-id]");
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;  // 새 탭으로 열고 싶은 사람은 원래대로(정부24)
     e.preventDefault();
@@ -437,15 +450,6 @@
   render();
   route();  // #b=ID로 바로 들어온 경우(첫 화면·공유 주소)
 
-  // #…-sec로 들어오면 브라우저가 목록을 그리기 전 자리에 멈춰 엉뚱한 데가 보인다 → 다 그린 뒤 다시 맞춘다(사람이 먼저 움직였으면 그대로)
-  const jump = /^#[a-z]+-sec$/.test(location.hash) && document.querySelector(location.hash);
-  if (jump) {
-    let moved = false;
-    ["wheel", "touchstart", "keydown", "pointerdown"].forEach(t => addEventListener(t, () => { moved = true; }, { once: true, passive: true }));
-    const go = () => { if (!moved) jump.scrollIntoView({ behavior: "instant" }); };
-    go();
-    addEventListener("load", () => { go(); document.fonts?.ready.then(go); });
-  }
 })();
 </script>
 </body>

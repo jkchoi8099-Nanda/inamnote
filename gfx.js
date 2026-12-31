@@ -23,7 +23,7 @@
     }).join("");
     el.innerHTML = `<div class="gc${inside ? " in" : ""}">${inside ? "" : "<h3>가장 먼저 열리는 건 84호선,<br>고속도로·철도는 날짜 미정</h3>"}` +
       `<p class="sub">초록은 지나온 시간, 빗금은 목표입니다. 목표는 바뀔 수 있습니다.</p><ol class="g1" aria-label="이동·남사 공사 여섯 가지의 목표 시점">${ax}${rows}</ol>` +
-      `<p class="gsrc">84호선: 용인시 발표(<a href="https://weekly.hankooki.com/news/articleView.html?idxno=7188795" rel="noopener" target="_blank">주간한국</a>) · 나머지 출처는 ${inside ? '<a href="news.html#clock">공사 시계</a>' : "바로 아래 ‘사업마다 자세히’"} · 84호선·45호선은 시작 시점을 확인하지 못해 왼쪽을 흐리게 그림 · 기준일 ${esc(P.as_of)}</p></div>`;
+      `<p class="gsrc">84호선: 용인시 발표(<a href="https://weekly.hankooki.com/news/articleView.html?idxno=7188795" rel="noopener" target="_blank">주간한국</a>) · 나머지 출처는 ${inside ? '<a href="works.html">공사 일정</a>' : "바로 아래 ‘사업마다 자세히’"} · 84호선·45호선은 시작 시점을 확인하지 못해 왼쪽을 흐리게 그림 · 기준일 ${esc(P.as_of)}</p></div>`;
   };
 
   // ── 집에 오는 막차. 새벽 5시 전은 전날 밤 버스로 친다. 토·일·공휴일은 주말 시각(공휴일은 data/today.json)

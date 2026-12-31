@@ -3,13 +3,13 @@
    → "고쳐줘 → 올려" 한 내용이 앱에서도 바로 보이고, 소식·혜택·날씨가 옛 값으로 남지 않는다.
    다른 사이트(네이버 지도·버스 중계·글꼴·GoatCounter), /api/(미리보기 서버 버스 중계), 영상(mp4, 구간 요청)은 건드리지 않는다.
    저장 방식을 바꾸면 VER를 올린다(옛 저장본은 activate에서 지운다). */
-const VER = "v2";
+const VER = "v3";
 const CACHE = "inamnote-" + VER;
 // 처음 설치될 때 받아 두는 첫 화면 묶음. 대부분 방금 받은 것이라 브라우저 캐시에서 나온다
 const SHELL = [
-  "./", "style.css", "gfx.css", "app.js", "gfx.js", "home.js", "pwa.js", "count.js", "places-search.js", "open-hours.js", "favicon.svg", "install.html",
-  "data/notices.js", "data/benefits_recent.js", "data/programs.js", "data/places.js", "data/intro.js", "data/plan.js",
-  "data/today.json", "data/open.json", "data/site.json", "data/feed.json", "img/icon/icon-192.png",
+  "./", "style.css", "app.js", "home.js", "pwa.js", "count.js", "open-hours.js", "favicon.svg", "install.html",
+  "data/notices.js", "data/benefits_recent.js", "data/programs.js", "data/today.json", "data/open.json", "data/site.json",
+  "img/future/teaser-tall.webp", "img/icon/icon-192.png",
 ];
 
 self.addEventListener("install", (e) => {

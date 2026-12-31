@@ -1,5 +1,7 @@
 /* 10년 뒤 예상도(future.html, 2026-12-24). 색·모서리는 style.css 토큰. 그림 위 색 여섯 개만 여기서 정한다(어두운 그림 위에서 갈라 보여야 해서) */
-.page-head.fxh { padding: 26px 0 0; } .fxh h1 { margin-top: 0; } .fxh p { max-width: none; margin-top: 8px; }
+/* 묶음 탭을 넣은 만큼 머리글을 줄였다(2026-12-31). 그림이 아래로 밀리면 휴대폰에서 연도 단추 줄이 그림 아래쪽을 덮는다 */
+.page-head.fxh { padding: 26px 0 0; } .fxh .sibs { margin-bottom: 12px; } .fxh h1 { margin-top: 0; } .fxh p { max-width: none; margin-top: 6px; font-size: 15px; }
+@media (min-width: 760px) { .fxh .wrap { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 16px; } .fxh .sibs { flex: 1 0 100%; margin-top: -18px; } .fxh p { margin-top: 0; font-size: 15.5px; } }
 .fx { --c-fab: #FF8A5C; --c-home: #5BE3A0; --c-road: #FFD65A; --c-rail: #C9B2FF; --c-park: #7FD4F7; --c-spot: #FF9ECF; max-width: 1280px; margin: 18px auto 0; padding: 0 20px; }
 .fx-tabs, .fx-layers { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .fx-tabs::-webkit-scrollbar, .fx-layers::-webkit-scrollbar { display: none; }
