@@ -1,9 +1,9 @@
 {
- "generated_at": "2027-01-01T23:30+09:00",
+ "generated_at": "2027-01-02T00:15+09:00",
  "example": false,
  "sources": {
   "weather": {
-   "ok": true,
+   "ok": false,
    "at": "2027-01-01T23:30+09:00",
    "data": {
     "temp": "-8.8",
@@ -1175,10 +1175,11 @@
       }
      }
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "mid": {
-   "ok": true,
+   "ok": false,
    "at": "2027-01-01T23:31+09:00",
    "data": {
     "tmfc": "202701011800",
@@ -1262,36 +1263,37 @@
       }
      }
     ]
-   }
+   },
+   "error": "<urlopen error timed out>"
   },
   "alerts": {
    "ok": true,
-   "at": "2027-01-01T23:31+09:00",
+   "at": "2027-01-02T00:18+09:00",
    "data": {
     "items": []
    }
   },
   "air": {
    "ok": true,
-   "at": "2027-01-01T23:31+09:00",
+   "at": "2027-01-02T00:19+09:00",
    "data": {
     "station": "이동읍",
-    "time": "2027-01-01 23:00",
-    "pm10": "18",
-    "pm25": "9",
+    "time": "2027-01-01 24:00",
+    "pm10": "19",
+    "pm25": "10",
     "pm10_grade": "좋음",
     "pm25_grade": "좋음",
-    "o3": "0.014",
+    "o3": "0.015",
     "o3_grade": "좋음",
-    "khai": "50",
+    "khai": "47",
     "khai_grade": "좋음"
    }
   },
   "holiday": {
    "ok": true,
-   "at": "2027-01-01T23:31+09:00",
+   "at": "2027-01-02T00:19+09:00",
    "data": {
-    "today": true,
+    "today": false,
     "tomorrow": false,
     "days": [
      "20270101"
@@ -1300,7 +1302,7 @@
   },
   "pharmacies": {
    "ok": true,
-   "at": "2027-01-01T23:31+09:00",
+   "at": "2027-01-02T00:19+09:00",
    "data": {
     "items": [
      {
