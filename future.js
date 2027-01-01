@@ -330,16 +330,16 @@
   function step(i) { const from = st.y; st.y = YEARS[i][0]; draw({ from }); if (i + 1 < YEARS.length) { new Image().src = file(st.view, YEARS[i + 1][0], st.night, "s"); timer = setTimeout(() => step(i + 1), 3200); } else stop(); }
   P.onclick = () => { if (timer) return stop(); st.cmp = false; P.innerHTML = ICON[1]; P.setAttribute("aria-label", "멈추기"); shut(); timer = 1; step(0); };
 
-  /* ── 크게 보기: 뒤로 가기와 Esc로도 닫힌다 ── */
-  const FB = $("fx-full");
+  /* ── 크게 보기: 뒤로 가기와 Esc로도 닫힌다. 열고 닫음은 방문 기록(history.state.fx)을 그대로 따른다 — 앞으로 가기·새로 고침 뒤에 둘이 어긋나 '뒤로'를 한 번 더 눌러야 했다(2027-01-01) ── */
+  const FB = $("fx-full"), kept = () => !!(history.state && history.state.fx);
   function full(on) { const mid = spot(stage.clientWidth / 2, stage.clientHeight / 2); fx.classList.toggle("full", on); document.body.classList.toggle("fx-lock", on); FB.textContent = on ? "닫기" : "크게"; FB.setAttribute("aria-pressed", on); fit(null, mid); if (on) sharp(); }
   FB.onclick = () => { if (fx.classList.contains("full")) history.back(); else { history.pushState({ fx: 1 }, ""); full(true); } };
-  addEventListener("popstate", () => { if (fx.classList.contains("full")) full(false); });
+  addEventListener("popstate", () => { const on = kept() && st.view !== "fly"; if (on !== fx.classList.contains("full")) full(on); });   // 영상 보기에는 닫기 단추가 없어 크게 열지 않는다
   addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (!card.hidden) shut(); else if (fx.classList.contains("full")) history.back(); });
 
   new ResizeObserver(() => fit()).observe(stage);
   const want = (location.hash.match(/^#v-(\w+)/) || [])[1]; if (VIEWS.some((v) => v[0] === want)) look(want);
-  draw({ view: 1 });
+  draw({ view: 1 }); if (kept() && st.view !== "fly") full(true);   // 크게 보다가 새로 고쳤으면 크게 그대로
   if (want === "fly") { const go = $("fx-film").querySelector(".go"); fx.querySelector(".fx-view").scrollIntoView({ block: "center", behavior: "instant" }); if (go) go.click(); }   // 첫 화면 '영상 보기'를 눌러 온 사람은 한 번 더 누르지 않게(2026-12-31). 브라우저가 막으면 '영상 보기' 단추가 그대로 남는다
   setTimeout(() => { scr.dataset.ready = 1; }, 600); if (document.fonts) document.fonts.ready.then(tidy);
 })();
