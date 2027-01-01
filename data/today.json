@@ -1,31 +1,29 @@
 {
- "generated_at": "2027-01-02T06:01+09:00",
+ "generated_at": "2027-01-02T06:55+09:00",
  "example": false,
  "sources": {
   "weather": {
-   "ok": false,
-   "at": "2027-01-02T05:15+09:00",
+   "ok": true,
+   "at": "2027-01-02T06:55+09:00",
    "data": {
-    "temp": "-10.8",
+    "temp": "-11.5",
     "sky": "구름많음",
     "rain_1h": "0",
     "pop_max": 20,
     "pop_at": null,
     "tmx": "-4.0",
     "tmn": "-11.0",
-    "base": "04:00",
+    "base": "06:00",
     "now": {
-     "t1h": "-10.8",
-     "reh": "85",
-     "wsd": "0.5",
-     "vec": "211",
+     "t1h": "-11.5",
+     "reh": "84",
+     "wsd": "0.4",
+     "vec": "207",
      "rn1": "0",
      "pty": "0"
     },
-    "yday_temp": null,
+    "yday_temp": "-10.6",
     "hist": {
-     "2027010102": "-8.1",
-     "2027010103": "-9",
      "2027010105": "-10.4",
      "2027010106": "-10.6",
      "2027010107": "-10.7",
@@ -46,7 +44,8 @@
      "2027010201": "-8.3",
      "2027010202": "-9.6",
      "2027010203": "-10.9",
-     "2027010204": "-10.8"
+     "2027010204": "-10.8",
+     "2027010206": "-11.5"
     },
     "fcst_base": "202701020500",
     "hourly": [
@@ -1088,12 +1087,11 @@
       }
      }
     ]
-   },
-   "error": "<urlopen error timed out>"
+   }
   },
   "mid": {
-   "ok": false,
-   "at": "2027-01-02T05:16+09:00",
+   "ok": true,
+   "at": "2027-01-02T06:55+09:00",
    "data": {
     "tmfc": "202701011800",
     "days": [
@@ -1176,8 +1174,7 @@
       }
      }
     ]
-   },
-   "error": "<urlopen error timed out>"
+   }
   },
   "alerts": {
    "ok": false,
@@ -1185,40 +1182,38 @@
    "data": {
     "items": []
    },
-   "error": "<urlopen error timed out>"
+   "error": "Remote end closed connection without response"
   },
   "air": {
-   "ok": false,
-   "at": "2027-01-02T05:16+09:00",
+   "ok": true,
+   "at": "2027-01-02T06:56+09:00",
    "data": {
     "station": "이동읍",
-    "time": "2027-01-02 05:00",
-    "pm10": "16",
-    "pm25": "6",
+    "time": "2027-01-02 06:00",
+    "pm10": "15",
+    "pm25": "3",
     "pm10_grade": "좋음",
     "pm25_grade": "좋음",
-    "o3": "0.011",
+    "o3": "0.006",
     "o3_grade": "좋음",
-    "khai": "33",
+    "khai": "30",
     "khai_grade": "좋음"
-   },
-   "error": "<urlopen error timed out>"
+   }
   },
   "holiday": {
-   "ok": false,
-   "at": "2027-01-02T05:16+09:00",
+   "ok": true,
+   "at": "2027-01-02T06:56+09:00",
    "data": {
     "today": false,
     "tomorrow": false,
     "days": [
      "20270101"
     ]
-   },
-   "error": "<urlopen error timed out>"
+   }
   },
   "pharmacies": {
-   "ok": false,
-   "at": "2027-01-02T05:16+09:00",
+   "ok": true,
+   "at": "2027-01-02T06:56+09:00",
    "data": {
     "items": [
      {
@@ -1466,8 +1461,7 @@
       }
      }
     ]
-   },
-   "error": "<urlopen error timed out>"
+   }
   }
  }
 }
